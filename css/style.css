@@ -274,6 +274,9 @@ button {
 }
 
 .course-navigation {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
   min-height: 0;
   margin-top: 27px;
 }
@@ -294,7 +297,9 @@ button {
 
 .lesson-navigation {
   display: grid;
+  flex: 1 1 0;
   max-height: calc(100vh - 300px);
+  min-height: 0;
   gap: 18px;
   padding-right: 4px;
   overflow-y: auto;
@@ -376,10 +381,40 @@ button {
 }
 
 .lesson-name {
-  overflow: hidden;
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 5px;
   font-size: 0.75rem;
   line-height: 1.4;
+}
+
+.lesson-name-text {
+  min-width: 0;
+  overflow: hidden;
   text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.capstone-badge {
+  display: grid;
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
+  place-items: center;
+  border: 1px solid rgb(200 160 68 / 45%);
+  border-radius: 5px;
+  background: rgb(200 160 68 / 14%);
+  color: #b38328;
+  font-size: 0.7rem;
+  line-height: 1;
+}
+
+.dark-forest .capstone-badge,
+.dark-forest .capstone-banner {
+  border-color: rgb(233 198 107 / 48%);
+  background: rgb(233 198 107 / 14%);
+  color: #E9C66B;
 }
 
 .sidebar-note {
@@ -523,6 +558,30 @@ button {
   line-height: 1.2;
 }
 
+.capstone-banner {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 6px 0 0;
+  padding: 5px 9px;
+  border: 1px solid rgb(200 160 68 / 45%);
+  border-radius: 999px;
+  background: rgb(200 160 68 / 13%);
+  color: #8a641c;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.capstone-banner[hidden] {
+  display: none;
+}
+
+.workspace-header--capstone h1 {
+  color: var(--color-leaf-dark);
+}
+
 .lesson-counter {
   flex: 0 0 auto;
   padding: 8px 12px;
@@ -663,6 +722,81 @@ button {
   color: var(--color-text-secondary);
   font-size: 0.79rem;
   line-height: 1.55;
+}
+
+.practice-tools {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin: -2px 0 12px;
+}
+
+.hint-tool {
+  display: flex;
+  flex: 1;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+}
+
+.hint-button,
+.solution-button {
+  flex: 0 0 auto;
+  min-height: 34px;
+  padding: 7px 10px;
+  border: 1px solid var(--color-control-border);
+  border-radius: 9px;
+  background: var(--color-reward-surface);
+  color: var(--color-forest);
+  cursor: pointer;
+  font-size: 0.68rem;
+  font-weight: 750;
+  transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+
+.hint-button:hover:not(:disabled),
+.solution-button:hover {
+  transform: translateY(-1px);
+  border-color: var(--color-leaf);
+  background: var(--color-soft-green);
+}
+
+.hint-button:focus-visible,
+.solution-button:focus-visible,
+.terrarium-export input:focus-visible,
+.box-model-toggle input:focus-visible + .box-model-switch {
+  outline: 3px solid rgb(107 158 62 / 35%);
+  outline-offset: 2px;
+}
+
+.hint-button:disabled {
+  cursor: default;
+  opacity: 0.75;
+}
+
+.hint-button span {
+  margin-left: 4px;
+  color: var(--color-leaf-dark);
+  font-variant-numeric: tabular-nums;
+}
+
+.hint-message {
+  min-width: 0;
+  margin: 7px 0 0;
+  color: var(--color-text-secondary);
+  font-size: 0.68rem;
+  line-height: 1.45;
+}
+
+.solution-button {
+  border-color: rgb(200 160 68 / 55%);
+  background: rgb(200 160 68 / 13%);
+  color: var(--color-forest);
+}
+
+.solution-button[hidden] {
+  display: none;
 }
 
 .sandbox-grid {
@@ -812,6 +946,65 @@ button {
 }
 
 .preview-heading h3 {
+  flex: 1;
+}
+
+.box-model-toggle {
+  position: relative;
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 7px;
+  color: var(--color-preview-text);
+  cursor: pointer;
+  font-size: 0.62rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.box-model-toggle input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+}
+
+.box-model-switch {
+  position: relative;
+  width: 33px;
+  height: 18px;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-progress-track);
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+
+.box-model-switch::after {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--color-card);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 24%);
+  content: "";
+  transition: transform 160ms ease;
+}
+
+.box-model-toggle input:checked + .box-model-switch {
+  border-color: var(--color-leaf);
+  background: var(--color-leaf);
+}
+
+.box-model-toggle input:checked + .box-model-switch::after {
+  transform: translateX(15px);
+}
+
+.preview-heading h3 {
   margin: 0;
   color: var(--color-preview-text);
   font-size: 0.67rem;
@@ -882,6 +1075,53 @@ button {
   letter-spacing: -0.035em;
 }
 
+.terrarium-export {
+  display: grid;
+  grid-template-columns: minmax(100px, 0.6fr) minmax(160px, 1.5fr) auto;
+  align-items: center;
+  gap: 8px 10px;
+  padding: 12px 24px;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-card);
+}
+
+.terrarium-export label {
+  color: var(--color-text-secondary);
+  font-size: 0.73rem;
+  font-weight: 700;
+}
+
+.terrarium-export input {
+  width: 100%;
+  min-width: 0;
+  min-height: 37px;
+  padding: 8px 10px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-paper);
+  color: var(--color-forest);
+  font: inherit;
+  font-size: 0.75rem;
+}
+
+.terrarium-export-status {
+  grid-column: 1 / -1;
+  min-height: 1.1em;
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.67rem;
+}
+
+.terrarium-export-status:not(:empty) {
+  color: var(--color-leaf-dark);
+}
+
+.terrarium-export .complete-button {
+  min-height: 37px;
+  padding: 8px 12px;
+  white-space: nowrap;
+}
+
 .terrarium-summary {
   margin: 0;
   color: var(--color-muted);
@@ -907,6 +1147,69 @@ button {
 .terrarium-close:hover {
   transform: rotate(8deg);
   background: var(--color-soft-green);
+}
+
+.solution-dialog {
+  width: min(720px, calc(100vw - 32px));
+  max-width: none;
+  max-height: min(82vh, 680px);
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  background: var(--color-card);
+  color: var(--color-forest);
+  box-shadow: 0 24px 80px rgb(22 35 25 / 25%);
+}
+
+.solution-dialog::backdrop {
+  background: rgb(26 35 27 / 54%);
+  backdrop-filter: blur(3px);
+}
+
+.solution-modal {
+  display: flex;
+  max-height: min(82vh, 680px);
+  flex-direction: column;
+}
+
+.solution-header {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 20px 22px 14px;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-preview-heading);
+}
+
+.solution-header h2 {
+  margin: 5px 0 0;
+  font-size: 1.25rem;
+}
+
+.solution-code {
+  margin: 16px 20px;
+  padding: 16px;
+  overflow: auto;
+  border: 1px solid var(--color-border);
+  border-radius: 11px;
+  background: var(--color-code);
+  color: var(--color-code-text);
+  font: 0.8rem/1.6 Consolas, "Courier New", monospace;
+  white-space: pre;
+}
+
+.solution-actions {
+  display: flex;
+  justify-content: flex-end;
+  padding: 0 20px 18px;
+}
+
+.solution-actions .complete-button {
+  min-height: 38px;
+  padding: 9px 14px;
 }
 
 .plant-collection {
@@ -1452,6 +1755,16 @@ button {
     padding: 18px 17px 14px;
   }
 
+  .terrarium-export {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 12px 16px;
+  }
+
+  .terrarium-export .complete-button {
+    width: 100%;
+    white-space: normal;
+  }
+
   .plant-collection {
     grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
     gap: 9px;
@@ -1459,10 +1772,13 @@ button {
   }
 
   .course-navigation {
+    display: block;
+    flex: none;
     margin-top: 17px;
   }
 
   .lesson-navigation {
+    flex: none;
     max-height: 220px;
     grid-template-columns: minmax(0, 1fr);
   }
@@ -1555,6 +1871,20 @@ button {
     flex-direction: column;
   }
 
+  .practice-tools {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .hint-tool {
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .hint-message {
+    margin-top: 0;
+  }
+
   .practice-buttons {
     width: 100%;
   }
@@ -1562,6 +1892,19 @@ button {
   .reset-button,
   .complete-button {
     flex: 1;
+  }
+
+  .solution-header {
+    padding: 18px 16px 13px;
+  }
+
+  .solution-code {
+    margin: 12px;
+    padding: 12px;
+  }
+
+  .solution-actions {
+    padding: 0 12px 14px;
   }
 
   .leaf-decoration--bottom {

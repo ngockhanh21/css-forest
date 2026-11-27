@@ -7,6 +7,12 @@
     "starterHtml": "<section class=\"lesson-card\"><h2>Lá non</h2><p class=\"description\">Một mầm cây đang lớn.</p></section>",
     "starterCss": ".lesson-card {\n  padding: 16px;\n}\n",
     "challengeText": "Viết quy tắc cho .lesson-card để đặt nền màu #e8f5e9 và bo góc 12px; mỗi khai báo cần kết thúc bằng dấu chấm phẩy.",
+    "hints": [
+      "Chỉnh trực tiếp quy tắc dành cho .lesson-card.",
+      "Bạn cần đặt màu nền và bán kính bo góc; hai thuộc tính là background-color và border-radius.",
+      "Dùng background-color: #e8f5e9 và border-radius: 12px trong cùng quy tắc .lesson-card."
+    ],
+    "solutionCss": ".lesson-card {\n  padding: 16px;\n  background-color: #e8f5e9;\n  border-radius: 12px;\n}\n",
     "validationRules": [
       { "selector": ".lesson-card", "property": "background-color", "expected": "rgb(232, 245, 233)" },
       { "selector": ".lesson-card", "property": "border-radius", "expected": "12px" }
@@ -23,6 +29,12 @@
     "starterHtml": "<section class=\"lesson-card\"><h2>Lá non</h2><p class=\"description\">Một mầm cây đang lớn.</p></section>",
     "starterCss": ".lesson-card {\n  padding: 16px;\n}\n",
     "challengeText": "Dùng bộ chọn hậu duệ .lesson-card h2 để đặt màu chữ tiêu đề thành #1b5e20, sau đó dùng lớp .description để in nghiêng đoạn văn.",
+    "hints": [
+      "Tạo hai quy tắc riêng: một quy tắc nhắm vào tiêu đề và một quy tắc nhắm vào đoạn mô tả.",
+      "Bộ chọn tiêu đề là .lesson-card h2; lớp đoạn văn là .description.",
+      "Đặt color: #1b5e20 cho .lesson-card h2 và font-style: italic cho .description."
+    ],
+    "solutionCss": ".lesson-card {\n  padding: 16px;\n}\n.lesson-card h2 {\n  color: #1b5e20;\n}\n.description {\n  font-style: italic;\n}\n",
     "validationRules": [
       { "selector": ".lesson-card h2", "property": "color", "expected": "rgb(27, 94, 32)" },
       { "selector": ".description", "property": "font-style", "expected": "italic" }
@@ -39,6 +51,12 @@
     "starterHtml": "<section class=\"forest-banner\"><h2>Khu rừng xanh</h2><p>Khám phá những tầng cây.</p></section>",
     "starterCss": ".forest-banner {\n  padding: 1rem;\n}\n",
     "challengeText": "Đặt màu chữ tiêu đề thành trắng bằng mã hex #ffffff. Tạo khoảng đệm 2rem cho khung và chiều cao tối thiểu 20vh.",
+    "hints": [
+      "Khung và tiêu đề cần được tạo kiểu bằng hai bộ chọn khác nhau.",
+      "Dùng .forest-banner cho padding và min-height; dùng .forest-banner h2 để đổi màu chữ.",
+      "Đặt padding: 2rem và min-height: 20vh trên .forest-banner, cùng color: #ffffff trên tiêu đề."
+    ],
+    "solutionCss": ".forest-banner {\n  padding: 2rem;\n  min-height: 20vh;\n}\n.forest-banner h2 {\n  color: #ffffff;\n}\n",
     "validationRules": [
       { "selector": ".forest-banner h2", "property": "color", "expected": "rgb(255, 255, 255)" },
       { "selector": ".forest-banner", "property": "padding", "expected": "32px" },
@@ -56,6 +74,12 @@
     "starterHtml": "<div class=\"leaf-box\"><p>Lá được bảo vệ trong chiếc hộp.</p></div>",
     "starterCss": ".leaf-box {\n  width: 240px;\n}\n",
     "challengeText": "Thiết lập box-sizing: border-box cho .leaf-box, thêm padding 16px, viền liền dày 2px màu #2e7d32 và margin 12px.",
+    "hints": [
+      "Tất cả thay đổi đều thuộc quy tắc .leaf-box.",
+      "Mô hình hộp cần box-sizing, padding, border và margin; thuộc tính border gộp độ dày, kiểu và màu.",
+      "Dùng border-box, padding: 16px, border: 2px solid #2e7d32 và margin: 12px."
+    ],
+    "solutionCss": ".leaf-box {\n  width: 240px;\n  box-sizing: border-box;\n  padding: 16px;\n  border: 2px solid #2e7d32;\n  margin: 12px;\n}\n",
     "validationRules": [
       { "selector": ".leaf-box", "property": "box-sizing", "expected": "border-box" },
       { "selector": ".leaf-box", "property": "padding", "expected": "16px" },
@@ -74,6 +98,13 @@
     "starterHtml": "<article class=\"plant-note\"><h2 class=\"forest-title\">Nhật ký khu rừng</h2><p>Ghi lại những điều thú vị trên đường đi.</p></article>",
     "starterCss": ".plant-note p {\n  margin: 0;\n}\n",
     "challengeText": "Đặt cỡ chữ tiêu đề .forest-title là 2rem, độ đậm 700 và line-height 1.4. Căn giữa nội dung văn bản của .plant-note.",
+    "hints": [
+      "Tiêu đề và phần ghi chú cần hai quy tắc riêng.",
+      "Trong .forest-title, đặt font-size, font-weight và line-height; căn chữ bằng text-align trên .plant-note.",
+      "Dùng font-size: 2rem, font-weight: 700, line-height: 1.4 và text-align: center."
+    ],
+    "solutionCss": ".plant-note p {\n  margin: 0;\n}\n.forest-title {\n  font-size: 2rem;\n  font-weight: 700;\n  line-height: 1.4;\n}\n.plant-note {\n  text-align: center;\n}\n",
+    "isCapstone": true,
     "validationRules": [
       { "selector": ".forest-title", "property": "font-size", "expected": "32px" },
       { "selector": ".forest-title", "property": "font-weight", "expected": "700" },
@@ -92,6 +123,12 @@
     "starterHtml": "<div class=\"leaf-row\"><span class=\"leaf\">Lá 1</span><span class=\"leaf\">Lá 2</span><span class=\"leaf\">Lá 3</span></div>",
     "starterCss": ".leaf-row {\n  gap: 12px;\n}\n.leaf {\n  padding: 12px;\n}\n",
     "challengeText": "Biến .leaf-row thành vùng Flexbox, phân bố các lá bằng space-between và căn chúng giữa theo trục dọc.",
+    "hints": [
+      "Bố cục Flexbox được bật trên phần tử cha .leaf-row.",
+      "Sau khi bật flex, hai thuộc tính căn chỉnh cần dùng là justify-content và align-items.",
+      "Đặt display: flex, justify-content: space-between và align-items: center trên .leaf-row."
+    ],
+    "solutionCss": ".leaf-row {\n  display: flex;\n  gap: 12px;\n  justify-content: space-between;\n  align-items: center;\n}\n.leaf {\n  padding: 12px;\n}\n",
     "validationRules": [
       { "selector": ".leaf-row", "property": "display", "expected": "flex" },
       { "selector": ".leaf-row", "property": "justify-content", "expected": "space-between" },
@@ -109,6 +146,12 @@
     "starterHtml": "<div class=\"canopy-grid\"><div class=\"grid-cell\">Nắng</div><div class=\"grid-cell\">Mưa</div><div class=\"grid-cell\">Gió</div></div>",
     "starterCss": ".canopy-grid {\n  gap: 16px;\n}\n.grid-cell {\n  padding: 20px;\n}\n",
     "challengeText": "Tạo lưới cho .canopy-grid với ba cột có chiều rộng bằng nhau bằng repeat(3, 1fr), đồng thời giữ khoảng cách giữa các ô là 16px.",
+    "hints": [
+      "Bật Grid trên vùng chứa .canopy-grid, không phải trên từng ô.",
+      "Khai báo ba cột bằng hàm repeat với mỗi cột nhận một phần không gian.",
+      "Dùng display: grid và grid-template-columns: repeat(3, 1fr); giữ gap: 16px."
+    ],
+    "solutionCss": ".canopy-grid {\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n  gap: 16px;\n}\n.grid-cell {\n  padding: 20px;\n}\n",
     "validationRules": [
       { "selector": ".canopy-grid", "property": "display", "expected": "grid" },
       { "selector": ".canopy-grid", "property": "grid-template-columns", "expected": "repeat(3, 1fr)" },
@@ -126,6 +169,12 @@
     "starterHtml": "<article class=\"tree-card\"><h2>Cây cổ thụ</h2><span class=\"badge\">Mới</span></article>",
     "starterCss": ".tree-card {\n  padding: 24px;\n}\n",
     "challengeText": "Đặt .tree-card làm ngữ cảnh định vị tương đối. Định vị .badge tuyệt đối ở góc trên bên phải, cách mỗi cạnh 8px.",
+    "hints": [
+      "Phần tử chứa cần tạo ngữ cảnh định vị trước khi đặt nhãn.",
+      "Đặt .tree-card là relative và .badge là absolute.",
+      "Dùng position: relative trên .tree-card; đặt position: absolute, top: 8px, right: 8px trên .badge."
+    ],
+    "solutionCss": ".tree-card {\n  padding: 24px;\n  position: relative;\n}\n.badge {\n  position: absolute;\n  top: 8px;\n  right: 8px;\n}\n",
     "validationRules": [
       { "selector": ".tree-card", "property": "position", "expected": "relative" },
       { "selector": ".badge", "property": "position", "expected": "absolute" },
@@ -144,6 +193,12 @@
     "starterHtml": "<a class=\"trail-link\" href=\"#forest\">Lối mòn trong rừng</a>",
     "starterCss": ".trail-link {\n  color: #2e7d32;\n}\n",
     "challengeText": "Dùng :hover để đổi màu chữ .trail-link thành #1b5e20. Dùng ::before để thêm ký hiệu mũi tên \"→ \" trước liên kết.",
+    "hints": [
+      "Hiệu ứng màu cần trạng thái hover; mũi tên được thêm bằng pseudo-element.",
+      "Viết .trail-link:hover cho màu chữ và .trail-link::before cho thuộc tính content.",
+      "Đặt color: #1b5e20 khi hover và content: \"→ \" trên ::before."
+    ],
+    "solutionCss": ".trail-link {\n  color: #2e7d32;\n}\n.trail-link:hover {\n  color: #1b5e20;\n}\n.trail-link::before {\n  content: \"→ \";\n}\n",
     "validationRules": [
       { "selector": ".trail-link:hover", "property": "color", "expected": "rgb(27, 94, 32)" },
       { "selector": ".trail-link::before", "property": "content", "expected": "\"→ \"" }
@@ -160,6 +215,13 @@
     "starterHtml": "<div class=\"forest-layout\"><article class=\"forest-panel\">Thảm cây</article><article class=\"forest-panel\">Tán cây</article></div>",
     "starterCss": ".forest-layout {\n  display: grid;\n  gap: 16px;\n}\n",
     "challengeText": "Tạo hai cột bằng nhau cho .forest-layout trên màn hình rộng. Trong media query max-width: 600px, chuyển bố cục thành một cột.",
+    "hints": [
+      "Bố cục mặc định dùng hai cột; chỉ thay đổi số cột trong media query.",
+      "Thêm grid-template-columns: 1fr 1fr cho .forest-layout, rồi ghi đè bên trong @media (max-width: 600px).",
+      "Ở màn hình nhỏ dùng grid-template-columns: 1fr; giữ nguyên display: grid."
+    ],
+    "solutionCss": ".forest-layout {\n  display: grid;\n  grid-template-columns: 1fr 1fr;\n  gap: 16px;\n}\n@media (max-width: 600px) {\n  .forest-layout {\n    grid-template-columns: 1fr;\n  }\n}\n",
+    "isCapstone": true,
     "validationRules": [
       { "selector": ".forest-layout", "property": "grid-template-columns", "expected": "1fr 1fr" },
       { "selector": ".forest-layout", "property": "grid-template-columns", "expected": "1fr", "media": "(max-width: 600px)" }
@@ -176,6 +238,12 @@
     "starterHtml": "<article class=\"plant-card\"><h2>Mầm xanh</h2><p>Một màu dùng chung cho giao diện.</p></article>",
     "starterCss": ":root {\n  --forest-green: #2e7d32;\n}\n",
     "challengeText": "Khai báo biến --forest-accent với giá trị #2e7d32 trong :root và dùng biến đó làm màu chữ cho .plant-card.",
+    "hints": [
+      "Custom property cần được khai báo ở :root để dùng lại toàn trang.",
+      "Tên biến phải là --forest-accent; phần tử cần dùng biến là .plant-card.",
+      "Khai báo --forest-accent: #2e7d32 trong :root rồi dùng color: var(--forest-accent)."
+    ],
+    "solutionCss": ":root {\n  --forest-green: #2e7d32;\n  --forest-accent: #2e7d32;\n}\n.plant-card {\n  color: var(--forest-accent);\n}\n",
     "validationRules": [
       { "selector": ":root", "property": "--forest-accent", "expected": "#2e7d32" },
       { "selector": ".plant-card", "property": "color", "expected": "rgb(46, 125, 50)" }
@@ -192,6 +260,12 @@
     "starterHtml": "<div class=\"firefly\" aria-label=\"Đom đóm\"></div>",
     "starterCss": ".firefly {\n  width: 24px;\n  height: 24px;\n  border-radius: 50%;\n}\n",
     "challengeText": "Thêm transition cho transform trong 300ms với kiểu ease. Tạo keyframes tên glow làm opacity giảm còn 0.4 ở cuối và cho .firefly chạy animation trong 2 giây, lặp vô hạn, alternate.",
+    "hints": [
+      "Transition và animation là hai khai báo riêng trên .firefly.",
+      "Transition cần áp dụng cho transform; animation cần gọi keyframes tên glow.",
+      "Dùng transition: transform 300ms ease; animation: glow 2s infinite alternate; keyframes đặt opacity: 0.4 ở to."
+    ],
+    "solutionCss": ".firefly {\n  width: 24px;\n  height: 24px;\n  border-radius: 50%;\n  transition: transform 300ms ease;\n  animation: glow 2s infinite alternate;\n}\n@keyframes glow {\n  to {\n    opacity: 0.4;\n  }\n}\n",
     "validationRules": [
       { "selector": ".firefly", "property": "transition-duration", "expected": "0.3s" },
       { "selector": ".firefly", "property": "animation-name", "expected": "glow" },
@@ -211,6 +285,12 @@
     "starterHtml": "<article class=\"tree-card tree-card--highlighted\"><h2 class=\"tree-card__title\">Cây nổi bật</h2><p class=\"tree-card__description\">Một block có các element rõ ràng.</p></article>",
     "starterCss": ".tree-card {\n  padding: 20px;\n}\n",
     "challengeText": "Viết theo BEM: đặt màu nền #e8f5e9 cho modifier .tree-card--highlighted và đặt cỡ chữ 1.5rem cho element .tree-card__title.",
+    "hints": [
+      "Chọn đúng hai lớp BEM có sẵn trong HTML, không cần thêm lớp mới.",
+      "Modifier là .tree-card--highlighted; element tiêu đề là .tree-card__title.",
+      "Đặt background-color: #e8f5e9 cho modifier và font-size: 1.5rem cho element."
+    ],
+    "solutionCss": ".tree-card {\n  padding: 20px;\n}\n.tree-card--highlighted {\n  background-color: #e8f5e9;\n}\n.tree-card__title {\n  font-size: 1.5rem;\n}\n",
     "validationRules": [
       { "selector": ".tree-card--highlighted", "property": "background-color", "expected": "rgb(232, 245, 233)" },
       { "selector": ".tree-card__title", "property": "font-size", "expected": "24px" }
@@ -227,6 +307,12 @@
     "starterHtml": "<article class=\"plant-card\"><img src=\"data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=\" alt=\"Lá xanh\"><h2 class=\"plant-title\">Lá trong nắng</h2></article>",
     "starterCss": ".plant-card {\n  border: 2px solid transparent;\n}\n.plant-title {\n  font-weight: 700;\n}\n",
     "challengeText": "Dùng .plant-card:has(img) để đặt màu viền thành #2e7d32 khi thẻ có ảnh, đồng thời đặt cỡ chữ .plant-title bằng clamp(1.25rem, 3vw, 2rem).",
+    "hints": [
+      ":has(img) giúp chọn thẻ cây vì bên trong có ảnh.",
+      "Tạo một quy tắc cho .plant-card:has(img) và một quy tắc riêng cho .plant-title.",
+      "Đặt border-color: #2e7d32 trên :has(img) và font-size: clamp(1.25rem, 3vw, 2rem) trên tiêu đề."
+    ],
+    "solutionCss": ".plant-card {\n  border: 2px solid transparent;\n}\n.plant-card:has(img) {\n  border-color: #2e7d32;\n}\n.plant-title {\n  font-weight: 700;\n  font-size: clamp(1.25rem, 3vw, 2rem);\n}\n",
     "validationRules": [
       { "selector": ".plant-card:has(img)", "property": "border-color", "expected": "rgb(46, 125, 50)" },
       { "selector": ".plant-title", "property": "font-size", "expected": "clamp(1.25rem, 3vw, 2rem)" }
@@ -243,6 +329,13 @@
     "starterHtml": "<section class=\"habitat\"><article class=\"habitat-card\"><h2>Vi khí hậu</h2><p>Môi trường nhỏ trong khu rừng.</p></article></section>",
     "starterCss": ".habitat {\n  container-type: inline-size;\n}\n.habitat-card {\n  padding: 16px;\n}\n",
     "challengeText": "Đặt tên vùng chứa .habitat là habitat với container-name. Khi vùng chứa rộng tối thiểu 400px, đổi .habitat-card thành bố cục grid.",
+    "hints": [
+      "Vùng chứa cần có cả loại container và tên để @container có thể nhắm tới.",
+      "Đặt container-name: habitat trên .habitat, rồi viết truy vấn theo tên đó.",
+      "Dùng @container habitat (min-width: 400px) và đặt display: grid cho .habitat-card."
+    ],
+    "solutionCss": ".habitat {\n  container-type: inline-size;\n  container-name: habitat;\n}\n.habitat-card {\n  padding: 16px;\n}\n@container habitat (min-width: 400px) {\n  .habitat-card {\n    display: grid;\n  }\n}\n",
+    "isCapstone": true,
     "validationRules": [
       { "selector": ".habitat", "property": "container-type", "expected": "inline-size" },
       { "selector": ".habitat", "property": "container-name", "expected": "habitat" },

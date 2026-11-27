@@ -1,6 +1,7 @@
-export function initSandbox({ htmlEditor, cssEditor, preview }) {
+export function initSandbox({ htmlEditor, cssEditor, preview, boxModelToggle }) {
   let debounceTimer;
   let renderRevision = 0;
+  let showBoxModel = false;
 
   function createDocumentSource(revision) {
     const html = htmlEditor.value;
@@ -15,6 +16,9 @@ export function initSandbox({ htmlEditor, cssEditor, preview }) {
       "*, *::before, *::after { box-sizing: border-box; }",
       "body { margin: 0; padding: 20px; color: #2c4c3b; font: 16px/1.6 Segoe UI, sans-serif; }",
       css,
+      showBoxModel
+        ? "*, *::before, *::after { outline: 1px dashed #6B9E3E !important; outline-offset: 1px !important; box-shadow: 0 0 0 3px rgb(107 158 62 / 10%), inset 0 0 0 2px rgb(107 158 62 / 9%) !important; }"
+        : "",
       "</style>",
       "</head>",
       "<body>",
@@ -63,6 +67,12 @@ export function initSandbox({ htmlEditor, cssEditor, preview }) {
 
   htmlEditor.addEventListener("input", scheduleUpdate);
   cssEditor.addEventListener("input", scheduleUpdate);
+  boxModelToggle.addEventListener("change", () => {
+    showBoxModel = boxModelToggle.checked;
+    window.clearTimeout(debounceTimer);
+    const revision = ++renderRevision;
+    preview.srcdoc = createDocumentSource(revision);
+  });
 
   return { updateNow };
 }

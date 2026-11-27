@@ -6,13 +6,18 @@ const elements = {
   ambienceToggle: document.querySelector("#ambience-toggle"),
   ambienceVolume: document.querySelector("#ambience-volume"),
   appShell: document.querySelector(".app-shell"),
+  applySolution: document.querySelector("#apply-solution"),
+  boxModelToggle: document.querySelector("#box-model-toggle"),
+  capstoneBanner: document.querySelector("#capstone-banner"),
   chapter: document.querySelector("#lesson-chapter"),
   checkButton: document.querySelector("#check-result"),
   cheatCopyStatus: document.querySelector("#cheat-copy-status"),
   cheatSheet: document.querySelector("#cheat-sheet"),
   cheatSheetBackdrop: document.querySelector("#cheat-sheet-backdrop"),
   closeCheatSheet: document.querySelector("#close-cheat-sheet"),
+  closeSolution: document.querySelector("#close-solution"),
   counter: document.querySelector("#lesson-counter"),
+  downloadTerrarium: document.querySelector("#download-terrarium"),
   htmlEditor: document.querySelector("#html-editor"),
   lessonNav: document.querySelector("#lesson-nav"),
   lessonTitle: document.querySelector("#lesson-title"),
@@ -22,14 +27,24 @@ const elements = {
   progressCount: document.querySelector("#progress-count"),
   progressPercent: document.querySelector("#progress-percent"),
   experienceStatus: document.querySelector("#experience-status"),
+  hintButton: document.querySelector("#hint-button"),
+  hintButtonLabel: document.querySelector("#hint-button-label"),
+  hintCount: document.querySelector("#hint-count"),
+  hintMessage: document.querySelector("#hint-message"),
+  learnerName: document.querySelector("#learner-name"),
   sandboxStatus: document.querySelector("#sandbox-status"),
   preview: document.querySelector("#sandbox-preview"),
   challenge: document.querySelector("#challenge-text"),
   theory: document.querySelector("#theory-content"),
   themeToggle: document.querySelector("#theme-toggle"),
+  workspaceHeader: document.querySelector(".workspace-header"),
   workspace: document.querySelector("#workspace"),
   cssEditor: document.querySelector("#css-editor"),
   resetButton: document.querySelector("#reset-code"),
+  solutionButton: document.querySelector("#solution-button"),
+  solutionCss: document.querySelector("#solution-css"),
+  solutionDialog: document.querySelector("#solution-dialog"),
+  terrariumExportStatus: document.querySelector("#terrarium-export-status"),
   openTerrarium: document.querySelector("#open-terrarium"),
   terrariumDialog: document.querySelector("#terrarium-dialog"),
   closeTerrarium: document.querySelector("#close-terrarium"),
@@ -45,8 +60,10 @@ const LEGACY_LESSON_IDS = {
   "chap3-clamp": "chap3-has-selector"
 };
 const completedLessons = new Set();
+const failedAttemptsByLesson = new Map();
 let lessons = [];
 let currentLesson = null;
+let currentHintIndex = 0;
 let switchTimer;
 let storageReadFailed = false;
 let experienceStatusTimer;
@@ -55,7 +72,8 @@ const ambience = createForestAmbience();
 const sandbox = initSandbox({
   htmlEditor: elements.htmlEditor,
   cssEditor: elements.cssEditor,
-  preview: elements.preview
+  preview: elements.preview,
+  boxModelToggle: elements.boxModelToggle
 });
 
 elements.checkButton.addEventListener("click", checkCurrentLesson);
@@ -65,6 +83,16 @@ elements.openTerrarium.addEventListener("click", () => {
   renderTerrarium();
   elements.terrariumDialog.showModal();
 });
+elements.hintButton.addEventListener("click", revealNextHint);
+elements.solutionButton.addEventListener("click", openSolution);
+elements.closeSolution.addEventListener("click", () => elements.solutionDialog.close());
+elements.applySolution.addEventListener("click", applyCurrentSolution);
+elements.solutionDialog.addEventListener("click", event => {
+  if (event.target === elements.solutionDialog) {
+    elements.solutionDialog.close();
+  }
+});
+elements.downloadTerrarium.addEventListener("click", exportTerrariumCard);
 elements.closeTerrarium.addEventListener("click", () => elements.terrariumDialog.close());
 elements.terrariumDialog.addEventListener("click", event => {
   if (event.target === elements.terrariumDialog) {
@@ -232,6 +260,29 @@ async function loadCurriculum() {
     if (new Set(plantIds).size !== plantIds.length) {
       throw new Error("Mỗi bài học cần một plantId riêng biệt.");
     }
+    const invalidPracticeData = curriculum.filter(lesson =>
+      !Array.isArray(lesson.hints)
+      || lesson.hints.length !== 3
+      || lesson.hints.some(hint => typeof hint !== "string" || !hint.trim())
+      || typeof lesson.solutionCss !== "string"
+      || !lesson.solutionCss.trim());
+    if (invalidPracticeData.length > 0) {
+      throw new Error(`Thiếu ba gợi ý hoặc lời giải cho: ${invalidPracticeData.map(lesson => lesson.id).join(", ")}.`);
+    }
+
+    const lessonsByChapter = new Map();
+    for (const lesson of curriculum) {
+      if (!lessonsByChapter.has(lesson.chapter)) {
+        lessonsByChapter.set(lesson.chapter, []);
+      }
+      lessonsByChapter.get(lesson.chapter).push(lesson);
+    }
+    for (const [chapterName, chapterLessons] of lessonsByChapter) {
+      const capstones = chapterLessons.filter(lesson => lesson.isCapstone === true);
+      if (capstones.length !== 1 || capstones[0] !== chapterLessons[chapterLessons.length - 1]) {
+        throw new Error(`Chương "${chapterName}" cần có đúng một capstone ở bài cuối.`);
+      }
+    }
 
     lessons = curriculum;
     const savedProgress = readSavedProgress();
@@ -284,9 +335,15 @@ function renderNavigation() {
     for (const lesson of chapterLessons) {
       const button = document.createElement("button");
       button.className = "lesson-link";
+      if (lesson.isCapstone) {
+        button.classList.add("lesson-link--capstone");
+      }
       button.type = "button";
       button.dataset.lessonId = lesson.id;
-      button.setAttribute("aria-label", lesson.title);
+      button.setAttribute(
+        "aria-label",
+        lesson.isCapstone ? `${lesson.title} — Thử thách Tổng hợp Tầng Rừng` : lesson.title
+      );
       button.addEventListener("click", () => selectLesson(lesson));
 
       const status = document.createElement("span");
@@ -301,7 +358,17 @@ function renderNavigation() {
 
       const title = document.createElement("span");
       title.className = "lesson-name";
-      title.textContent = lesson.title;
+      const titleText = document.createElement("span");
+      titleText.className = "lesson-name-text";
+      titleText.textContent = lesson.title;
+      title.append(titleText);
+      if (lesson.isCapstone) {
+        const badge = document.createElement("span");
+        badge.className = "capstone-badge";
+        badge.setAttribute("aria-hidden", "true");
+        badge.textContent = "✦";
+        title.append(badge);
+      }
 
       button.append(status, title);
       group.append(button);
@@ -330,6 +397,8 @@ function selectLesson(lesson, animate = true) {
 
 function renderLesson(lesson) {
   elements.chapter.textContent = lesson.chapter;
+  elements.capstoneBanner.hidden = !lesson.isCapstone;
+  elements.workspaceHeader.classList.toggle("workspace-header--capstone", Boolean(lesson.isCapstone));
   elements.lessonTitle.textContent = lesson.title;
   elements.theory.innerHTML = lesson.theoryHtml;
   elements.challenge.textContent = lesson.challengeText;
@@ -344,6 +413,9 @@ function renderLesson(lesson) {
     ? "Đã hoàn thành"
     : "Kiểm tra kết quả";
   elements.resetButton.disabled = false;
+  currentHintIndex = 0;
+  updateHintInterface();
+  elements.solutionButton.hidden = (failedAttemptsByLesson.get(lesson.id) || 0) < 3;
 
   for (const button of elements.lessonNav.querySelectorAll(".lesson-link")) {
     if (button.dataset.lessonId === lesson.id) {
@@ -355,6 +427,50 @@ function renderLesson(lesson) {
 
   elements.htmlEditor.dispatchEvent(new Event("input", { bubbles: true }));
   elements.cssEditor.dispatchEvent(new Event("input", { bubbles: true }));
+}
+
+function revealNextHint() {
+  if (!currentLesson || currentHintIndex >= currentLesson.hints.length) {
+    return;
+  }
+
+  currentHintIndex += 1;
+  updateHintInterface();
+}
+
+function updateHintInterface() {
+  const hints = currentLesson?.hints || [];
+  elements.hintCount.textContent = `${currentHintIndex}/${hints.length || 3}`;
+  elements.hintButtonLabel.textContent = currentHintIndex >= hints.length
+    ? "Đã mở đủ gợi ý"
+    : currentHintIndex === 0
+      ? "Gợi ý từ Kiểm lâm"
+      : "Xem gợi ý tiếp theo";
+  elements.hintButton.disabled = !currentLesson || currentHintIndex >= hints.length;
+  elements.hintMessage.textContent = currentHintIndex
+    ? `Gợi ý ${currentHintIndex}/3: ${hints[currentHintIndex - 1]}`
+    : "Mở từng gợi ý khi bạn cần thêm manh mối.";
+}
+
+function openSolution() {
+  if (!currentLesson || elements.solutionButton.hidden) {
+    return;
+  }
+
+  elements.solutionCss.textContent = currentLesson.solutionCss;
+  elements.solutionDialog.showModal();
+}
+
+function applyCurrentSolution() {
+  if (!currentLesson) {
+    return;
+  }
+
+  elements.cssEditor.value = currentLesson.solutionCss;
+  elements.cssEditor.dispatchEvent(new Event("input", { bubbles: true }));
+  elements.solutionDialog.close();
+  elements.cssEditor.focus();
+  setSandboxStatus("Đã áp dụng lời giải mẫu. Hãy xem lại mã và kiểm tra kết quả.");
 }
 
 function resetLessonCode() {
@@ -396,11 +512,12 @@ async function checkCurrentLesson() {
     }
 
     if (failures.length > 0) {
+      const attempts = recordFailedAttempt(lesson);
       const details = failures
         .map(({ selector, property, expected, actual }) =>
           `${selector} — ${property}: cần ${expected}, hiện tại ${actual}`)
         .join(" | ");
-      setSandboxStatus(`Chưa đạt. Hãy kiểm tra: ${details}`, "error");
+      setSandboxStatus(`Chưa đạt (lần ${attempts}). Hãy kiểm tra: ${details}`, "error");
       return;
     }
 
@@ -420,6 +537,15 @@ async function checkCurrentLesson() {
       elements.checkButton.disabled = completedLessons.has(lesson.id);
     }
   }
+}
+
+function recordFailedAttempt(lesson) {
+  const attempts = (failedAttemptsByLesson.get(lesson.id) || 0) + 1;
+  failedAttemptsByLesson.set(lesson.id, attempts);
+  if (attempts >= 3 && currentLesson === lesson) {
+    elements.solutionButton.hidden = false;
+  }
+  return attempts;
 }
 
 async function validateLesson(lesson) {
@@ -777,6 +903,7 @@ function renderTerrarium() {
   const fragment = document.createDocumentFragment();
   elements.terrariumSummary.textContent =
     `${completedLessons.size} / ${lessons.length} loài cây đã được mở khóa`;
+  elements.terrariumExportStatus.textContent = "";
 
   lessons.forEach(lesson => {
     const unlocked = completedLessons.has(lesson.id);
@@ -809,6 +936,162 @@ function renderTerrarium() {
   });
 
   elements.plantCollection.replaceChildren(fragment);
+}
+
+async function exportTerrariumCard() {
+  const learnerName = elements.learnerName.value.trim();
+  if (!learnerName) {
+    elements.terrariumExportStatus.textContent = "Hãy nhập tên người học trước khi tải ảnh.";
+    elements.learnerName.focus();
+    return;
+  }
+
+  elements.downloadTerrarium.disabled = true;
+  elements.terrariumExportStatus.textContent = "Đang vẽ chứng nhận khu vườn...";
+  try {
+    const unlockedLessons = lessons.filter(lesson => completedLessons.has(lesson.id));
+    const plantImages = await Promise.all(unlockedLessons.map(async lesson => ({
+      lesson,
+      image: await loadPlantImage(lesson)
+    })));
+    const canvas = document.createElement("canvas");
+    canvas.width = 1200;
+    canvas.height = 630;
+    const context = canvas.getContext("2d");
+    if (!context) {
+      throw new Error("Trình duyệt không tạo được vùng vẽ Canvas 2D.");
+    }
+
+    drawTerrariumCard(context, learnerName, plantImages);
+    const png = await canvasToPng(canvas);
+    const downloadUrl = URL.createObjectURL(png);
+    const downloadLink = document.createElement("a");
+    downloadLink.href = downloadUrl;
+    downloadLink.download = "my-css-forest.png";
+    document.body.append(downloadLink);
+    downloadLink.click();
+    downloadLink.remove();
+    window.setTimeout(() => URL.revokeObjectURL(downloadUrl), 1000);
+    elements.terrariumExportStatus.textContent = "Đã tạo và tải ảnh chứng nhận Khu vườn.";
+  } catch (error) {
+    console.error("Không thể xuất ảnh khu vườn:", error);
+    elements.terrariumExportStatus.textContent =
+      "Không thể tạo ảnh PNG. Hãy thử lại hoặc kiểm tra hỗ trợ Canvas của trình duyệt.";
+  } finally {
+    elements.downloadTerrarium.disabled = false;
+  }
+}
+
+function drawTerrariumCard(context, learnerName, plantImages) {
+  const background = context.createLinearGradient(0, 0, 1200, 630);
+  background.addColorStop(0, "#10231A");
+  background.addColorStop(0.55, "#1D3829");
+  background.addColorStop(1, "#2C4C3B");
+  context.fillStyle = background;
+  context.fillRect(0, 0, 1200, 630);
+
+  drawRoundedRectangle(context, 34, 30, 1132, 570, 28);
+  context.fillStyle = "rgb(17 28 22 / 48%)";
+  context.fill();
+  context.strokeStyle = "rgb(200 230 92 / 48%)";
+  context.lineWidth = 2;
+  context.stroke();
+
+  context.textAlign = "left";
+  context.textBaseline = "alphabetic";
+  context.fillStyle = "#C8E65C";
+  context.font = "700 18px Segoe UI, Tahoma, sans-serif";
+  context.fillText("KHU RỪNG CSS  ·  CHỨNG NHẬN KHU VƯỜN", 72, 82);
+  context.fillStyle = "#EAE3D2";
+  context.font = "500 18px Segoe UI, Tahoma, sans-serif";
+  context.fillText("Khu vườn của", 72, 126);
+  context.fillStyle = "#FCFBF7";
+  context.font = "700 42px Segoe UI, Tahoma, sans-serif";
+  context.fillText(learnerName, 72, 184, 690);
+
+  const completionPercent = lessons.length
+    ? Math.round((completedLessons.size / lessons.length) * 100)
+    : 0;
+  context.textAlign = "right";
+  context.fillStyle = "#C8E65C";
+  context.font = "800 68px Segoe UI, Tahoma, sans-serif";
+  context.fillText(`${completionPercent}%`, 1128, 151);
+  context.fillStyle = "#D2DED5";
+  context.font = "500 16px Segoe UI, Tahoma, sans-serif";
+  context.fillText(`${completedLessons.size} / ${lessons.length} bài học đã hoàn thành`, 1128, 181);
+
+  drawRoundedRectangle(context, 72, 214, 1056, 10, 5);
+  context.fillStyle = "rgb(228 236 230 / 18%)";
+  context.fill();
+  drawRoundedRectangle(context, 72, 214, 1056 * completionPercent / 100, 10, 5);
+  context.fillStyle = "#9FCB70";
+  context.fill();
+
+  if (plantImages.length === 0) {
+    context.textAlign = "center";
+    context.fillStyle = "#D2DED5";
+    context.font = "500 20px Segoe UI, Tahoma, sans-serif";
+    context.fillText("Hoàn thành bài học đầu tiên để trồng cây vào khu vườn.", 600, 398);
+    return;
+  }
+
+  const columns = Math.min(5, plantImages.length);
+  const rows = Math.ceil(plantImages.length / columns);
+  const cellWidth = 1056 / columns;
+  const rowHeight = 98;
+  const startY = 284 + (3 - rows) * 42;
+  const imageSize = 68;
+  context.textAlign = "center";
+  for (const [index, item] of plantImages.entries()) {
+    const column = index % columns;
+    const row = Math.floor(index / columns);
+    const centerX = 72 + cellWidth * (column + 0.5);
+    const imageY = startY + row * rowHeight;
+    context.drawImage(item.image, centerX - imageSize / 2, imageY, imageSize, imageSize);
+    context.fillStyle = "#EAE3D2";
+    context.font = "600 14px Segoe UI, Tahoma, sans-serif";
+    context.fillText(item.lesson.plantReward, centerX, imageY + 84, cellWidth - 10);
+  }
+}
+
+function drawRoundedRectangle(context, x, y, width, height, radius) {
+  const corner = Math.min(radius, width / 2, height / 2);
+  context.beginPath();
+  context.moveTo(x + corner, y);
+  context.arcTo(x + width, y, x + width, y + height, corner);
+  context.arcTo(x + width, y + height, x, y + height, corner);
+  context.arcTo(x, y + height, x, y, corner);
+  context.arcTo(x, y, x + width, y, corner);
+  context.closePath();
+}
+
+function loadPlantImage(lesson) {
+  return new Promise((resolve, reject) => {
+    const svgBlob = new Blob([PLANT_SVGS[lesson.plantId]], { type: "image/svg+xml" });
+    const imageUrl = URL.createObjectURL(svgBlob);
+    const image = new Image();
+    image.onload = () => {
+      URL.revokeObjectURL(imageUrl);
+      resolve(image);
+    };
+    image.onerror = () => {
+      URL.revokeObjectURL(imageUrl);
+      reject(new Error(`Không thể tải hình minh họa ${lesson.plantId}.`));
+    };
+    image.src = imageUrl;
+  });
+}
+
+function canvasToPng(canvas) {
+  return new Promise((resolve, reject) => {
+    canvas.toBlob(blob => {
+      if (!blob) {
+        reject(new Error("Canvas không thể mã hóa ảnh PNG."));
+        return;
+      }
+      resolve(blob);
+    }, "image/png");
+  });
 }
 
 function createLeafIcon() {

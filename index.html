@@ -63,6 +63,7 @@
         <header class="workspace-header">
           <div>
             <p id="lesson-chapter" class="eyebrow">Khu rừng đang thức giấc</p>
+            <p id="capstone-banner" class="capstone-banner" hidden>✦ Thử thách Tổng hợp Tầng Rừng</p>
             <h1 id="lesson-title" aria-live="polite">Chào mừng bạn đến với khu rừng CSS</h1>
           </div>
           <div class="workspace-header-tools">
@@ -112,6 +113,15 @@
           </div>
 
           <p id="challenge-text" class="challenge-text">Chọn một bài học để bắt đầu thử sức.</p>
+          <div class="practice-tools">
+            <div class="hint-tool">
+              <button id="hint-button" class="hint-button" type="button" disabled>
+                <span id="hint-button-label">Gợi ý từ Kiểm lâm</span> <span id="hint-count">0/3</span>
+              </button>
+              <p id="hint-message" class="hint-message" role="status" aria-live="polite">Gợi ý sẽ xuất hiện tại đây.</p>
+            </div>
+            <button id="solution-button" class="solution-button" type="button" hidden>Xem lời giải mẫu</button>
+          </div>
 
           <div class="sandbox-grid">
             <div class="editor-column">
@@ -134,6 +144,11 @@
               <div class="preview-heading">
                 <span class="preview-dot" aria-hidden="true"></span>
                 <h3>Bản xem trước</h3>
+                <label class="box-model-toggle" for="box-model-toggle">
+                  <span>Soi Box Model</span>
+                  <input id="box-model-toggle" type="checkbox" role="switch">
+                  <span class="box-model-switch" aria-hidden="true"></span>
+                </label>
               </div>
               <iframe
                 id="sandbox-preview"
@@ -158,7 +173,29 @@
           </div>
           <button id="close-terrarium" class="terrarium-close" type="button" aria-label="Đóng khu vườn">×</button>
         </header>
+        <div class="terrarium-export">
+          <label for="learner-name">Tên người học</label>
+          <input id="learner-name" type="text" maxlength="40" autocomplete="name" placeholder="Nhập tên của bạn" required>
+          <button id="download-terrarium" class="complete-button" type="button">Tải ảnh Khu vườn (PNG)</button>
+          <p id="terrarium-export-status" class="terrarium-export-status" role="status" aria-live="polite"></p>
+        </div>
         <div id="plant-collection" class="plant-collection"></div>
+      </section>
+    </dialog>
+
+    <dialog id="solution-dialog" class="solution-dialog" aria-labelledby="solution-title">
+      <section class="solution-modal">
+        <header class="solution-header">
+          <div>
+            <p class="eyebrow">Lời giải tham khảo</p>
+            <h2 id="solution-title">Lời giải mẫu</h2>
+          </div>
+          <button id="close-solution" class="terrarium-close" type="button" aria-label="Đóng lời giải">×</button>
+        </header>
+        <pre class="solution-code"><code id="solution-css"></code></pre>
+        <div class="solution-actions">
+          <button id="apply-solution" class="complete-button" type="button">Áp dụng vào CSS của bạn</button>
+        </div>
       </section>
     </dialog>
 

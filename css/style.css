@@ -227,6 +227,7 @@ button {
 }
 
 .lesson-link:focus-visible,
+.reset-button:focus-visible,
 .complete-button:focus-visible,
 .code-editor:focus-visible {
   outline: 3px solid rgb(107 158 62 / 35%);
@@ -522,11 +523,49 @@ button {
   margin-top: 10px;
 }
 
+.practice-buttons {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 8px;
+}
+
 .sandbox-status {
   margin: 0;
   color: var(--color-muted);
   font-size: 0.63rem;
   line-height: 1.4;
+}
+
+.sandbox-status--error {
+  color: #a53d2d;
+}
+
+.sandbox-status--success {
+  color: var(--color-leaf-dark);
+}
+
+.reset-button {
+  flex: 0 0 auto;
+  padding: 9px 13px;
+  border: 1px solid var(--color-border);
+  border-radius: 9px;
+  background: var(--color-card);
+  color: var(--color-forest);
+  cursor: pointer;
+  font-size: 0.7rem;
+  font-weight: 700;
+  transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+
+.reset-button:not(:disabled):hover {
+  transform: translateY(-1px);
+  border-color: var(--color-leaf);
+  background: var(--color-soft-green);
+}
+
+.reset-button:disabled {
+  color: #99978c;
+  cursor: default;
 }
 
 .complete-button {
@@ -736,8 +775,13 @@ button {
     flex-direction: column;
   }
 
-  .complete-button {
+  .practice-buttons {
     width: 100%;
+  }
+
+  .reset-button,
+  .complete-button {
+    flex: 1;
   }
 
   .leaf-decoration--bottom {

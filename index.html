@@ -105,9 +105,10 @@
 
               <div class="practice-actions">
                 <p id="sandbox-status" class="sandbox-status" aria-live="polite">Bản xem trước cập nhật khi bạn viết.</p>
-                <button id="complete-lesson" class="complete-button" type="button" disabled>
-                  Đánh dấu hoàn thành
-                </button>
+                <div class="practice-buttons">
+                  <button id="reset-code" class="reset-button" type="button" disabled>Khôi phục mã gốc</button>
+                  <button id="check-result" class="complete-button" type="button" disabled>Kiểm tra kết quả</button>
+                </div>
               </div>
             </div>
 
@@ -120,7 +121,7 @@
                 id="sandbox-preview"
                 class="sandbox-preview"
                 title="Bản xem trước bài thực hành CSS"
-                sandbox=""
+                sandbox="allow-same-origin"
                 loading="lazy"
               ></iframe>
             </div>

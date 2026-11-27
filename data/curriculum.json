@@ -144,6 +144,7 @@
     "starterCss": ":root {\n  --forest-green: #2e7d32;\n}\n",
     "challengeText": "Khai báo biến --forest-accent với giá trị #2e7d32 trong :root và dùng biến đó làm màu chữ cho .plant-card.",
     "validationRules": [
+      { "selector": ":root", "property": "--forest-accent", "expected": "#2e7d32" },
       { "selector": ".plant-card", "property": "color", "expected": "rgb(46, 125, 50)" }
     ],
     "plantReward": "Trúc quân tử"

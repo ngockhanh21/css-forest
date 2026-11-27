@@ -1,10 +1,13 @@
 export function initSandbox({ htmlEditor, cssEditor, preview }) {
-  const refreshPreview = () => {
+  let debounceTimer;
+  let renderRevision = 0;
+
+  function createDocumentSource(revision) {
     const html = htmlEditor.value;
     const css = cssEditor.value;
-    const documentSource = [
+    return [
       "<!doctype html>",
-      '<html lang="vi">',
+      `<html lang="vi" data-preview-revision="${revision}">`,
       "<head>",
       '<meta charset="utf-8">',
       '<meta name="viewport" content="width=device-width, initial-scale=1">',
@@ -19,11 +22,47 @@ export function initSandbox({ htmlEditor, cssEditor, preview }) {
       "</body>",
       "</html>"
     ].join("");
+  }
 
-    preview.srcdoc = documentSource;
-  };
+  function waitForRevision(revision) {
+    return new Promise((resolve, reject) => {
+      let attempts = 0;
+      const checkFrame = () => {
+        const documentRevision = preview.contentDocument
+          ?.documentElement
+          ?.dataset
+          .previewRevision;
+        if (documentRevision === String(revision)) {
+          resolve();
+        } else if (attempts >= 100) {
+          reject(new Error("Iframe không hoàn tất cập nhật bản xem trước."));
+        } else {
+          attempts += 1;
+          window.setTimeout(checkFrame, 20);
+        }
+      };
+      checkFrame();
+    });
+  }
 
-  htmlEditor.addEventListener("input", refreshPreview);
-  cssEditor.addEventListener("input", refreshPreview);
-  refreshPreview();
+  function updateNow() {
+    window.clearTimeout(debounceTimer);
+    const revision = ++renderRevision;
+    const ready = waitForRevision(revision);
+    preview.srcdoc = createDocumentSource(revision);
+    return ready;
+  }
+
+  function scheduleUpdate() {
+    window.clearTimeout(debounceTimer);
+    debounceTimer = window.setTimeout(() => {
+      const revision = ++renderRevision;
+      preview.srcdoc = createDocumentSource(revision);
+    }, 300);
+  }
+
+  htmlEditor.addEventListener("input", scheduleUpdate);
+  cssEditor.addEventListener("input", scheduleUpdate);
+
+  return { updateNow };
 }

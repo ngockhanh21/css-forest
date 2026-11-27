@@ -194,8 +194,8 @@ async function toggleAmbience() {
     }
     const isPlaying = ambience.isPlaying;
     elements.ambienceToggle.setAttribute("aria-pressed", String(isPlaying));
-    elements.ambienceToggle.textContent = `Âm thanh rừng: ${isPlaying ? "Bật" : "Tắt"}`;
-    showExperienceStatus(isPlaying ? "Đang phát tiếng mưa rừng tổng hợp." : "");
+    elements.ambienceToggle.textContent = `Chim rừng: ${isPlaying ? "Bật" : "Tắt"}`;
+    showExperienceStatus(isPlaying ? "Đang phát tiếng chim rừng tổng hợp." : "");
   } catch (error) {
     console.error("Không thể khởi động âm thanh rừng:", error);
     showExperienceStatus(error.message || "Không thể phát âm thanh rừng trên trình duyệt này.");

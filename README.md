@@ -1,8 +1,8 @@
 # 🌿 CSS Forest — Hành Trình Chinh Phục CSS Từ Cơ Bản Đến Nâng Cao
 
-**CSS Forest** là nền tảng học lập trình CSS tương tác được thiết kế theo chủ đề hệ sinh thái rừng nhiệt đới Việt Nam. Thay vì tiếp cận tài liệu khô khan, người học sẽ hóa thân thành một nhà thám hiểm rừng xanh, từng bước chinh phục **10 tầng sinh thái (50 bài học)** thông qua việc thực hành viết mã trực tiếp, giải cứu các giao diện lỗi và sưu tầm trọn bộ **50 loài thực vật bản địa quý hiếm**.
+**CSS Forest** là nền tảng học lập trình CSS tương tác được thiết kế theo chủ đề hệ sinh thái rừng nhiệt đới Việt Nam. Thay vì tiếp cận tài liệu khô khan, người học sẽ hóa thân thành một nhà thám hiểm rừng xanh, từng bước chinh phục 10 tầng sinh thái (50 bài học) thông qua việc thực hành viết mã trực tiếp, giải cứu các giao diện lỗi và sưu tầm trọn bộ 50 loài thực vật bản địa quý hiếm.
 
- **Trải nghiệm trực tiếp:** [https://ngockhanh21.github.io/css-forest/](https://ngockhanh21.github.io/css-forest/)
+ > Trải nghiệm trực tiếp: [https://ngockhanh21.github.io/css-forest/](https://ngockhanh21.github.io/css-forest/)
 
 ---
 
@@ -10,21 +10,21 @@
 
 ### 1. Lộ Trình 10 Chương — 50 Bài Học Toàn Diện
 
-Giao diện Trang chủ trực quan với khối Hero thống kê tiến độ, hệ thống cấp bậc (*Hạt mầm → Mầm non → Kiểm lâm → Đại thụ*), điểm kinh nghiệm (**EXP**) và bộ lọc nhanh theo 3 cấp độ:
+Giao diện Trang chủ trực quan với khối Hero thống kê tiến độ, hệ thống cấp bậc (Hạt mầm → Mầm non → Kiểm lâm → Đại thụ), điểm kinh nghiệm (EXP) và bộ lọc nhanh theo 3 cấp độ:
 
 * **Cấp độ Cơ bản (Chương 1 – 3 | 15 bài):**
-  * *Chương 1 — Tầng Thảm Mục:* Cú pháp CSS, Bộ chọn cơ bản, Bộ chọn tổ hợp (`>`, `+`, `~`), Độ ưu tiên (`Specificity`, `@layer`) và bài tập Debug xung đột ưu tiên.
-  * *Chương 2 — Đất Mùn & Rễ Cây:* Hệ màu hiện đại (`HEX`, `RGB`, `HSL`, `OKLCH`), Đơn vị đo lường (`px`, `%`, `rem`, `em`, `vh/vw/dvh`), Box Model và Debug lỗi sập lề (Margin Collapse).
-  * *Chương 3 — Suối Nguồn Văn Bản:* Typography, Nhịp điệu chữ, Xử lý tràn văn bản (`ellipsis`, `line-clamp`), Nghệ thuật Background/Gradients và Dự án thiết kế trang bìa tạp chí thực vật.
+  * Chương 1 — Tầng Thảm Mục: Cú pháp CSS, Bộ chọn cơ bản, Bộ chọn tổ hợp (`>`, `+`, `~`), Độ ưu tiên (`Specificity`, `@layer`) và bài tập Debug xung đột ưu tiên.
+  * Chương 2 — Đất Mùn & Rễ Cây: Hệ màu hiện đại (`HEX`, `RGB`, `HSL`, `OKLCH`), Đơn vị đo lường (`px`, `%`, `rem`, `em`, `vh/vw/dvh`), Box Model và Debug lỗi sập lề (Margin Collapse).
+  * Chương 3 — Suối Nguồn Văn Bản: Typography, Nhịp điệu chữ, Xử lý tràn văn bản (`ellipsis`, `line-clamp`), Nghệ thuật Background/Gradients và Dự án thiết kế trang bìa tạp chí thực vật.
 * **Cấp độ Trung cấp (Chương 4 – 7 | 20 bài):**
-  * *Chương 4 — Rừng Tre Thẳng Tắp:* Flexbox toàn tập (trục chính/phụ, căn chỉnh, `flex-wrap`, `flex-grow/shrink/basis`) và Debug thanh điều hướng méo tỉ lệ.
-  * *Chương 5 — Tán Rừng Đa Tầng:* CSS Grid cơ bản (`fr`, `repeat`, `span`, `grid-template-areas`, `place-items`) và Dự án dàn trang Dashboard Khu bảo tồn.
-  * *Chương 6 — Mạng Lưới Cộng Sinh:* CSS Grid nâng cao (`auto-fit/auto-fill`, `minmax`, `dense`, `subgrid`), phối hợp thực chiến Grid & Flexbox và Debug vỡ cột lưới.
-  * *Chương 7 — Dây Leo & Tầng Gió:* Định vị (`relative`, `absolute`, `fixed`, `sticky`), Quản lý lớp phủ (`z-index`), Cắt hình (`aspect-ratio`, `clip-path`) và Dự án thẻ sinh vật có huy hiệu nổi.
+  * Chương 4 — Rừng Tre Thẳng Tắp: Flexbox toàn tập (trục chính/phụ, căn chỉnh, `flex-wrap`, `flex-grow/shrink/basis`) và Debug thanh điều hướng méo tỉ lệ.
+  * Chương 5 — Tán Rừng Đa Tầng: CSS Grid cơ bản (`fr`, `repeat`, `span`, `grid-template-areas`, `place-items`) và Dự án dàn trang Dashboard Khu bảo tồn.
+  * Chương 6 — Mạng Lưới Cộng Sinh: CSS Grid nâng cao (`auto-fit/auto-fill`, `minmax`, `dense`, `subgrid`), phối hợp thực chiến Grid & Flexbox và Debug vỡ cột lưới.
+  * Chương 7 — Dây Leo & Tầng Gió: Định vị (`relative`, `absolute`, `fixed`, `sticky`), Quản lý lớp phủ (`z-index`), Cắt hình (`aspect-ratio`, `clip-path`) và Dự án thẻ sinh vật có huy hiệu nổi.
 * **Cấp độ Nâng cao (Chương 8 – 10 | 15 bài):**
-  * *Chương 8 — Hoa Lá Biến Sắc:* Pseudo-classes tương tác, Bộ chọn cấu trúc cây (`:nth-child`), Bộ chọn logic hiện đại (`:is()`, `:where()`, `:not()`, `:has()`), Phần tử giả (`::before`, `::after`) và Debug tooltip.
-  * *Chương 9 — Thích Nghi Khí Hậu:* Mobile-First & `@media` Queries, Hàm co giãn mượt (`clamp()`, `min()`, `max()`), `@container` Queries, Biến CSS (`:root`, `light-dark()`) và Dự án bách khoa thực vật đa thiết bị.
-  * *Chương 10 — Đỉnh Rừng Đại Thụ:* Biến hình 2D/3D (`transform`, `perspective`), Chuyển tiếp (`transition`, `cubic-bezier`), Hoạt ảnh `@keyframes`, Hiệu ứng kính mờ (`backdrop-filter`, `mix-blend-mode`) và Trùm cuối Thẻ sinh vật 3D toàn diện.
+  * Chương 8 — Hoa Lá Biến Sắc: Pseudo-classes tương tác, Bộ chọn cấu trúc cây (`:nth-child`), Bộ chọn logic hiện đại (`:is()`, `:where()`, `:not()`, `:has()`), Phần tử giả (`::before`, `::after`) và Debug tooltip.
+  * Chương 9 — Thích Nghi Khí Hậu: Mobile-First & `@media` Queries, Hàm co giãn mượt (`clamp()`, `min()`, `max()`), `@container` Queries, Biến CSS (`:root`, `light-dark()`) và Dự án bách khoa thực vật đa thiết bị.
+  * Chương 10 — Đỉnh Rừng Đại Thụ: Biến hình 2D/3D (`transform`, `perspective`), Chuyển tiếp (`transition`, `cubic-bezier`), Hoạt ảnh `@keyframes`, Hiệu ứng kính mờ (`backdrop-filter`, `mix-blend-mode`) và Trùm cuối Thẻ sinh vật 3D toàn diện.
 
 ### 2. Phòng Thực Hành Cô Lập (Isolated Live Sandbox)
 
@@ -36,14 +36,14 @@ Giao diện Trang chủ trực quan với khối Hero thống kê tiến độ, 
 
 ### 3. Gamification & Bộ Sưu Tập 50 Thực Vật Bản Địa
 
-* **50 Minh họa SVG độc quyền:** Hoàn thành mỗi bài học để mở khóa một loài cây đặc trưng của Việt Nam (*Rêu đá Tam Đảo, Sâm Ngọc Linh, Sen hồng Đồng Tháp Mười, Trà Shan Tuyết, Đước Cần Giờ, Pơ Mu Hoàng Liên Sơn, Trầm Hương, Đại thụ Chò Chỉ Cúc Phương...*).
-* **Xuất ảnh Chứng nhận Khu Vườn:** Tạo và tải về tấm thiệp tổng kết PNG (`1200x630px`) vẽ bằng HTML5 Canvas hiển thị tên người học, tiến độ và trọn bộ lưới **50 loài cây (`10×5`)** đã sưu tầm.
+* **50 Minh họa SVG độc quyền:** Hoàn thành mỗi bài học để mở khóa một loài cây đặc trưng của Việt Nam (Rêu đá Tam Đảo, Sâm Ngọc Linh, Sen hồng Đồng Tháp Mười, Trà Shan Tuyết, Đước Cần Giờ, Pơ Mu Hoàng Liên Sơn, Trầm Hương, Đại thụ Chò Chỉ Cúc Phương...).
+* **Xuất ảnh Chứng nhận Khu Vườn:** Tạo và tải về tấm thiệp tổng kết PNG (`1200x630px`) vẽ bằng HTML5 Canvas hiển thị tên người học, tiến độ và trọn bộ lưới 50 loài cây (`10×5`) đã sưu tầm.
 * **Đấu trường "Tưới Cây Thần Tốc":** Mini-game phản xạ 60 giây rèn luyện kỹ năng viết các bộ chọn CSS phức tạp (`:nth-child`, attribute selectors, combinators).
 
 ### 4. Trải Nghiệm Không Khí Rừng & Tiện Ích
 
-* **Hai chế độ ánh sáng sống động:** Chuyển đổi mượt mà giữa **Nắng sớm** (hiệu ứng nắng xuyên tán lá kèm hạt nắng vàng óng) và **Đêm rừng** (nền xanh than thẫm kèm hiệu ứng đom đóm phát sáng bay lơ lửng bằng thuần CSS).
-* **Âm thanh chim rừng tổng hợp:** Sử dụng thuần **Web Audio API** (tổng hợp sóng âm biến điệu tần số kết hợp Stereo Panning) để giả lập tiếng chim rừng hót líu lo tự nhiên mà không cần tải tệp âm thanh ngoài.
+* **Hai chế độ ánh sáng sống động:** Chuyển đổi mượt mà giữa Nắng sớm và Đêm rừng.
+* **Âm thanh chim rừng tổng hợp:** Sử dụng thuần Web Audio API (tổng hợp sóng âm biến điệu tần số kết hợp Stereo Panning) để giả lập tiếng chim rừng hót líu lo tự nhiên mà không cần tải tệp âm thanh ngoài.
 * **Trạm Khí Tượng & Sổ tay CSS:** Cho phép thay đổi hiệu ứng thời tiết (Nắng hanh, Sương mù, Mưa rào, Cầu vồng) và mở nhanh ngăn kéo tra cứu cú pháp CSS ngay trong trang.
 * **Chia sẻ bài làm không cần Backend:** Đóng gói mã nguồn và bài học hiện tại thành chuỗi Base64 gắn trực tiếp vào URL Hash (`#share=...`) để gửi cho bạn bè xem ngay.
 

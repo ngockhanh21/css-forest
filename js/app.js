@@ -181,7 +181,7 @@ function applyForestTheme(darkMode) {
     icon,
     document.createTextNode(darkMode ? " Nắng sớm" : " Đêm rừng")
   );
-  document.querySelector('meta[name="theme-color"]').content = darkMode ? "#111C16" : "#F5F2EB";
+  document.querySelector('meta[name="theme-color"]').content = darkMode ? "#111C16" : "#E8EFE5";
 }
 
 async function toggleAmbience() {

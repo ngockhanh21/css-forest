@@ -7,8 +7,11 @@ const elements = {
   ambienceVolume: document.querySelector("#ambience-volume"),
   appShell: document.querySelector(".app-shell"),
   applySolution: document.querySelector("#apply-solution"),
+  backHome: document.querySelector("#back-home"),
   boxModelToggle: document.querySelector("#box-model-toggle"),
   capstoneBanner: document.querySelector("#capstone-banner"),
+  chapterGrid: document.querySelector("#chapter-grid"),
+  chapterFilters: [...document.querySelectorAll("[data-level-filter]")],
   debugBanner: document.querySelector("#debug-banner"),
   chapter: document.querySelector("#lesson-chapter"),
   checkButton: document.querySelector("#check-result"),
@@ -18,6 +21,8 @@ const elements = {
   closeCheatSheet: document.querySelector("#close-cheat-sheet"),
   closeSolution: document.querySelector("#close-solution"),
   counter: document.querySelector("#lesson-counter"),
+  completionRing: document.querySelector("#completion-ring"),
+  continueLesson: document.querySelector("#continue-lesson"),
   downloadTerrarium: document.querySelector("#download-terrarium"),
   successDialog: document.querySelector("#success-dialog"),
   successTitle: document.querySelector("#success-title"),
@@ -33,6 +38,15 @@ const elements = {
   progress: document.querySelector("#forest-progress"),
   progressCount: document.querySelector("#progress-count"),
   progressPercent: document.querySelector("#progress-percent"),
+  totalExp: document.querySelector("#total-exp"),
+  heroExp: document.querySelector("#hero-exp"),
+  explorerLevel: document.querySelector("#explorer-level"),
+  homeView: document.querySelector("#home-view"),
+  workspaceView: document.querySelector("#workspace-view"),
+  homeNav: document.querySelector("#home-nav"),
+  workspaceNav: document.querySelector("#workspace-nav"),
+  nextLesson: document.querySelector("#next-lesson"),
+  workspaceExp: document.querySelector("#workspace-exp"),
   experienceStatus: document.querySelector("#experience-status"),
   hintButton: document.querySelector("#hint-button"),
   hintButtonLabel: document.querySelector("#hint-button-label"),
@@ -73,6 +87,7 @@ const failedAttemptsByLesson = new Map();
 let lessons = [];
 let currentLesson = null;
 let currentHintIndex = 0;
+let activeChapterFilter = "all";
 let switchTimer;
 let storageReadFailed = false;
 let experienceStatusTimer;
@@ -102,6 +117,20 @@ elements.openTerrarium.addEventListener("click", () => {
   renderTerrarium();
   elements.terrariumDialog.showModal();
 });
+elements.homeNav.addEventListener("click", showHomeView);
+elements.workspaceNav.addEventListener("click", showWorkspaceView);
+elements.backHome.addEventListener("click", showHomeView);
+elements.continueLesson.addEventListener("click", showWorkspaceView);
+elements.nextLesson.addEventListener("click", continueToNextLesson);
+for (const filterButton of elements.chapterFilters) {
+  filterButton.addEventListener("click", () => {
+    activeChapterFilter = filterButton.dataset.levelFilter;
+    for (const button of elements.chapterFilters) {
+      button.setAttribute("aria-pressed", String(button === filterButton));
+    }
+    renderChapterCards();
+  });
+}
 elements.hintButton.addEventListener("click", revealNextHint);
 elements.solutionButton.addEventListener("click", openSolution);
 elements.closeSolution.addEventListener("click", () => elements.solutionDialog.close());
@@ -320,7 +349,6 @@ async function loadCurriculum() {
       }
     }
 
-    renderNavigation();
     elements.counter.textContent = `${lessons.length} bài học`;
     elements.openTerrarium.disabled = false;
     updateProgress();
@@ -339,89 +367,191 @@ async function loadCurriculum() {
     message.setAttribute("role", "alert");
     message.textContent = "Không tải được lộ trình. Hãy kiểm tra tệp curriculum.json rồi tải lại trang.";
     elements.lessonNav.append(message);
+    elements.chapterGrid.replaceChildren(message.cloneNode(true));
     elements.sandboxStatus.textContent = "Lộ trình học chưa sẵn sàng.";
   }
 }
 
-function renderNavigation() {
-  const groupedLessons = new Map();
-  for (const lesson of lessons) {
-    if (!groupedLessons.has(lesson.chapter)) {
-      groupedLessons.set(lesson.chapter, []);
-    }
-    groupedLessons.get(lesson.chapter).push(lesson);
+function renderNavigation(activeLesson = currentLesson || lessons[0]) {
+  if (!activeLesson) {
+    return;
   }
-
+  const chapterLessons = lessons.filter(lesson => lesson.chapterId === activeLesson.chapterId);
   const fragment = document.createDocumentFragment();
-  for (const [chapterName, chapterLessons] of groupedLessons) {
-    const group = document.createElement("section");
-    group.className = "chapter-group";
+  for (const [index, lesson] of chapterLessons.entries()) {
+    const button = document.createElement("button");
+    button.className = "lesson-link";
+    if (lesson.isCapstone) {
+      button.classList.add("lesson-link--capstone");
+    }
+    if (lesson.type === "debug") {
+      button.classList.add("lesson-link--debug");
+    }
+    button.type = "button";
+    button.dataset.lessonId = lesson.id;
+    button.setAttribute(
+      "aria-label",
+      lesson.isCapstone
+        ? `${lesson.title} — Thử thách Tổng hợp Tầng Rừng`
+        : lesson.type === "debug"
+          ? `${lesson.title} — Nhiệm vụ Cứu Rừng (Debug)`
+          : lesson.title
+    );
+    button.addEventListener("click", () => selectLesson(lesson));
 
-    const heading = document.createElement("h2");
-    heading.className = "chapter-title";
-    heading.textContent = chapterName;
-    group.append(heading);
-
-    for (const lesson of chapterLessons) {
-      const button = document.createElement("button");
-      button.className = "lesson-link";
-      if (lesson.isCapstone) {
-        button.classList.add("lesson-link--capstone");
-      }
-      if (lesson.type === "debug") {
-        button.classList.add("lesson-link--debug");
-      }
-      button.type = "button";
-      button.dataset.lessonId = lesson.id;
-      button.setAttribute(
-        "aria-label",
-        lesson.isCapstone
-          ? `${lesson.title} — Thử thách Tổng hợp Tầng Rừng`
-          : lesson.type === "debug"
-            ? `${lesson.title} — Nhiệm vụ Cứu Rừng (Debug)`
-            : lesson.title
-      );
-      button.addEventListener("click", () => selectLesson(lesson));
-
-      const status = document.createElement("span");
-      status.className = "lesson-status-icon";
-      status.setAttribute("aria-hidden", "true");
-      if (completedLessons.has(lesson.id)) {
-        status.classList.add("lesson-status-icon--done");
-        status.replaceChildren(createLeafIcon());
-      } else {
-        status.textContent = "○";
-      }
-
-      const title = document.createElement("span");
-      title.className = "lesson-name";
-      const titleText = document.createElement("span");
-      titleText.className = "lesson-name-text";
-      titleText.textContent = lesson.title;
-      title.append(titleText);
-      if (lesson.isCapstone) {
-        const badge = document.createElement("span");
-        badge.className = "capstone-badge";
-        badge.setAttribute("aria-hidden", "true");
-        badge.textContent = "✦";
-        title.append(badge);
-      }
-      if (lesson.type === "debug") {
-        const badge = document.createElement("span");
-        badge.className = "debug-badge";
-        badge.setAttribute("aria-label", "Nhiệm vụ Cứu Rừng (Debug)");
-        badge.textContent = "Debug";
-        title.append(badge);
-      }
-
-      button.append(status, title);
-      group.append(button);
+    const status = document.createElement("span");
+    status.className = "lesson-status-icon";
+    status.setAttribute("aria-hidden", "true");
+    if (completedLessons.has(lesson.id)) {
+      status.classList.add("lesson-status-icon--done");
+      status.replaceChildren(createLeafIcon());
+    } else {
+      status.textContent = String(index + 1).padStart(2, "0");
     }
 
-    fragment.append(group);
+    const title = document.createElement("span");
+    title.className = "lesson-name";
+    title.textContent = lesson.title;
+    button.append(status, title);
+
+    if (lesson.isCapstone || lesson.type === "debug") {
+      const badge = document.createElement("span");
+      badge.className = lesson.isCapstone ? "capstone-badge" : "debug-badge";
+      badge.setAttribute("aria-hidden", "true");
+      badge.textContent = lesson.isCapstone ? "Tổng hợp" : "Debug";
+      button.append(badge);
+    }
+
+    if (lesson.id === activeLesson.id) {
+      button.setAttribute("aria-current", "page");
+    }
+    fragment.append(button);
   }
 
   elements.lessonNav.replaceChildren(fragment);
+}
+
+function renderChapterCards() {
+  if (lessons.length === 0) {
+    return;
+  }
+
+  const chapters = [...new Map(lessons.map(lesson => [lesson.chapterId, lesson])).values()]
+    .sort((left, right) => left.chapterId - right.chapterId);
+  const fragment = document.createDocumentFragment();
+  for (const chapterLesson of chapters) {
+    const chapterLessons = lessons.filter(lesson => lesson.chapterId === chapterLesson.chapterId);
+    if (activeChapterFilter !== "all" && getChapterLevelFilter(chapterLesson.chapterId) !== activeChapterFilter) {
+      continue;
+    }
+
+    const completedCount = chapterLessons.filter(lesson => completedLessons.has(lesson.id)).length;
+    const duration = chapterLessons.reduce((total, lesson) =>
+      total + (Number.parseInt(lesson.duration, 10) || 0), 0);
+    const exp = chapterLessons.reduce((total, lesson) => total + lesson.exp, 0);
+    const card = document.createElement("article");
+    card.className = "chapter-card";
+    card.dataset.chapterId = String(chapterLesson.chapterId);
+
+    const art = document.createElement("div");
+    art.className = "chapter-art";
+    art.setAttribute("aria-hidden", "true");
+    art.innerHTML = PLANT_SVGS[chapterLesson.plantId];
+
+    const metadata = document.createElement("div");
+    metadata.className = "chapter-card-content";
+    const eyebrow = document.createElement("div");
+    eyebrow.className = "chapter-card-kicker";
+    const chapterNumber = document.createElement("span");
+    chapterNumber.textContent = `CHƯƠNG ${String(chapterLesson.chapterId).padStart(2, "0")}`;
+    const level = document.createElement("span");
+    level.className = `level-badge level-badge--${getChapterLevelFilter(chapterLesson.chapterId)}`;
+    level.textContent = chapterLesson.chapterLevel;
+    eyebrow.append(chapterNumber, level);
+
+    const title = document.createElement("h3");
+    title.textContent = chapterLesson.chapter.replace(/^Chương \d+:\s*/, "");
+    const summary = document.createElement("p");
+    summary.className = "chapter-summary";
+    summary.textContent = chapterLesson.chapterSummary;
+
+    const progressHeading = document.createElement("div");
+    progressHeading.className = "chapter-progress-heading";
+    const progressLabel = document.createElement("span");
+    progressLabel.textContent = `${completedCount}/${chapterLessons.length} bài học`;
+    const percent = document.createElement("span");
+    percent.textContent = `${Math.round(completedCount / chapterLessons.length * 100)}%`;
+    progressHeading.append(progressLabel, percent);
+
+    const progress = document.createElement("progress");
+    progress.className = "chapter-progress";
+    progress.max = chapterLessons.length;
+    progress.value = completedCount;
+    progress.setAttribute("aria-label", `Tiến độ chương ${chapterLesson.chapterId}`);
+
+    const stats = document.createElement("div");
+    stats.className = "chapter-stats";
+    const durationLabel = document.createElement("span");
+    durationLabel.textContent = `${duration} phút`;
+    const expLabel = document.createElement("span");
+    expLabel.textContent = `${exp} EXP`;
+    stats.append(durationLabel, expLabel);
+
+    const enter = document.createElement("button");
+    enter.className = "chapter-enter";
+    enter.type = "button";
+    enter.textContent = "Vào chương học →";
+    enter.addEventListener("click", () => {
+      const lesson = currentLesson?.chapterId === chapterLesson.chapterId
+        ? currentLesson
+        : chapterLessons.find(item => !completedLessons.has(item.id)) || chapterLessons[0];
+      selectLesson(lesson, false);
+      showWorkspaceView();
+    });
+
+    metadata.append(eyebrow, title, summary, progressHeading, progress, stats, enter);
+    card.append(art, metadata);
+    fragment.append(card);
+  }
+
+  elements.chapterGrid.replaceChildren(fragment);
+}
+
+function getChapterLevelFilter(chapterId) {
+  if (chapterId <= 3) {
+    return "basic";
+  }
+  return chapterId <= 7 ? "intermediate" : "advanced";
+}
+
+function showHomeView() {
+  elements.homeView.hidden = false;
+  elements.workspaceView.hidden = true;
+  elements.homeNav.setAttribute("aria-current", "page");
+  elements.workspaceNav.removeAttribute("aria-current");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function showWorkspaceView() {
+  if (!currentLesson && lessons.length > 0) {
+    selectLesson(lessons[0], false);
+  }
+  elements.homeView.hidden = true;
+  elements.workspaceView.hidden = false;
+  elements.workspaceNav.setAttribute("aria-current", "page");
+  elements.homeNav.removeAttribute("aria-current");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function continueToNextLesson() {
+  if (!currentLesson) {
+    return;
+  }
+  const currentIndex = lessons.findIndex(lesson => lesson.id === currentLesson.id);
+  const nextLesson = lessons[currentIndex + 1];
+  if (nextLesson) {
+    selectLesson(nextLesson);
+  }
 }
 
 function selectLesson(lesson, animate = true) {
@@ -441,6 +571,14 @@ function selectLesson(lesson, animate = true) {
 
 function renderLesson(lesson) {
   elements.chapter.textContent = lesson.chapter;
+  const chapterLessonIndex = lessons
+    .filter(item => item.chapterId === lesson.chapterId)
+    .findIndex(item => item.id === lesson.id);
+  elements.workspaceExp.textContent =
+    `Chương ${lesson.chapterId} / 10 · Bài ${chapterLessonIndex + 1} / 5`;
+  elements.continueLesson.textContent = `Tiếp tục bài đang học →`;
+  elements.nextLesson.disabled = lessons[lessons.length - 1]?.id === lesson.id;
+  elements.nextLesson.textContent = elements.nextLesson.disabled ? "Đã đến bài cuối" : "Bài tiếp theo →";
   elements.capstoneBanner.hidden = !lesson.isCapstone;
   const isDebugLesson = lesson.type === "debug";
   elements.debugBanner.hidden = !isDebugLesson;
@@ -465,14 +603,7 @@ function renderLesson(lesson) {
   currentHintIndex = 0;
   updateHintInterface();
   elements.solutionButton.hidden = (failedAttemptsByLesson.get(lesson.id) || 0) < 3;
-
-  for (const button of elements.lessonNav.querySelectorAll(".lesson-link")) {
-    if (button.dataset.lessonId === lesson.id) {
-      button.setAttribute("aria-current", "page");
-    } else {
-      button.removeAttribute("aria-current");
-    }
-  }
+  renderNavigation(lesson);
 
   elements.htmlEditor.dispatchEvent(new Event("input", { bubbles: true }));
   elements.cssEditor.dispatchEvent(new Event("input", { bubbles: true }));
@@ -548,6 +679,7 @@ function applyPendingSharedWork() {
   selectLesson(lesson, false);
   elements.cssEditor.value = userCss;
   elements.cssEditor.dispatchEvent(new Event("input", { bubbles: true }));
+  showWorkspaceView();
   setSandboxStatus("Đã tải mã CSS được chia sẻ. Bản xem trước đang cập nhật.");
 }
 
@@ -1085,7 +1217,7 @@ function showStorageStatus(message) {
 
 function renderTerrarium() {
   const fragment = document.createDocumentFragment();
-  const plantLessons = lessons.filter(lesson => lesson.type !== "debug");
+  const plantLessons = lessons;
   const unlockedPlants = plantLessons.filter(lesson => completedLessons.has(lesson.id)).length;
   elements.terrariumSummary.textContent = `${unlockedPlants} / ${plantLessons.length} loài cây đã được mở khóa`;
   elements.terrariumExportStatus.textContent = "";
@@ -1134,11 +1266,10 @@ async function exportTerrariumCard() {
   elements.downloadTerrarium.disabled = true;
   elements.terrariumExportStatus.textContent = "Đang vẽ chứng nhận khu vườn...";
   try {
-    const unlockedLessons = lessons.filter(lesson =>
-      lesson.type !== "debug" && completedLessons.has(lesson.id));
-    const plantImages = await Promise.all(unlockedLessons.map(async lesson => ({
+    const plantImages = await Promise.all(lessons.map(async lesson => ({
       lesson,
-      image: await loadPlantImage(lesson)
+      image: await loadPlantImage(lesson),
+      unlocked: completedLessons.has(lesson.id)
     })));
     const canvas = document.createElement("canvas");
     canvas.width = 1200;
@@ -1213,31 +1344,62 @@ function drawTerrariumCard(context, learnerName, plantImages) {
   context.fillStyle = "#9FCB70";
   context.fill();
 
-  if (plantImages.length === 0) {
-    context.textAlign = "center";
-    context.fillStyle = "#D2DED5";
-    context.font = "500 20px Segoe UI, Tahoma, sans-serif";
-    context.fillText("Hoàn thành bài học đầu tiên để trồng cây vào khu vườn.", 600, 398);
-    return;
-  }
-
-  const columns = Math.min(5, plantImages.length);
-  const rows = Math.ceil(plantImages.length / columns);
+  const columns = 10;
+  const rows = 5;
+  const gridX = 72;
+  const gridY = 242;
   const cellWidth = 1056 / columns;
-  const rowHeight = 98;
-  const startY = 284 + (3 - rows) * 42;
-  const imageSize = 68;
+  const rowHeight = 68;
+  const imageSize = 43;
   context.textAlign = "center";
   for (const [index, item] of plantImages.entries()) {
     const column = index % columns;
     const row = Math.floor(index / columns);
-    const centerX = 72 + cellWidth * (column + 0.5);
-    const imageY = startY + row * rowHeight;
-    context.drawImage(item.image, centerX - imageSize / 2, imageY, imageSize, imageSize);
-    context.fillStyle = "#EAE3D2";
-    context.font = "600 14px Segoe UI, Tahoma, sans-serif";
-    context.fillText(item.lesson.plantReward, centerX, imageY + 84, cellWidth - 10);
+    const cellX = gridX + column * cellWidth;
+    const cellY = gridY + row * rowHeight;
+    drawRoundedRectangle(context, cellX + 2, cellY + 2, cellWidth - 4, rowHeight - 4, 8);
+    context.fillStyle = item.unlocked ? "rgb(200 230 92 / 11%)" : "rgb(255 255 255 / 4%)";
+    context.fill();
+    context.strokeStyle = item.unlocked ? "rgb(200 230 92 / 35%)" : "rgb(234 227 210 / 12%)";
+    context.lineWidth = 1;
+    context.stroke();
+    const centerX = cellX + cellWidth / 2;
+    context.save();
+    context.globalAlpha = item.unlocked ? 1 : 0.22;
+    context.drawImage(item.image, centerX - imageSize / 2, cellY + 3, imageSize, imageSize);
+    context.restore();
+    context.fillStyle = item.unlocked ? "#EAE3D2" : "#A5B6AA";
+    context.font = "600 9px Segoe UI, Tahoma, sans-serif";
+    drawWrappedCanvasText(context, item.lesson.plantReward, centerX, cellY + 52, cellWidth - 8, 10, 2);
   }
+}
+
+function drawWrappedCanvasText(context, text, centerX, baselineY, maxWidth, lineHeight, maxLines) {
+  const words = text.split(/\s+/);
+  const lines = [];
+  let line = "";
+  for (const word of words) {
+    const candidate = line ? `${line} ${word}` : word;
+    if (line && context.measureText(candidate).width > maxWidth) {
+      lines.push(line);
+      line = word;
+    } else {
+      line = candidate;
+    }
+  }
+  if (line) {
+    lines.push(line);
+  }
+
+  const visibleLines = lines.slice(0, maxLines);
+  if (lines.length > maxLines) {
+    const lastLine = visibleLines[maxLines - 1];
+    visibleLines[maxLines - 1] = `${lastLine.slice(0, Math.max(1, lastLine.length - 1))}…`;
+  }
+  const firstBaseline = baselineY - ((visibleLines.length - 1) * lineHeight) / 2;
+  visibleLines.forEach((canvasLine, index) => {
+    context.fillText(canvasLine, centerX, firstBaseline + index * lineHeight, maxWidth);
+  });
 }
 
 function drawRoundedRectangle(context, x, y, width, height, radius) {
@@ -1297,12 +1459,26 @@ function updateProgress() {
     ? Math.round((completedLessons.size / lessons.length) * 100)
     : 0;
   const courseComplete = lessons.length > 0 && completedLessons.size === lessons.length;
+  const totalExp = lessons.reduce((total, lesson) =>
+    total + (completedLessons.has(lesson.id) ? lesson.exp : 0), 0);
   elements.progress.value = percentage;
   elements.progress.textContent = `${percentage}%`;
   elements.progressPercent.textContent = `${percentage}%`;
   elements.progressCount.textContent = `${completedLessons.size} / ${lessons.length} bài học đã hoàn thành`;
+  elements.completionRing.style.setProperty("--completion", `${percentage * 3.6}deg`);
+  elements.completionRing.setAttribute("aria-label", `${percentage}% hoàn thành`);
+  elements.totalExp.textContent = totalExp.toLocaleString("vi-VN");
+  elements.heroExp.textContent = totalExp.toLocaleString("vi-VN");
+  elements.explorerLevel.textContent = totalExp >= 5000
+    ? "Đại thụ"
+    : totalExp >= 2000
+      ? "Kiểm lâm"
+      : totalExp >= 500
+        ? "Mầm non"
+        : "Hạt mầm";
   elements.weatherSelect.querySelector('option[value="rainbow"]').disabled = !courseComplete;
   if (!courseComplete && elements.weatherSelect.value === "rainbow") {
     applyWeather("sunny");
   }
+  renderChapterCards();
 }

@@ -17,163 +17,211 @@
       <path d="m60 89-4-31m28 5-2-26m-3 74 31-4"></path>
     </svg>
 
-    <div class="app-shell">
-      <aside class="sidebar" aria-label="Điều hướng khóa học">
-        <a class="brand" href="./index.html" aria-label="Khu rừng CSS, về đầu trang">
-          <span class="brand-mark" aria-hidden="true">
-            <svg viewBox="0 0 32 32">
-              <path d="M25.8 5.2C15.2 5.5 7 9.5 6 17.7c-.7 5.2 3.1 8.5 7.4 7.3 7.8-2.2 11.6-12.1 12.4-19.8Z"></path>
-              <path d="M7.4 26.1c4-5.8 8.8-10.6 15.8-15.7"></path>
-            </svg>
-          </span>
-          <span class="brand-copy">
-            <span class="brand-name">Khu rừng CSS</span>
-            <span class="brand-caption">Học từng chiếc lá</span>
-          </span>
-        </a>
+    <header class="top-navbar">
+      <a class="brand" href="./index.html" aria-label="Khu rừng CSS, về trang chủ">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32">
+            <path d="M25.8 5.2C15.2 5.5 7 9.5 6 17.7c-.7 5.2 3.1 8.5 7.4 7.3 7.8-2.2 11.6-12.1 12.4-19.8Z"></path>
+            <path d="M7.4 26.1c4-5.8 8.8-10.6 15.8-15.7"></path>
+          </svg>
+        </span>
+        <span class="brand-copy">
+          <span class="brand-name">Khu rừng CSS</span>
+          <span class="brand-caption">Học từng chiếc lá</span>
+        </span>
+      </a>
 
-        <section class="forest-progress" aria-labelledby="progress-title">
-          <div class="progress-heading">
-            <span id="progress-title">Độ phủ xanh khu rừng</span>
-            <span id="progress-percent" class="progress-percent">0%</span>
+      <nav class="primary-navigation" aria-label="Điều hướng chính">
+        <button id="home-nav" class="nav-button" type="button" data-view="home" aria-current="page">Trang chủ</button>
+        <button id="workspace-nav" class="nav-button" type="button" data-view="workspace">Phòng thực hành</button>
+        <button id="open-terrarium" class="nav-button" type="button" disabled>Khu vườn của tôi</button>
+        <button id="open-speedrun" class="nav-button nav-button--arena" type="button">⚡ Đấu trường Selector</button>
+      </nav>
+
+      <div class="navbar-controls">
+        <span class="exp-pill" aria-label="Tổng điểm kinh nghiệm">
+          <span>EXP</span>
+          <strong id="total-exp">0</strong>
+        </span>
+        <div class="experience-controls" aria-label="Tùy chọn trải nghiệm">
+          <button id="theme-toggle" class="experience-button" type="button" aria-pressed="false" aria-label="Chuyển sang Đêm rừng">
+            <span aria-hidden="true">☾</span> Đêm rừng
+          </button>
+          <button id="ambience-toggle" class="experience-button" type="button" aria-pressed="false">
+            Chim rừng: Tắt
+          </button>
+          <label class="volume-control" for="ambience-volume">
+            <span>Âm lượng</span>
+            <input id="ambience-volume" type="range" min="0" max="100" value="22" aria-label="Âm lượng tiếng chim rừng">
+          </label>
+          <label class="weather-control" for="weather-select">
+            <span>Trạm Khí Tượng</span>
+            <select id="weather-select" aria-label="Chọn thời tiết khu rừng">
+              <option value="sunny">Nắng Hanh</option>
+              <option value="mist">Sương Mù Sáng Sớm</option>
+              <option value="rain">Mưa Rào Nhiệt Đới</option>
+              <option value="rainbow" disabled>Cầu Vồng Sau Mưa</option>
+            </select>
+          </label>
+        </div>
+      </div>
+      <span id="experience-status" class="experience-status" role="status" aria-live="polite"></span>
+      <p id="storage-status" class="storage-status" role="status" hidden></p>
+    </header>
+
+    <main class="app-shell">
+      <section id="home-view" class="home-view" aria-labelledby="home-title">
+        <section class="hero-banner">
+          <div class="hero-copy">
+            <p class="eyebrow">Lộ trình thám hiểm · 10 tầng rừng · 50 bài học</p>
+            <h1 id="home-title">Học CSS Như Một Nhà Thám Hiểm Rừng Xanh</h1>
+            <p>Khám phá từng tầng kiến thức, thực hành trong khu vườn cô lập và vun trồng bộ sưu tập thực vật Việt Nam của riêng bạn.</p>
+            <button id="continue-lesson" class="complete-button hero-continue" type="button">Tiếp tục bài đang học</button>
           </div>
-          <progress id="forest-progress" max="100" value="0" aria-label="Tiến độ hoàn thành khóa học">0%</progress>
-          <p id="progress-count" class="progress-count">0 / 15 bài học đã hoàn thành</p>
-          <button id="open-terrarium" class="terrarium-button" type="button" disabled>Xem Khu Vườn</button>
-          <button id="open-speedrun" class="speedrun-button" type="button">⚡ Đấu Trường Selector</button>
-          <p id="storage-status" class="storage-status" role="status" hidden></p>
+          <div class="hero-stats" aria-label="Tiến độ hành trình">
+            <div class="completion-ring" id="completion-ring" role="img" aria-label="0 phần trăm hoàn thành">
+              <div>
+                <span id="progress-percent" class="progress-percent">0%</span>
+                <span>hoàn thành</span>
+              </div>
+            </div>
+            <progress id="forest-progress" class="screen-reader-only" max="100" value="0" aria-label="Tiến độ hoàn thành khóa học">0%</progress>
+            <p id="progress-count" class="progress-count">0 / 50 bài học đã hoàn thành</p>
+            <div class="explorer-level">
+              <span>Cấp bậc hiện tại</span>
+              <strong id="explorer-level">Hạt mầm</strong>
+            </div>
+            <div class="hero-exp">
+              <span>Tổng điểm</span>
+              <strong><span id="hero-exp">0</span> EXP</strong>
+            </div>
+          </div>
+          <svg class="hero-leaf hero-leaf--one" viewBox="0 0 120 120" aria-hidden="true">
+            <path d="M104 12C55 14 18 34 15 73c-2 23 13 37 33 32 34-8 51-51 56-93Z"></path>
+            <path d="M24 99c19-26 42-46 72-68"></path>
+          </svg>
         </section>
 
-        <nav class="course-navigation" aria-label="Danh sách chương và bài học">
-          <p class="navigation-label">Lộ trình học</p>
-          <div id="lesson-nav" class="lesson-navigation">
+        <section class="chapter-catalog" aria-labelledby="chapter-catalog-title">
+          <div class="catalog-heading">
+            <div>
+              <p class="eyebrow">Chọn lối đi</p>
+              <h2 id="chapter-catalog-title">Mười chương, một khu rừng rộng mở</h2>
+            </div>
+            <p id="lesson-counter" class="lesson-counter">50 bài học</p>
+          </div>
+          <div class="chapter-filters" role="group" aria-label="Lọc chương theo cấp độ">
+            <button class="filter-button" type="button" data-level-filter="all" aria-pressed="true">Tất cả (10 chương)</button>
+            <button class="filter-button" type="button" data-level-filter="basic" aria-pressed="false">Cơ bản (Chương 1–3)</button>
+            <button class="filter-button" type="button" data-level-filter="intermediate" aria-pressed="false">Trung cấp (Chương 4–7)</button>
+            <button class="filter-button" type="button" data-level-filter="advanced" aria-pressed="false">Nâng cao (Chương 8–10)</button>
+          </div>
+          <div id="chapter-grid" class="chapter-grid" aria-live="polite">
             <p class="loading-message">Đang mở lối vào khu rừng...</p>
           </div>
-        </nav>
-
-        <p class="sidebar-note">
-          <svg viewBox="0 0 20 20" aria-hidden="true">
-            <path d="M16.5 3.5C10 3.7 5 6.2 4.4 11.2c-.4 3.2 1.9 5.1 4.5 4.4 4.8-1.3 7.1-7.4 7.6-12.1Z"></path>
-            <path d="M5.2 16.3c2.4-3.5 5.3-6.4 9.5-9.5"></path>
-          </svg>
-          Mỗi bài học là một mầm xanh mới.
-        </p>
-      </aside>
-
-      <main id="workspace" class="workspace">
-        <header class="workspace-header">
-          <div>
-            <p id="lesson-chapter" class="eyebrow">Khu rừng đang thức giấc</p>
-            <p id="capstone-banner" class="capstone-banner" hidden>✦ Thử thách Tổng hợp Tầng Rừng</p>
-            <p id="debug-banner" class="debug-banner" hidden>Nhiệm vụ Cứu Rừng (Debug)</p>
-            <h1 id="lesson-title" aria-live="polite">Chào mừng bạn đến với khu rừng CSS</h1>
-          </div>
-          <div class="workspace-header-tools">
-            <div class="experience-controls" aria-label="Tùy chọn trải nghiệm">
-              <button id="theme-toggle" class="experience-button" type="button" aria-pressed="false" aria-label="Chuyển sang Đêm rừng">
-                <span aria-hidden="true">☾</span> Đêm rừng
-              </button>
-              <button id="ambience-toggle" class="experience-button" type="button" aria-pressed="false">
-                Chim rừng: Tắt
-              </button>
-              <label class="volume-control" for="ambience-volume">
-                <span>Âm lượng</span>
-                <input id="ambience-volume" type="range" min="0" max="100" value="22" aria-label="Âm lượng tiếng chim rừng">
-              </label>
-              <label class="weather-control" for="weather-select">
-                <span>Trạm Khí Tượng</span>
-                <select id="weather-select" aria-label="Chọn thời tiết khu rừng">
-                  <option value="sunny">Nắng Hanh</option>
-                  <option value="mist">Sương Mù Sáng Sớm</option>
-                  <option value="rain">Mưa Rào Nhiệt Đới</option>
-                  <option value="rainbow" disabled>Cầu Vồng Sau Mưa</option>
-                </select>
-              </label>
-            </div>
-            <span id="experience-status" class="experience-status" role="status" aria-live="polite"></span>
-            <span id="lesson-counter" class="lesson-counter">15 bài học</span>
-          </div>
-        </header>
-
-        <section class="theory-panel panel" aria-labelledby="theory-heading">
-          <div class="section-heading">
-            <span class="section-icon section-icon--theory" aria-hidden="true">01</span>
-            <div>
-              <p class="eyebrow">Khám phá</p>
-              <h2 id="theory-heading">Tìm hiểu lý thuyết</h2>
-            </div>
-          </div>
-          <div id="theory-content" class="theory-content">
-            <p>Nội dung bài học sẽ xuất hiện tại đây.</p>
-          </div>
         </section>
+      </section>
 
-        <section class="nursery-panel panel" aria-labelledby="nursery-heading">
-          <div class="nursery-heading">
+      <section id="workspace-view" class="workspace-view" aria-label="Phòng thực hành" hidden>
+        <div class="chapter-toolbar">
+          <button id="back-home" class="back-home-button" type="button">← Về Trang chủ</button>
+          <nav id="lesson-nav" class="lesson-navigation" aria-label="Các bài học trong chương"></nav>
+          <button id="next-lesson" class="next-lesson-button" type="button">Bài tiếp theo →</button>
+        </div>
+
+        <div id="workspace" class="workspace">
+          <header class="workspace-header">
+            <div>
+              <p id="lesson-chapter" class="eyebrow">Khu rừng đang thức giấc</p>
+              <p id="capstone-banner" class="capstone-banner" hidden>✦ Thử thách Tổng hợp Tầng Rừng</p>
+              <p id="debug-banner" class="debug-banner" hidden>Nhiệm vụ Cứu Rừng (Debug)</p>
+              <h1 id="lesson-title" aria-live="polite">Chào mừng bạn đến với khu rừng CSS</h1>
+            </div>
+            <div class="workspace-header-tools">
+              <span id="workspace-exp" class="lesson-counter">Chương 1 / 10</span>
+            </div>
+          </header>
+
+          <section class="theory-panel panel" aria-labelledby="theory-heading">
             <div class="section-heading">
-              <span class="section-icon section-icon--practice" aria-hidden="true">02</span>
+              <span class="section-icon section-icon--theory" aria-hidden="true">01</span>
               <div>
-                <p class="eyebrow">Thực hành</p>
-                <h2 id="nursery-heading">Vườn ươm thực hành</h2>
+                <p class="eyebrow">Khám phá</p>
+                <h2 id="theory-heading">Tìm hiểu lý thuyết</h2>
               </div>
             </div>
-            <div class="plant-reward">
-              <span class="plant-reward-label">Phần thưởng bài học</span>
-              <strong id="plant-reward">Đang chờ bạn khám phá</strong>
+            <div id="theory-content" class="theory-content">
+              <p>Nội dung bài học sẽ xuất hiện tại đây.</p>
             </div>
-          </div>
+          </section>
 
-          <p id="challenge-text" class="challenge-text">Chọn một bài học để bắt đầu thử sức.</p>
-          <div class="practice-tools">
-            <div class="hint-tool">
-              <button id="hint-button" class="hint-button" type="button" disabled>
-                <span id="hint-button-label">Gợi ý từ Kiểm lâm</span> <span id="hint-count">0/3</span>
-              </button>
-              <p id="hint-message" class="hint-message" role="status" aria-live="polite">Gợi ý sẽ xuất hiện tại đây.</p>
-            </div>
-            <button id="solution-button" class="solution-button" type="button" hidden>Xem lời giải mẫu</button>
-          </div>
-
-          <div class="sandbox-grid">
-            <div class="editor-column">
-              <label class="editor-label" for="html-editor">HTML thực hành</label>
-              <textarea id="html-editor" class="code-editor" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Mã HTML thực hành"></textarea>
-
-              <label class="editor-label editor-label--css" for="css-editor">CSS của bạn</label>
-              <textarea id="css-editor" class="code-editor code-editor--css" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Mã CSS thực hành"></textarea>
-
-              <div class="practice-actions">
-                <p id="sandbox-status" class="sandbox-status" aria-live="polite">Bản xem trước cập nhật khi bạn viết.</p>
-                <div class="practice-buttons">
-                  <button id="reset-code" class="reset-button" type="button" disabled>Khôi phục mã gốc</button>
-                  <button id="check-result" class="complete-button" type="button" disabled>Kiểm tra kết quả</button>
-                  <button id="share-work" class="share-button" type="button">🔗 Chia sẻ bài làm</button>
+          <section class="nursery-panel panel" aria-labelledby="nursery-heading">
+            <div class="nursery-heading">
+              <div class="section-heading">
+                <span class="section-icon section-icon--practice" aria-hidden="true">02</span>
+                <div>
+                  <p class="eyebrow">Thực hành</p>
+                  <h2 id="nursery-heading">Vườn ươm thực hành</h2>
                 </div>
               </div>
+              <div class="plant-reward">
+                <span class="plant-reward-label">Phần thưởng bài học</span>
+                <strong id="plant-reward">Đang chờ bạn khám phá</strong>
+              </div>
             </div>
 
-            <div class="preview-column">
-              <div class="preview-heading">
-                <span class="preview-dot" aria-hidden="true"></span>
-                <h3>Bản xem trước</h3>
-                <label class="box-model-toggle" for="box-model-toggle">
-                  <span>Soi Box Model</span>
-                  <input id="box-model-toggle" type="checkbox" role="switch">
-                  <span class="box-model-switch" aria-hidden="true"></span>
-                </label>
+            <p id="challenge-text" class="challenge-text">Chọn một bài học để bắt đầu thử sức.</p>
+            <div class="practice-tools">
+              <div class="hint-tool">
+                <button id="hint-button" class="hint-button" type="button" disabled>
+                  <span id="hint-button-label">Gợi ý từ Kiểm lâm</span> <span id="hint-count">0/3</span>
+                </button>
+                <p id="hint-message" class="hint-message" role="status" aria-live="polite">Gợi ý sẽ xuất hiện tại đây.</p>
               </div>
-              <iframe
-                id="sandbox-preview"
-                class="sandbox-preview"
-                title="Bản xem trước bài thực hành CSS"
-                sandbox="allow-same-origin"
-                loading="lazy"
-              ></iframe>
+              <button id="solution-button" class="solution-button" type="button" hidden>Xem lời giải mẫu</button>
             </div>
-          </div>
-        </section>
-      </main>
-    </div>
+
+            <div class="sandbox-grid">
+              <div class="editor-column">
+                <label class="editor-label" for="html-editor">HTML thực hành</label>
+                <textarea id="html-editor" class="code-editor" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Mã HTML thực hành"></textarea>
+
+                <label class="editor-label editor-label--css" for="css-editor">CSS của bạn</label>
+                <textarea id="css-editor" class="code-editor code-editor--css" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Mã CSS thực hành"></textarea>
+
+                <div class="practice-actions">
+                  <p id="sandbox-status" class="sandbox-status" aria-live="polite">Bản xem trước cập nhật khi bạn viết.</p>
+                  <div class="practice-buttons">
+                    <button id="reset-code" class="reset-button" type="button" disabled>Khôi phục mã gốc</button>
+                    <button id="check-result" class="complete-button" type="button" disabled>Kiểm tra kết quả</button>
+                    <button id="share-work" class="share-button" type="button">🔗 Chia sẻ bài làm</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="preview-column">
+                <div class="preview-heading">
+                  <span class="preview-dot" aria-hidden="true"></span>
+                  <h3>Bản xem trước</h3>
+                  <label class="box-model-toggle" for="box-model-toggle">
+                    <span>Soi Box Model</span>
+                    <input id="box-model-toggle" type="checkbox" role="switch">
+                    <span class="box-model-switch" aria-hidden="true"></span>
+                  </label>
+                </div>
+                <iframe
+                  id="sandbox-preview"
+                  class="sandbox-preview"
+                  title="Bản xem trước bài thực hành CSS"
+                  sandbox="allow-same-origin"
+                  loading="lazy"
+                ></iframe>
+              </div>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
 
     <dialog id="terrarium-dialog" class="terrarium-dialog" aria-labelledby="terrarium-title">
       <section class="terrarium-modal">

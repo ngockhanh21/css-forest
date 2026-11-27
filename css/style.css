@@ -520,6 +520,39 @@ button {
   background: var(--color-card);
 }
 
+.weather-control {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 5px;
+  color: var(--color-muted);
+  font-size: 0.62rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.weather-control select {
+  max-width: 175px;
+  min-height: 34px;
+  padding: 6px 24px 6px 9px;
+  border: 1px solid var(--color-control-border);
+  border-radius: 8px;
+  background: var(--color-card);
+  color: var(--color-forest);
+  cursor: pointer;
+  font: inherit;
+}
+
+.weather-control select:focus-visible,
+.share-button:focus-visible {
+  outline: 3px solid rgb(107 158 62 / 35%);
+  outline-offset: 2px;
+}
+
+.weather-control select:disabled {
+  cursor: not-allowed;
+}
+
 .experience-button {
   min-height: 34px;
   padding: 7px 10px;
@@ -910,6 +943,7 @@ button {
 
 .practice-buttons {
   display: flex;
+  flex-wrap: wrap;
   flex: 0 0 auto;
   gap: 8px;
 }
@@ -964,6 +998,30 @@ button {
   font-size: 0.7rem;
   font-weight: 700;
   transition: background-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+
+.share-button {
+  flex: 0 1 auto;
+  padding: 9px 13px;
+  border: 1px solid var(--color-control-border);
+  border-radius: 9px;
+  background: var(--color-reward-surface);
+  color: var(--color-forest);
+  cursor: pointer;
+  font-size: 0.7rem;
+  font-weight: 700;
+  transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+
+.share-button:hover {
+  transform: translateY(-1px);
+  border-color: var(--color-leaf);
+  background: var(--color-soft-green);
+}
+
+.share-button:disabled {
+  cursor: wait;
+  opacity: 0.65;
 }
 
 .complete-button:not(:disabled):hover {
@@ -1739,6 +1797,99 @@ button {
   visibility: hidden;
 }
 
+.weather-layer {
+  position: fixed;
+  z-index: 2;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.weather-layer::before,
+.weather-layer::after {
+  position: absolute;
+  pointer-events: none;
+  content: "";
+}
+
+body[data-weather="sunny"] .weather-layer::before {
+  inset: 0;
+  background: radial-gradient(ellipse at 92% 0%, rgb(245 198 88 / 9%), transparent 42%);
+}
+
+body[data-weather="mist"] .weather-layer::before {
+  top: 20%;
+  left: -15%;
+  width: 130%;
+  height: 48%;
+  border-radius: 50%;
+  background: linear-gradient(110deg, transparent 4%, rgb(232 239 229 / 28%) 35%, rgb(239 244 236 / 43%) 57%, transparent 92%);
+  filter: blur(20px);
+  animation: morning-mist 18s ease-in-out infinite alternate;
+}
+
+body[data-weather="rain"] .weather-layer::before,
+body[data-weather="rain"] .weather-layer::after {
+  inset: -15%;
+  background-repeat: repeat;
+  transform: rotate(-7deg);
+}
+
+body[data-weather="rain"] .weather-layer::before {
+  opacity: 0.38;
+  background-image: repeating-linear-gradient(110deg, transparent 0 44px, rgb(190 211 199 / 25%) 45px 46px, transparent 47px 76px);
+  background-size: 82px 150px;
+  animation: tropical-rain 700ms linear infinite;
+}
+
+body[data-weather="rain"] .weather-layer::after {
+  opacity: 0.22;
+  background-image: repeating-linear-gradient(110deg, transparent 0 68px, rgb(190 211 199 / 22%) 69px 70px, transparent 71px 112px);
+  background-size: 123px 210px;
+  animation: tropical-rain 1050ms linear infinite;
+}
+
+body[data-weather="rainbow"] .weather-layer::before {
+  top: -34%;
+  right: -14%;
+  width: min(78vw, 900px);
+  height: 72vh;
+  border-radius: 0 0 0 100%;
+  background: linear-gradient(122deg,
+    transparent 18% 24%,
+    rgb(231 78 92 / 11%) 25% 28%,
+    rgb(245 160 66 / 11%) 29% 32%,
+    rgb(245 217 91 / 11%) 33% 36%,
+    rgb(100 181 111 / 11%) 37% 40%,
+    rgb(79 150 206 / 11%) 41% 44%,
+    rgb(143 111 193 / 11%) 45% 48%,
+    transparent 49% 100%);
+  filter: blur(16px);
+  transform: rotate(-8deg);
+}
+
+@keyframes tropical-rain {
+  from {
+    background-position: 0 0;
+  }
+
+  to {
+    background-position: 82px 150px;
+  }
+}
+
+@keyframes morning-mist {
+  from {
+    transform: translate3d(-2%, 0, 0) scale(0.96);
+    opacity: 0.55;
+  }
+
+  to {
+    transform: translate3d(4%, 9%, 0) scale(1.05);
+    opacity: 0.9;
+  }
+}
+
 .dark-forest .firefly-layer {
   opacity: 1;
   visibility: visible;
@@ -1799,6 +1950,12 @@ button {
     opacity: 0.45;
   }
 
+  body[data-weather="rain"] .weather-layer::before,
+  body[data-weather="rain"] .weather-layer::after,
+  body[data-weather="mist"] .weather-layer::before {
+    animation: none;
+  }
+
   .cheat-sheet {
     transition: none;
   }
@@ -1824,6 +1981,10 @@ button {
   .workspace-header-tools {
     width: 100%;
     justify-content: space-between;
+  }
+
+  .experience-controls {
+    flex-wrap: wrap;
   }
 
   .sidebar {
@@ -1932,6 +2093,16 @@ button {
     justify-content: space-between;
   }
 
+  .weather-control {
+    flex: 1 1 100%;
+    justify-content: space-between;
+  }
+
+  .weather-control select {
+    flex: 1;
+    max-width: none;
+  }
+
   .volume-control {
     width: min(100%, 110px);
   }
@@ -2008,6 +2179,10 @@ button {
   .reset-button,
   .complete-button {
     flex: 1;
+  }
+
+  .practice-buttons > .share-button {
+    flex: 1 1 100%;
   }
 
   .solution-header {

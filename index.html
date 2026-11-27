@@ -79,6 +79,15 @@
                 <span>Âm lượng</span>
                 <input id="ambience-volume" type="range" min="0" max="100" value="22" aria-label="Âm lượng tiếng mưa rừng">
               </label>
+              <label class="weather-control" for="weather-select">
+                <span>Trạm Khí Tượng</span>
+                <select id="weather-select" aria-label="Chọn thời tiết khu rừng">
+                  <option value="sunny">Nắng Hanh</option>
+                  <option value="mist">Sương Mù Sáng Sớm</option>
+                  <option value="rain">Mưa Rào Nhiệt Đới</option>
+                  <option value="rainbow" disabled>Cầu Vồng Sau Mưa</option>
+                </select>
+              </label>
             </div>
             <span id="experience-status" class="experience-status" role="status" aria-live="polite"></span>
             <span id="lesson-counter" class="lesson-counter">15 bài học</span>
@@ -137,6 +146,7 @@
                 <div class="practice-buttons">
                   <button id="reset-code" class="reset-button" type="button" disabled>Khôi phục mã gốc</button>
                   <button id="check-result" class="complete-button" type="button" disabled>Kiểm tra kết quả</button>
+                  <button id="share-work" class="share-button" type="button">🔗 Chia sẻ bài làm</button>
                 </div>
               </div>
             </div>
@@ -284,6 +294,8 @@
       <span></span><span></span><span></span><span></span><span></span><span></span>
       <span></span><span></span><span></span><span></span><span></span><span></span>
     </div>
+
+    <div class="weather-layer" aria-hidden="true"></div>
 
     <svg class="leaf-decoration leaf-decoration--bottom" viewBox="0 0 160 160" aria-hidden="true">
       <path d="M137 19C76 20 29 43 23 91c-4 30 18 49 43 42 46-13 68-70 71-114Z"></path>

@@ -43,6 +43,8 @@ const elements = {
   preview: document.querySelector("#sandbox-preview"),
   challenge: document.querySelector("#challenge-text"),
   theory: document.querySelector("#theory-content"),
+  weatherSelect: document.querySelector("#weather-select"),
+  shareButton: document.querySelector("#share-work"),
   themeToggle: document.querySelector("#theme-toggle"),
   workspaceHeader: document.querySelector(".workspace-header"),
   workspace: document.querySelector("#workspace"),
@@ -74,6 +76,8 @@ let currentHintIndex = 0;
 let switchTimer;
 let storageReadFailed = false;
 let experienceStatusTimer;
+let sharedWork = null;
+let sharedWorkError = "";
 const ambience = createForestAmbience();
 
 const sandbox = initSandbox({
@@ -86,6 +90,8 @@ const sandbox = initSandbox({
 elements.checkButton.addEventListener("click", checkCurrentLesson);
 elements.resetButton.addEventListener("click", resetLessonCode);
 elements.cssEditor.addEventListener("keydown", handleCssEditorTab);
+elements.shareButton.addEventListener("click", shareCurrentWork);
+elements.weatherSelect.addEventListener("change", changeWeather);
 elements.closeSuccess.addEventListener("click", () => elements.successDialog.close());
 elements.successDialog.addEventListener("click", event => {
   if (event.target === elements.successDialog) {
@@ -132,7 +138,12 @@ document.addEventListener("keydown", event => {
   }
 });
 initializeForestTheme();
+applyWeather(elements.weatherSelect.value);
 loadCurriculum();
+document.addEventListener("DOMContentLoaded", readSharedWorkFromHash, { once: true });
+if (document.readyState === "complete") {
+  readSharedWorkFromHash();
+}
 
 function initializeForestTheme() {
   let darkMode = false;
@@ -315,6 +326,10 @@ async function loadCurriculum() {
     const restoredLessonId = LEGACY_LESSON_IDS[savedProgress.currentLessonId] || savedProgress.currentLessonId;
     const restoredLesson = lessons.find(lesson => lesson.id === restoredLessonId);
     selectLesson(restoredLesson || lessons[0], false);
+    applyPendingSharedWork();
+    if (sharedWorkError) {
+      setSandboxStatus(sharedWorkError, "error");
+    }
   } catch (error) {
     console.error("Không thể khởi tạo lộ trình CSS Forest:", error);
     elements.lessonNav.innerHTML = "";
@@ -460,6 +475,96 @@ function renderLesson(lesson) {
 
   elements.htmlEditor.dispatchEvent(new Event("input", { bubbles: true }));
   elements.cssEditor.dispatchEvent(new Event("input", { bubbles: true }));
+}
+
+async function shareCurrentWork() {
+  if (!currentLesson || elements.shareButton.disabled) {
+    return;
+  }
+
+  elements.shareButton.disabled = true;
+  try {
+    if (!navigator.clipboard || typeof navigator.clipboard.writeText !== "function") {
+      throw new Error("Clipboard API không khả dụng trong trình duyệt này.");
+    }
+
+    const shareData = JSON.stringify({
+      lessonId: currentLesson.id,
+      userCss: elements.cssEditor.value
+    });
+    const encodedShare = btoa(encodeURIComponent(shareData));
+    const shareUrl = new URL(window.location.href);
+    shareUrl.hash = `share=${encodedShare}`;
+    await navigator.clipboard.writeText(shareUrl.href);
+    window.history.replaceState(null, "", shareUrl.href);
+    setSandboxStatus("Đã sao chép đường link bài làm!", "success");
+  } catch (error) {
+    console.error("Không thể chia sẻ bài làm:", error);
+    setSandboxStatus("Không thể sao chép đường link bài làm. Hãy kiểm tra quyền Clipboard của trình duyệt.", "error");
+  } finally {
+    elements.shareButton.disabled = false;
+  }
+}
+
+function readSharedWorkFromHash() {
+  if (!window.location.hash.startsWith("#share=")) {
+    return;
+  }
+
+  try {
+    const encodedShare = window.location.hash.slice("#share=".length);
+    const sharedData = JSON.parse(decodeURIComponent(atob(encodedShare)));
+    if (
+      !sharedData
+      || typeof sharedData.lessonId !== "string"
+      || typeof sharedData.userCss !== "string"
+    ) {
+      throw new Error("Dữ liệu chia sẻ không đúng định dạng.");
+    }
+    sharedWork = sharedData;
+    applyPendingSharedWork();
+  } catch (error) {
+    console.error("Không thể đọc bài làm được chia sẻ:", error);
+    sharedWorkError = "Đường link bài làm không hợp lệ hoặc đã bị hỏng.";
+    setSandboxStatus(sharedWorkError, "error");
+  }
+}
+
+function applyPendingSharedWork() {
+  if (!sharedWork || lessons.length === 0) {
+    return;
+  }
+
+  const lesson = lessons.find(item => item.id === sharedWork.lessonId);
+  if (!lesson) {
+    sharedWork = null;
+    setSandboxStatus("Bài học trong đường link chia sẻ không tồn tại.", "error");
+    return;
+  }
+
+  const userCss = sharedWork.userCss;
+  sharedWork = null;
+  selectLesson(lesson, false);
+  elements.cssEditor.value = userCss;
+  elements.cssEditor.dispatchEvent(new Event("input", { bubbles: true }));
+  setSandboxStatus("Đã tải mã CSS được chia sẻ. Bản xem trước đang cập nhật.");
+}
+
+function changeWeather() {
+  const selectedWeather = elements.weatherSelect.value;
+  if (selectedWeather === "rainbow" && completedLessons.size !== lessons.length) {
+    elements.weatherSelect.value = "sunny";
+    applyWeather("sunny");
+    showExperienceStatus("Cầu Vồng Sau Mưa sẽ mở khóa khi hoàn thành 100% chương trình.");
+    return;
+  }
+
+  applyWeather(selectedWeather);
+}
+
+function applyWeather(weather) {
+  document.body.dataset.weather = weather;
+  elements.weatherSelect.value = weather;
 }
 
 function revealNextHint() {
@@ -1162,8 +1267,13 @@ function updateProgress() {
   const percentage = lessons.length
     ? Math.round((completedLessons.size / lessons.length) * 100)
     : 0;
+  const courseComplete = lessons.length > 0 && completedLessons.size === lessons.length;
   elements.progress.value = percentage;
   elements.progress.textContent = `${percentage}%`;
   elements.progressPercent.textContent = `${percentage}%`;
   elements.progressCount.textContent = `${completedLessons.size} / ${lessons.length} bài học đã hoàn thành`;
+  elements.weatherSelect.querySelector('option[value="rainbow"]').disabled = !courseComplete;
+  if (!courseComplete && elements.weatherSelect.value === "rainbow") {
+    applyWeather("sunny");
+  }
 }

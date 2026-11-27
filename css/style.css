@@ -161,6 +161,44 @@ button {
   font-size: 0.7rem;
 }
 
+.terrarium-button {
+  width: 100%;
+  margin-top: 12px;
+  padding: 9px 10px;
+  border: 1px solid #d5dfc8;
+  border-radius: 9px;
+  background: var(--color-soft-green);
+  color: var(--color-forest);
+  cursor: pointer;
+  font-size: 0.72rem;
+  font-weight: 700;
+  transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+
+.terrarium-button:not(:disabled):hover {
+  transform: translateY(-1px);
+  border-color: var(--color-leaf);
+  background: #e0ead5;
+}
+
+.terrarium-button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.terrarium-button:focus-visible,
+.terrarium-close:focus-visible {
+  outline: 3px solid rgb(107 158 62 / 35%);
+  outline-offset: 2px;
+}
+
+.storage-status {
+  margin: 9px 0 0;
+  color: #a53d2d;
+  font-size: 0.67rem;
+  line-height: 1.45;
+}
+
 .course-navigation {
   min-height: 0;
   margin-top: 27px;
@@ -639,6 +677,156 @@ button {
   font-size: 0.75rem;
 }
 
+.terrarium-dialog {
+  width: min(760px, calc(100vw - 32px));
+  max-width: none;
+  max-height: min(82vh, 760px);
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: 18px;
+  background: var(--color-card);
+  color: var(--color-forest);
+  box-shadow: 0 24px 80px rgb(22 35 25 / 25%);
+}
+
+.terrarium-dialog::backdrop {
+  background: rgb(26 35 27 / 48%);
+  backdrop-filter: blur(3px);
+}
+
+.terrarium-modal {
+  display: flex;
+  max-height: min(82vh, 760px);
+  flex-direction: column;
+}
+
+.terrarium-header {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 22px 24px 16px;
+  border-bottom: 1px solid var(--color-border);
+  background: #f8f6f0;
+}
+
+.terrarium-header h2 {
+  margin: 5px 0;
+  font-size: 1.35rem;
+  letter-spacing: -0.035em;
+}
+
+.terrarium-summary {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.78rem;
+}
+
+.terrarium-close {
+  display: grid;
+  flex: 0 0 36px;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  background: var(--color-card);
+  color: var(--color-forest);
+  cursor: pointer;
+  font-size: 1.35rem;
+  line-height: 1;
+  transition: background-color 160ms ease, transform 160ms ease;
+}
+
+.terrarium-close:hover {
+  transform: rotate(8deg);
+  background: var(--color-soft-green);
+}
+
+.plant-collection {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 12px;
+  padding: 20px 24px 24px;
+  overflow-y: auto;
+}
+
+.plant-card {
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  min-height: 88px;
+  padding: 11px;
+  border: 1px solid var(--color-border);
+  border-radius: 13px;
+  background: #fffefa;
+  transition: border-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+}
+
+.plant-card--unlocked {
+  border-color: #cbdab9;
+  background: #f7faf2;
+}
+
+.plant-card--unlocked:hover {
+  transform: translateY(-2px);
+  border-color: var(--color-leaf);
+  box-shadow: 0 7px 18px rgb(44 76 59 / 9%);
+}
+
+.plant-illustration {
+  display: grid;
+  width: 58px;
+  height: 58px;
+  place-items: center;
+  border-radius: 12px;
+  background: #f1f0e7;
+}
+
+.plant-illustration svg {
+  width: 52px;
+  height: 52px;
+  overflow: visible;
+}
+
+.plant-card--locked .plant-illustration {
+  filter: grayscale(1);
+  opacity: 0.5;
+}
+
+.plant-card-copy {
+  min-width: 0;
+}
+
+.plant-card-copy h3 {
+  margin: 0;
+  overflow-wrap: anywhere;
+  font-size: 0.76rem;
+  line-height: 1.35;
+}
+
+.plant-card-copy p {
+  margin: 4px 0 0;
+  color: var(--color-muted);
+  font-size: 0.63rem;
+  line-height: 1.4;
+}
+
+.plant-status {
+  display: inline-block;
+  margin-top: 6px;
+  color: #858477;
+  font-size: 0.58rem;
+  font-weight: 700;
+}
+
+.plant-card--unlocked .plant-status {
+  color: var(--color-leaf-dark);
+}
+
 .leaf-decoration {
   position: fixed;
   z-index: 0;
@@ -708,6 +896,24 @@ button {
 
   .forest-progress {
     margin-top: 16px;
+  }
+
+  .terrarium-dialog {
+    max-height: 88vh;
+  }
+
+  .terrarium-modal {
+    max-height: 88vh;
+  }
+
+  .terrarium-header {
+    padding: 18px 17px 14px;
+  }
+
+  .plant-collection {
+    grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+    gap: 9px;
+    padding: 15px 16px 18px;
   }
 
   .course-navigation {

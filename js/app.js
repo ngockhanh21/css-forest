@@ -17,13 +17,22 @@ const elements = {
   theory: document.querySelector("#theory-content"),
   workspace: document.querySelector("#workspace"),
   cssEditor: document.querySelector("#css-editor"),
-  resetButton: document.querySelector("#reset-code")
+  resetButton: document.querySelector("#reset-code"),
+  openTerrarium: document.querySelector("#open-terrarium"),
+  terrariumDialog: document.querySelector("#terrarium-dialog"),
+  closeTerrarium: document.querySelector("#close-terrarium"),
+  terrariumSummary: document.querySelector("#terrarium-summary"),
+  plantCollection: document.querySelector("#plant-collection"),
+  storageStatus: document.querySelector("#storage-status")
 };
 
+const PROGRESS_STORAGE_KEY = "css-forest-progress-v1";
+const PLANT_COLORS = ["#6b9e3e", "#86a94c", "#ba8a4d", "#769d83", "#9d8064"];
 const completedLessons = new Set();
 let lessons = [];
 let currentLesson = null;
 let switchTimer;
+let storageReadFailed = false;
 
 const sandbox = initSandbox({
   htmlEditor: elements.htmlEditor,
@@ -33,6 +42,17 @@ const sandbox = initSandbox({
 
 elements.checkButton.addEventListener("click", checkCurrentLesson);
 elements.resetButton.addEventListener("click", resetLessonCode);
+elements.cssEditor.addEventListener("keydown", handleCssEditorTab);
+elements.openTerrarium.addEventListener("click", () => {
+  renderTerrarium();
+  elements.terrariumDialog.showModal();
+});
+elements.closeTerrarium.addEventListener("click", () => elements.terrariumDialog.close());
+elements.terrariumDialog.addEventListener("click", event => {
+  if (event.target === elements.terrariumDialog) {
+    elements.terrariumDialog.close();
+  }
+});
 loadCurriculum();
 
 async function loadCurriculum() {
@@ -48,10 +68,20 @@ async function loadCurriculum() {
     }
 
     lessons = curriculum;
+    const savedProgress = readSavedProgress();
+    const lessonIds = new Set(lessons.map(lesson => lesson.id));
+    for (const lessonId of savedProgress.completedLessonIds) {
+      if (lessonIds.has(lessonId)) {
+        completedLessons.add(lessonId);
+      }
+    }
+
     renderNavigation();
     elements.counter.textContent = `${lessons.length} bài học`;
+    elements.openTerrarium.disabled = false;
     updateProgress();
-    selectLesson(lessons[0], false);
+    const restoredLesson = lessons.find(lesson => lesson.id === savedProgress.currentLessonId);
+    selectLesson(restoredLesson || lessons[0], false);
   } catch (error) {
     console.error("Không thể khởi tạo lộ trình CSS Forest:", error);
     elements.lessonNav.innerHTML = "";
@@ -94,7 +124,12 @@ function renderNavigation() {
       const status = document.createElement("span");
       status.className = "lesson-status-icon";
       status.setAttribute("aria-hidden", "true");
-      status.textContent = "○";
+      if (completedLessons.has(lesson.id)) {
+        status.classList.add("lesson-status-icon--done");
+        status.replaceChildren(createLeafIcon());
+      } else {
+        status.textContent = "○";
+      }
 
       const title = document.createElement("span");
       title.className = "lesson-name";
@@ -112,6 +147,7 @@ function renderNavigation() {
 
 function selectLesson(lesson, animate = true) {
   clearTimeout(switchTimer);
+  persistProgress(lesson.id);
 
   if (animate) {
     elements.workspace.classList.add("is-switching");
@@ -494,6 +530,10 @@ function completeLesson(lesson) {
   elements.checkButton.disabled = true;
   elements.checkButton.textContent = "Đã hoàn thành";
   updateProgress();
+  persistProgress(lesson.id);
+  if (elements.terrariumDialog.open) {
+    renderTerrarium();
+  }
 }
 
 function setSandboxStatus(message, state = "") {
@@ -501,6 +541,131 @@ function setSandboxStatus(message, state = "") {
   elements.sandboxStatus.className = state
     ? `sandbox-status sandbox-status--${state}`
     : "sandbox-status";
+}
+
+function handleCssEditorTab(event) {
+  if (event.key !== "Tab" || event.shiftKey || event.altKey || event.ctrlKey || event.metaKey) {
+    return;
+  }
+
+  event.preventDefault();
+  const editor = elements.cssEditor;
+  const start = editor.selectionStart;
+  const end = editor.selectionEnd;
+  editor.setRangeText("  ", start, end, "end");
+  editor.dispatchEvent(new Event("input", { bubbles: true }));
+}
+
+function readSavedProgress() {
+  try {
+    const savedValue = window.localStorage.getItem(PROGRESS_STORAGE_KEY);
+    if (!savedValue) {
+      return { completedLessonIds: [], currentLessonId: null };
+    }
+
+    const savedProgress = JSON.parse(savedValue);
+    if (
+      !savedProgress
+      || typeof savedProgress !== "object"
+      || !Array.isArray(savedProgress.completedLessonIds)
+      || (savedProgress.currentLessonId !== null && typeof savedProgress.currentLessonId !== "string")
+    ) {
+      throw new TypeError("Dữ liệu tiến độ đã lưu không đúng định dạng.");
+    }
+
+    return savedProgress;
+  } catch (error) {
+    storageReadFailed = true;
+    console.error("Không thể đọc tiến độ đã lưu:", error);
+    showStorageStatus("Không thể đọc dữ liệu tiến độ đã lưu. Tiến độ của phiên này sẽ không được lưu.");
+    return { completedLessonIds: [], currentLessonId: null };
+  }
+}
+
+function persistProgress(currentLessonId = currentLesson?.id || null) {
+  if (storageReadFailed) {
+    return;
+  }
+
+  try {
+    window.localStorage.setItem(PROGRESS_STORAGE_KEY, JSON.stringify({
+      completedLessonIds: [...completedLessons],
+      currentLessonId
+    }));
+    showStorageStatus("");
+  } catch (error) {
+    storageReadFailed = true;
+    console.error("Không thể lưu tiến độ:", error);
+    showStorageStatus("Không thể lưu tiến độ vào bộ nhớ trình duyệt.");
+  }
+}
+
+function showStorageStatus(message) {
+  elements.storageStatus.textContent = message;
+  elements.storageStatus.hidden = !message;
+}
+
+function renderTerrarium() {
+  const fragment = document.createDocumentFragment();
+  elements.terrariumSummary.textContent =
+    `${completedLessons.size} / ${lessons.length} loài cây đã được mở khóa`;
+
+  lessons.forEach((lesson, index) => {
+    const unlocked = completedLessons.has(lesson.id);
+    const card = document.createElement("article");
+    card.className = `plant-card ${unlocked ? "plant-card--unlocked" : "plant-card--locked"}`;
+
+    const illustration = document.createElement("span");
+    illustration.className = "plant-illustration";
+    illustration.setAttribute("aria-hidden", "true");
+    illustration.append(createPlantIllustration(index));
+
+    const copy = document.createElement("div");
+    copy.className = "plant-card-copy";
+
+    const name = document.createElement("h3");
+    name.textContent = lesson.plantReward;
+
+    const lessonTitle = document.createElement("p");
+    lessonTitle.textContent = lesson.title;
+
+    const status = document.createElement("span");
+    status.className = "plant-status";
+    status.textContent = unlocked ? "Đã mở khóa" : "Chưa khám phá";
+
+    copy.append(name, lessonTitle, status);
+    card.append(illustration, copy);
+    fragment.append(card);
+  });
+
+  elements.plantCollection.replaceChildren(fragment);
+}
+
+function createPlantIllustration(index) {
+  const namespace = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(namespace, "svg");
+  svg.setAttribute("viewBox", "0 0 120 100");
+  svg.setAttribute("focusable", "false");
+
+  const leafColor = PLANT_COLORS[index % PLANT_COLORS.length];
+  const shapes = [
+    ["path", { d: "M60 69V37", fill: "none", stroke: "#59734b", "stroke-linecap": "round", "stroke-width": "4" }],
+    ["path", { d: "M59 53C43 53 36 44 38 32c14 0 24 6 23 21Z", fill: leafColor }],
+    ["path", { d: "M61 45c16 0 23-9 21-21-14 0-24 6-23 21Z", fill: leafColor }],
+    ["path", { d: "M60 39C49 28 54 18 61 12c9 10 10 20-1 27Z", fill: leafColor }],
+    ["path", { d: "M34 68h52l-7 22H41Z", fill: "#b47d52" }],
+    ["path", { d: "M31 65h58v7H31Z", fill: "#8f603f" }]
+  ];
+
+  for (const [tag, attributes] of shapes) {
+    const shape = document.createElementNS(namespace, tag);
+    for (const [name, value] of Object.entries(attributes)) {
+      shape.setAttribute(name, value);
+    }
+    svg.append(shape);
+  }
+
+  return svg;
 }
 
 function createLeafIcon() {
@@ -520,6 +685,7 @@ function updateProgress() {
     ? Math.round((completedLessons.size / lessons.length) * 100)
     : 0;
   elements.progress.value = percentage;
+  elements.progress.textContent = `${percentage}%`;
   elements.progressPercent.textContent = `${percentage}%`;
   elements.progressCount.textContent = `${completedLessons.size} / ${lessons.length} bài học đã hoàn thành`;
 }

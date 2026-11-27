@@ -38,6 +38,8 @@
           </div>
           <progress id="forest-progress" max="100" value="0" aria-label="Tiến độ hoàn thành khóa học">0%</progress>
           <p id="progress-count" class="progress-count">0 / 15 bài học đã hoàn thành</p>
+          <button id="open-terrarium" class="terrarium-button" type="button" disabled>Xem Khu Vườn</button>
+          <p id="storage-status" class="storage-status" role="status" hidden></p>
         </section>
 
         <nav class="course-navigation" aria-label="Danh sách chương và bài học">
@@ -129,6 +131,20 @@
         </section>
       </main>
     </div>
+
+    <dialog id="terrarium-dialog" class="terrarium-dialog" aria-labelledby="terrarium-title">
+      <section class="terrarium-modal">
+        <header class="terrarium-header">
+          <div>
+            <p class="eyebrow">Bộ sưu tập của bạn</p>
+            <h2 id="terrarium-title">Khu Vườn Của Tôi</h2>
+            <p id="terrarium-summary" class="terrarium-summary"></p>
+          </div>
+          <button id="close-terrarium" class="terrarium-close" type="button" aria-label="Đóng khu vườn">×</button>
+        </header>
+        <div id="plant-collection" class="plant-collection"></div>
+      </section>
+    </dialog>
 
     <svg class="leaf-decoration leaf-decoration--bottom" viewBox="0 0 160 160" aria-hidden="true">
       <path d="M137 19C76 20 29 43 23 91c-4 30 18 49 43 42 46-13 68-70 71-114Z"></path>

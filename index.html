@@ -40,6 +40,7 @@
           <progress id="forest-progress" max="100" value="0" aria-label="Tiến độ hoàn thành khóa học">0%</progress>
           <p id="progress-count" class="progress-count">0 / 15 bài học đã hoàn thành</p>
           <button id="open-terrarium" class="terrarium-button" type="button" disabled>Xem Khu Vườn</button>
+          <button id="open-speedrun" class="speedrun-button" type="button">⚡ Đấu Trường Selector</button>
           <p id="storage-status" class="storage-status" role="status" hidden></p>
         </section>
 
@@ -228,6 +229,42 @@
       </section>
     </dialog>
 
+    <dialog id="speedrun-dialog" class="speedrun-dialog" aria-labelledby="speedrun-title">
+      <section class="speedrun-modal">
+        <header class="speedrun-header">
+          <div>
+            <p class="eyebrow">Mini-Game · 15 màn chơi</p>
+            <h2 id="speedrun-title">Tưới Cây Thần Tốc</h2>
+          </div>
+          <div class="speedrun-stats" aria-label="Thống kê ván chơi">
+            <div><span>Thời gian</span><strong id="speedrun-timer">60s</strong></div>
+            <div><span>Điểm</span><strong id="speedrun-score">0</strong></div>
+            <div><span>Kỷ lục</span><strong id="speedrun-high-score">0</strong></div>
+          </div>
+          <button id="close-speedrun" class="terrarium-close" type="button" aria-label="Đóng Đấu Trường Selector">×</button>
+        </header>
+        <div class="speedrun-content">
+          <div class="speedrun-round-heading">
+            <p id="speedrun-level" class="speedrun-level">Màn 1 / 15</p>
+            <p id="speedrun-challenge" class="speedrun-challenge">Sẵn sàng chăm sóc khu vườn?</p>
+          </div>
+          <div id="speedrun-garden" class="speedrun-garden garden" aria-label="Khu vườn mini-game"></div>
+          <div class="speedrun-entry">
+            <label for="speedrun-selector">Bộ chọn CSS của bạn</label>
+            <div class="speedrun-input-row">
+              <input id="speedrun-selector" type="text" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder=".garden > flower.wilted" disabled>
+              <button id="submit-speedrun-selector" class="complete-button" type="button" disabled>Tưới cây</button>
+            </div>
+          </div>
+          <p id="speedrun-status" class="speedrun-status" role="status" aria-live="polite">Nhập bộ chọn phù hợp để highlight cây, rồi nhấn Enter.</p>
+          <div class="speedrun-actions">
+            <button id="start-speedrun" class="complete-button" type="button">Bắt đầu 60 giây</button>
+            <p>Chỉ cần chọn đúng tất cả cây đang héo và không chọn nhầm cây khỏe.</p>
+          </div>
+        </div>
+      </section>
+    </dialog>
+
     <button id="cheat-sheet-backdrop" class="cheat-sheet-backdrop" type="button" aria-label="Đóng Sổ tay Kiểm lâm" tabindex="-1" hidden></button>
     <aside id="cheat-sheet" class="cheat-sheet" aria-labelledby="cheat-sheet-title" aria-hidden="true" inert>
       <header class="cheat-sheet-header">
@@ -302,5 +339,6 @@
       <path d="M31 126c23-34 51-61 91-91"></path>
       <path d="m60 89-4-31m28 5-2-26m-3 74 31-4"></path>
     </svg>
+    <script type="module" src="./js/speedrun.js"></script>
   </body>
 </html>

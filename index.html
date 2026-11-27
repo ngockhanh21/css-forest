@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f2eb">
+    <meta name="description" content="Học CSS qua từng tầng rừng, từ những chiếc lá đầu tiên đến kỹ thuật nâng cao.">
+    <title>Khu rừng CSS</title>
+    <link rel="stylesheet" href="./css/style.css">
+    <script type="module" src="./js/app.js"></script>
+  </head>
+  <body>
+    <svg class="leaf-decoration leaf-decoration--top" viewBox="0 0 160 160" aria-hidden="true">
+      <path d="M137 19C76 20 29 43 23 91c-4 30 18 49 43 42 46-13 68-70 71-114Z"></path>
+      <path d="M31 126c23-34 51-61 91-91"></path>
+      <path d="m60 89-4-31m28 5-2-26m-3 74 31-4"></path>
+    </svg>
+
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Điều hướng khóa học">
+        <a class="brand" href="./index.html" aria-label="Khu rừng CSS, về đầu trang">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32">
+              <path d="M25.8 5.2C15.2 5.5 7 9.5 6 17.7c-.7 5.2 3.1 8.5 7.4 7.3 7.8-2.2 11.6-12.1 12.4-19.8Z"></path>
+              <path d="M7.4 26.1c4-5.8 8.8-10.6 15.8-15.7"></path>
+            </svg>
+          </span>
+          <span class="brand-copy">
+            <span class="brand-name">Khu rừng CSS</span>
+            <span class="brand-caption">Học từng chiếc lá</span>
+          </span>
+        </a>
+
+        <section class="forest-progress" aria-labelledby="progress-title">
+          <div class="progress-heading">
+            <span id="progress-title">Độ phủ xanh khu rừng</span>
+            <span id="progress-percent" class="progress-percent">0%</span>
+          </div>
+          <progress id="forest-progress" max="100" value="0" aria-label="Tiến độ hoàn thành khóa học">0%</progress>
+          <p id="progress-count" class="progress-count">0 / 15 bài học đã hoàn thành</p>
+        </section>
+
+        <nav class="course-navigation" aria-label="Danh sách chương và bài học">
+          <p class="navigation-label">Lộ trình học</p>
+          <div id="lesson-nav" class="lesson-navigation">
+            <p class="loading-message">Đang mở lối vào khu rừng...</p>
+          </div>
+        </nav>
+
+        <p class="sidebar-note">
+          <svg viewBox="0 0 20 20" aria-hidden="true">
+            <path d="M16.5 3.5C10 3.7 5 6.2 4.4 11.2c-.4 3.2 1.9 5.1 4.5 4.4 4.8-1.3 7.1-7.4 7.6-12.1Z"></path>
+            <path d="M5.2 16.3c2.4-3.5 5.3-6.4 9.5-9.5"></path>
+          </svg>
+          Mỗi bài học là một mầm xanh mới.
+        </p>
+      </aside>
+
+      <main id="workspace" class="workspace">
+        <header class="workspace-header">
+          <div>
+            <p id="lesson-chapter" class="eyebrow">Khu rừng đang thức giấc</p>
+            <h1 id="lesson-title" aria-live="polite">Chào mừng bạn đến với khu rừng CSS</h1>
+          </div>
+          <span id="lesson-counter" class="lesson-counter">15 bài học</span>
+        </header>
+
+        <section class="theory-panel panel" aria-labelledby="theory-heading">
+          <div class="section-heading">
+            <span class="section-icon section-icon--theory" aria-hidden="true">01</span>
+            <div>
+              <p class="eyebrow">Khám phá</p>
+              <h2 id="theory-heading">Tìm hiểu lý thuyết</h2>
+            </div>
+          </div>
+          <div id="theory-content" class="theory-content">
+            <p>Nội dung bài học sẽ xuất hiện tại đây.</p>
+          </div>
+        </section>
+
+        <section class="nursery-panel panel" aria-labelledby="nursery-heading">
+          <div class="nursery-heading">
+            <div class="section-heading">
+              <span class="section-icon section-icon--practice" aria-hidden="true">02</span>
+              <div>
+                <p class="eyebrow">Thực hành</p>
+                <h2 id="nursery-heading">Vườn ươm thực hành</h2>
+              </div>
+            </div>
+            <div class="plant-reward">
+              <span class="plant-reward-label">Phần thưởng bài học</span>
+              <strong id="plant-reward">Đang chờ bạn khám phá</strong>
+            </div>
+          </div>
+
+          <p id="challenge-text" class="challenge-text">Chọn một bài học để bắt đầu thử sức.</p>
+
+          <div class="sandbox-grid">
+            <div class="editor-column">
+              <label class="editor-label" for="html-editor">HTML thực hành</label>
+              <textarea id="html-editor" class="code-editor" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Mã HTML thực hành"></textarea>
+
+              <label class="editor-label editor-label--css" for="css-editor">CSS của bạn</label>
+              <textarea id="css-editor" class="code-editor code-editor--css" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Mã CSS thực hành"></textarea>
+
+              <div class="practice-actions">
+                <p id="sandbox-status" class="sandbox-status" aria-live="polite">Bản xem trước cập nhật khi bạn viết.</p>
+                <button id="complete-lesson" class="complete-button" type="button" disabled>
+                  Đánh dấu hoàn thành
+                </button>
+              </div>
+            </div>
+
+            <div class="preview-column">
+              <div class="preview-heading">
+                <span class="preview-dot" aria-hidden="true"></span>
+                <h3>Bản xem trước</h3>
+              </div>
+              <iframe
+                id="sandbox-preview"
+                class="sandbox-preview"
+                title="Bản xem trước bài thực hành CSS"
+                sandbox=""
+                loading="lazy"
+              ></iframe>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <svg class="leaf-decoration leaf-decoration--bottom" viewBox="0 0 160 160" aria-hidden="true">
+      <path d="M137 19C76 20 29 43 23 91c-4 30 18 49 43 42 46-13 68-70 71-114Z"></path>
+      <path d="M31 126c23-34 51-61 91-91"></path>
+      <path d="m60 89-4-31m28 5-2-26m-3 74 31-4"></path>
+    </svg>
+  </body>
+</html>

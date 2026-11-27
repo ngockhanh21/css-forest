@@ -65,7 +65,22 @@
             <p id="lesson-chapter" class="eyebrow">Khu rừng đang thức giấc</p>
             <h1 id="lesson-title" aria-live="polite">Chào mừng bạn đến với khu rừng CSS</h1>
           </div>
-          <span id="lesson-counter" class="lesson-counter">15 bài học</span>
+          <div class="workspace-header-tools">
+            <div class="experience-controls" aria-label="Tùy chọn trải nghiệm">
+              <button id="theme-toggle" class="experience-button" type="button" aria-pressed="false" aria-label="Chuyển sang Đêm rừng">
+                <span aria-hidden="true">☾</span> Đêm rừng
+              </button>
+              <button id="ambience-toggle" class="experience-button" type="button" aria-pressed="false">
+                Âm thanh rừng: Tắt
+              </button>
+              <label class="volume-control" for="ambience-volume">
+                <span>Âm lượng</span>
+                <input id="ambience-volume" type="range" min="0" max="100" value="22" aria-label="Âm lượng tiếng mưa rừng">
+              </label>
+            </div>
+            <span id="experience-status" class="experience-status" role="status" aria-live="polite"></span>
+            <span id="lesson-counter" class="lesson-counter">15 bài học</span>
+          </div>
         </header>
 
         <section class="theory-panel panel" aria-labelledby="theory-heading">
@@ -146,6 +161,73 @@
         <div id="plant-collection" class="plant-collection"></div>
       </section>
     </dialog>
+
+    <button id="cheat-sheet-backdrop" class="cheat-sheet-backdrop" type="button" aria-label="Đóng Sổ tay Kiểm lâm" tabindex="-1" hidden></button>
+    <aside id="cheat-sheet" class="cheat-sheet" aria-labelledby="cheat-sheet-title" aria-hidden="true" inert>
+      <header class="cheat-sheet-header">
+        <div>
+          <p class="eyebrow">Tra cứu nhanh</p>
+          <h2 id="cheat-sheet-title">Sổ tay Kiểm lâm</h2>
+        </div>
+        <button id="close-cheat-sheet" class="terrarium-close" type="button" aria-label="Đóng Sổ tay Kiểm lâm">×</button>
+      </header>
+      <div class="cheat-sheet-content">
+        <section class="cheat-card" aria-labelledby="selectors-title">
+          <h3 id="selectors-title">Selectors phổ biến</h3>
+          <dl class="selector-list">
+            <div><dt><code>p</code></dt><dd>Chọn mọi phần tử cùng tên thẻ.</dd></div>
+            <div><dt><code>.class</code></dt><dd>Chọn phần tử có class tương ứng.</dd></div>
+            <div><dt><code>#id</code></dt><dd>Chọn phần tử theo mã định danh.</dd></div>
+            <div><dt><code>[type="text"]</code></dt><dd>Chọn theo thuộc tính và giá trị.</dd></div>
+            <div><dt><code>:hover</code></dt><dd>Chọn phần tử khi con trỏ đang trỏ tới.</dd></div>
+            <div><dt><code>::before</code></dt><dd>Tạo nội dung trang trí trước phần tử.</dd></div>
+          </dl>
+        </section>
+
+        <section class="cheat-card" aria-labelledby="units-title">
+          <h3 id="units-title">Quy đổi đơn vị</h3>
+          <dl class="unit-list">
+            <div><dt><code>px</code></dt><dd>Đơn vị cố định theo CSS pixel.</dd></div>
+            <div><dt><code>rem</code></dt><dd>Tương đối với cỡ chữ gốc; thường 1rem = 16px.</dd></div>
+            <div><dt><code>em</code></dt><dd>Tương đối với cỡ chữ của phần tử hoặc vùng chứa.</dd></div>
+            <div><dt><code>vw</code> / <code>vh</code></dt><dd>1 đơn vị bằng 1% chiều rộng / chiều cao cửa sổ.</dd></div>
+          </dl>
+        </section>
+
+        <section class="cheat-card" aria-labelledby="flex-axis-title">
+          <h3 id="flex-axis-title">Trục Flexbox</h3>
+          <div class="flex-axis-diagram" role="img" aria-label="Mặc định flex-direction row: trục chính chạy ngang, trục phụ chạy dọc">
+            <span class="axis-label axis-label--main">Trục chính · main-axis →</span>
+            <div class="axis-row">
+              <span class="axis-label axis-label--cross">↑<br>cross-axis</span>
+              <div class="axis-items" aria-hidden="true"><i></i><i></i><i></i></div>
+            </div>
+          </div>
+          <p class="cheat-note">Mặc định <code>flex-direction: row</code>: trục chính nằm ngang; đổi sang <code>column</code> sẽ đảo hướng.</p>
+        </section>
+
+        <section class="cheat-card" aria-labelledby="palette-title">
+          <h3 id="palette-title">Bảng màu rừng</h3>
+          <p class="cheat-note">Chọn mã màu để sao chép.</p>
+          <div class="forest-palette">
+            <button class="palette-color" type="button" data-copy-color="#F5F2EB" style="--swatch-color: #F5F2EB"><span>Giấy tự nhiên</span><code>#F5F2EB</code></button>
+            <button class="palette-color" type="button" data-copy-color="#FCFBF7" style="--swatch-color: #FCFBF7"><span>Trắng kem</span><code>#FCFBF7</code></button>
+            <button class="palette-color" type="button" data-copy-color="#2C4C3B" style="--swatch-color: #2C4C3B"><span>Xanh rêu đậm</span><code>#2C4C3B</code></button>
+            <button class="palette-color" type="button" data-copy-color="#6B9E3E" style="--swatch-color: #6B9E3E"><span>Xanh lá non</span><code>#6B9E3E</code></button>
+            <button class="palette-color" type="button" data-copy-color="#C8E65C" style="--swatch-color: #C8E65C"><span>Đom đóm</span><code>#C8E65C</code></button>
+          </div>
+          <p id="cheat-copy-status" class="cheat-copy-status" role="status" aria-live="polite"></p>
+        </section>
+      </div>
+    </aside>
+    <button id="open-cheat-sheet" class="cheat-sheet-trigger" type="button" aria-controls="cheat-sheet" aria-expanded="false">
+      <span aria-hidden="true">⌘</span> Sổ tay CSS
+    </button>
+
+    <div class="firefly-layer" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
 
     <svg class="leaf-decoration leaf-decoration--bottom" viewBox="0 0 160 160" aria-hidden="true">
       <path d="M137 19C76 20 29 43 23 91c-4 30 18 49 43 42 46-13 68-70 71-114Z"></path>

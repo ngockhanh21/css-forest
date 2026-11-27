@@ -1,21 +1,32 @@
 import { initSandbox } from "./sandbox.js";
 import { PLANT_SVGS } from "./plants.js";
+import { createForestAmbience } from "./ambience.js";
 
 const elements = {
+  ambienceToggle: document.querySelector("#ambience-toggle"),
+  ambienceVolume: document.querySelector("#ambience-volume"),
+  appShell: document.querySelector(".app-shell"),
   chapter: document.querySelector("#lesson-chapter"),
   checkButton: document.querySelector("#check-result"),
+  cheatCopyStatus: document.querySelector("#cheat-copy-status"),
+  cheatSheet: document.querySelector("#cheat-sheet"),
+  cheatSheetBackdrop: document.querySelector("#cheat-sheet-backdrop"),
+  closeCheatSheet: document.querySelector("#close-cheat-sheet"),
   counter: document.querySelector("#lesson-counter"),
   htmlEditor: document.querySelector("#html-editor"),
   lessonNav: document.querySelector("#lesson-nav"),
   lessonTitle: document.querySelector("#lesson-title"),
+  openCheatSheet: document.querySelector("#open-cheat-sheet"),
   plantReward: document.querySelector("#plant-reward"),
   progress: document.querySelector("#forest-progress"),
   progressCount: document.querySelector("#progress-count"),
   progressPercent: document.querySelector("#progress-percent"),
+  experienceStatus: document.querySelector("#experience-status"),
   sandboxStatus: document.querySelector("#sandbox-status"),
   preview: document.querySelector("#sandbox-preview"),
   challenge: document.querySelector("#challenge-text"),
   theory: document.querySelector("#theory-content"),
+  themeToggle: document.querySelector("#theme-toggle"),
   workspace: document.querySelector("#workspace"),
   cssEditor: document.querySelector("#css-editor"),
   resetButton: document.querySelector("#reset-code"),
@@ -28,6 +39,7 @@ const elements = {
 };
 
 const PROGRESS_STORAGE_KEY = "css-forest-progress-v1";
+const THEME_STORAGE_KEY = "css-forest-theme-v1";
 const LEGACY_LESSON_IDS = {
   "chap1-syntax-selectors": "chap1-syntax",
   "chap3-clamp": "chap3-has-selector"
@@ -37,6 +49,8 @@ let lessons = [];
 let currentLesson = null;
 let switchTimer;
 let storageReadFailed = false;
+let experienceStatusTimer;
+const ambience = createForestAmbience();
 
 const sandbox = initSandbox({
   htmlEditor: elements.htmlEditor,
@@ -57,7 +71,146 @@ elements.terrariumDialog.addEventListener("click", event => {
     elements.terrariumDialog.close();
   }
 });
+elements.themeToggle.addEventListener("click", toggleForestTheme);
+elements.ambienceToggle.addEventListener("click", toggleAmbience);
+elements.ambienceVolume.addEventListener("input", () => {
+  ambience.setVolume(Number(elements.ambienceVolume.value) / 100);
+});
+elements.openCheatSheet.addEventListener("click", () => setCheatSheetOpen(true));
+elements.closeCheatSheet.addEventListener("click", () => setCheatSheetOpen(false));
+elements.cheatSheetBackdrop.addEventListener("click", () => setCheatSheetOpen(false));
+elements.cheatSheet.addEventListener("click", copyPaletteColor);
+document.addEventListener("keydown", event => {
+  if (!elements.cheatSheet.classList.contains("is-open")) {
+    return;
+  }
+  if (event.key === "Escape") {
+    setCheatSheetOpen(false);
+  } else if (event.key === "Tab") {
+    keepFocusInsideCheatSheet(event);
+  }
+});
+initializeForestTheme();
 loadCurriculum();
+
+function initializeForestTheme() {
+  let darkMode = false;
+  try {
+    darkMode = window.localStorage.getItem(THEME_STORAGE_KEY) === "dark";
+  } catch (error) {
+    console.error("Không thể đọc tùy chọn giao diện:", error);
+    showExperienceStatus("Không thể đọc tùy chọn giao diện đã lưu.");
+  }
+  applyForestTheme(darkMode);
+}
+
+function toggleForestTheme() {
+  const darkMode = !document.body.classList.contains("dark-forest");
+  applyForestTheme(darkMode);
+  try {
+    window.localStorage.setItem(THEME_STORAGE_KEY, darkMode ? "dark" : "light");
+  } catch (error) {
+    console.error("Không thể lưu tùy chọn giao diện:", error);
+    showExperienceStatus("Không thể lưu tùy chọn giao diện vào bộ nhớ trình duyệt.");
+  }
+}
+
+function applyForestTheme(darkMode) {
+  document.body.classList.toggle("dark-forest", darkMode);
+  elements.themeToggle.setAttribute("aria-pressed", String(darkMode));
+  elements.themeToggle.setAttribute(
+    "aria-label",
+    `Chuyển sang ${darkMode ? "Nắng sớm" : "Đêm rừng"}`
+  );
+  const icon = document.createElement("span");
+  icon.setAttribute("aria-hidden", "true");
+  icon.textContent = darkMode ? "☀" : "☾";
+  elements.themeToggle.replaceChildren(
+    icon,
+    document.createTextNode(darkMode ? " Nắng sớm" : " Đêm rừng")
+  );
+  document.querySelector('meta[name="theme-color"]').content = darkMode ? "#111C16" : "#F5F2EB";
+}
+
+async function toggleAmbience() {
+  elements.ambienceToggle.disabled = true;
+  try {
+    if (ambience.isPlaying) {
+      ambience.stop();
+    } else {
+      await ambience.start();
+    }
+    const isPlaying = ambience.isPlaying;
+    elements.ambienceToggle.setAttribute("aria-pressed", String(isPlaying));
+    elements.ambienceToggle.textContent = `Âm thanh rừng: ${isPlaying ? "Bật" : "Tắt"}`;
+    showExperienceStatus(isPlaying ? "Đang phát tiếng mưa rừng tổng hợp." : "");
+  } catch (error) {
+    console.error("Không thể khởi động âm thanh rừng:", error);
+    showExperienceStatus(error.message || "Không thể phát âm thanh rừng trên trình duyệt này.");
+  } finally {
+    elements.ambienceToggle.disabled = false;
+  }
+}
+
+function setCheatSheetOpen(open) {
+  elements.cheatSheet.classList.toggle("is-open", open);
+  elements.cheatSheet.setAttribute("aria-hidden", String(!open));
+  elements.openCheatSheet.setAttribute("aria-expanded", String(open));
+  elements.cheatSheetBackdrop.hidden = !open;
+  document.body.classList.toggle("cheat-sheet-open", open);
+  if (open) {
+    elements.appShell.setAttribute("inert", "");
+    elements.cheatSheet.removeAttribute("inert");
+    elements.closeCheatSheet.focus();
+  } else {
+    elements.appShell.removeAttribute("inert");
+    elements.cheatSheet.setAttribute("inert", "");
+    elements.openCheatSheet.focus();
+  }
+}
+
+function keepFocusInsideCheatSheet(event) {
+  const focusableElements = elements.cheatSheet.querySelectorAll(
+    'button:not(:disabled), input:not(:disabled), [href], [tabindex]:not([tabindex="-1"])'
+  );
+  const first = focusableElements[0];
+  const last = focusableElements[focusableElements.length - 1];
+  if (event.shiftKey && document.activeElement === first) {
+    event.preventDefault();
+    last.focus();
+  } else if (!event.shiftKey && document.activeElement === last) {
+    event.preventDefault();
+    first.focus();
+  }
+}
+
+async function copyPaletteColor(event) {
+  const button = event.target instanceof Element
+    ? event.target.closest("[data-copy-color]")
+    : null;
+  if (!button) {
+    return;
+  }
+
+  const color = button.dataset.copyColor;
+  try {
+    await navigator.clipboard.writeText(color);
+    elements.cheatCopyStatus.textContent = `Đã sao chép ${color}.`;
+  } catch (error) {
+    console.error("Không thể sao chép mã màu:", error);
+    elements.cheatCopyStatus.textContent = "Không thể sao chép mã màu. Hãy chọn và sao chép thủ công.";
+  }
+}
+
+function showExperienceStatus(message) {
+  window.clearTimeout(experienceStatusTimer);
+  elements.experienceStatus.textContent = message;
+  if (message) {
+    experienceStatusTimer = window.setTimeout(() => {
+      elements.experienceStatus.textContent = "";
+    }, 5000);
+  }
+}
 
 async function loadCurriculum() {
   try {

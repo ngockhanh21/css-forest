@@ -1,4 +1,5 @@
 import { initSandbox } from "./sandbox.js";
+import { PLANT_SVGS } from "./plants.js";
 
 const elements = {
   chapter: document.querySelector("#lesson-chapter"),
@@ -27,7 +28,10 @@ const elements = {
 };
 
 const PROGRESS_STORAGE_KEY = "css-forest-progress-v1";
-const PLANT_COLORS = ["#6b9e3e", "#86a94c", "#ba8a4d", "#769d83", "#9d8064"];
+const LEGACY_LESSON_IDS = {
+  "chap1-syntax-selectors": "chap1-syntax",
+  "chap3-clamp": "chap3-has-selector"
+};
 const completedLessons = new Set();
 let lessons = [];
 let currentLesson = null;
@@ -66,13 +70,23 @@ async function loadCurriculum() {
     if (!Array.isArray(curriculum) || curriculum.length === 0) {
       throw new Error("Dữ liệu lộ trình học không có bài học nào.");
     }
+    const invalidPlants = curriculum.filter(lesson =>
+      !lesson.plantId || !lesson.plantDescription || !PLANT_SVGS[lesson.plantId]);
+    const plantIds = curriculum.map(lesson => lesson.plantId);
+    if (invalidPlants.length > 0) {
+      throw new Error(`Thiếu minh họa hoặc mô tả thực vật cho: ${invalidPlants.map(lesson => lesson.id).join(", ")}.`);
+    }
+    if (new Set(plantIds).size !== plantIds.length) {
+      throw new Error("Mỗi bài học cần một plantId riêng biệt.");
+    }
 
     lessons = curriculum;
     const savedProgress = readSavedProgress();
     const lessonIds = new Set(lessons.map(lesson => lesson.id));
     for (const lessonId of savedProgress.completedLessonIds) {
-      if (lessonIds.has(lessonId)) {
-        completedLessons.add(lessonId);
+      const currentLessonId = LEGACY_LESSON_IDS[lessonId] || lessonId;
+      if (lessonIds.has(currentLessonId)) {
+        completedLessons.add(currentLessonId);
       }
     }
 
@@ -80,7 +94,8 @@ async function loadCurriculum() {
     elements.counter.textContent = `${lessons.length} bài học`;
     elements.openTerrarium.disabled = false;
     updateProgress();
-    const restoredLesson = lessons.find(lesson => lesson.id === savedProgress.currentLessonId);
+    const restoredLessonId = LEGACY_LESSON_IDS[savedProgress.currentLessonId] || savedProgress.currentLessonId;
+    const restoredLesson = lessons.find(lesson => lesson.id === restoredLessonId);
     selectLesson(restoredLesson || lessons[0], false);
   } catch (error) {
     console.error("Không thể khởi tạo lộ trình CSS Forest:", error);
@@ -610,7 +625,7 @@ function renderTerrarium() {
   elements.terrariumSummary.textContent =
     `${completedLessons.size} / ${lessons.length} loài cây đã được mở khóa`;
 
-  lessons.forEach((lesson, index) => {
+  lessons.forEach(lesson => {
     const unlocked = completedLessons.has(lesson.id);
     const card = document.createElement("article");
     card.className = `plant-card ${unlocked ? "plant-card--unlocked" : "plant-card--locked"}`;
@@ -618,7 +633,6 @@ function renderTerrarium() {
     const illustration = document.createElement("span");
     illustration.className = "plant-illustration";
     illustration.setAttribute("aria-hidden", "true");
-    illustration.append(createPlantIllustration(index));
 
     const copy = document.createElement("div");
     copy.className = "plant-card-copy";
@@ -626,46 +640,22 @@ function renderTerrarium() {
     const name = document.createElement("h3");
     name.textContent = lesson.plantReward;
 
-    const lessonTitle = document.createElement("p");
-    lessonTitle.textContent = lesson.title;
+    const description = document.createElement("p");
+    description.textContent = unlocked
+      ? lesson.plantDescription
+      : "Hoàn thành bài học để khám phá loài cây này.";
 
     const status = document.createElement("span");
     status.className = "plant-status";
     status.textContent = unlocked ? "Đã mở khóa" : "Chưa khám phá";
 
-    copy.append(name, lessonTitle, status);
+    copy.append(name, description, status);
+    illustration.innerHTML = PLANT_SVGS[lesson.plantId];
     card.append(illustration, copy);
     fragment.append(card);
   });
 
   elements.plantCollection.replaceChildren(fragment);
-}
-
-function createPlantIllustration(index) {
-  const namespace = "http://www.w3.org/2000/svg";
-  const svg = document.createElementNS(namespace, "svg");
-  svg.setAttribute("viewBox", "0 0 120 100");
-  svg.setAttribute("focusable", "false");
-
-  const leafColor = PLANT_COLORS[index % PLANT_COLORS.length];
-  const shapes = [
-    ["path", { d: "M60 69V37", fill: "none", stroke: "#59734b", "stroke-linecap": "round", "stroke-width": "4" }],
-    ["path", { d: "M59 53C43 53 36 44 38 32c14 0 24 6 23 21Z", fill: leafColor }],
-    ["path", { d: "M61 45c16 0 23-9 21-21-14 0-24 6-23 21Z", fill: leafColor }],
-    ["path", { d: "M60 39C49 28 54 18 61 12c9 10 10 20-1 27Z", fill: leafColor }],
-    ["path", { d: "M34 68h52l-7 22H41Z", fill: "#b47d52" }],
-    ["path", { d: "M31 65h58v7H31Z", fill: "#8f603f" }]
-  ];
-
-  for (const [tag, attributes] of shapes) {
-    const shape = document.createElementNS(namespace, tag);
-    for (const [name, value] of Object.entries(attributes)) {
-      shape.setAttribute(name, value);
-    }
-    svg.append(shape);
-  }
-
-  return svg;
 }
 
 function createLeafIcon() {

@@ -792,9 +792,13 @@ button {
   overflow: visible;
 }
 
-.plant-card--locked .plant-illustration {
-  filter: grayscale(1);
-  opacity: 0.5;
+.plant-card--locked .plant-illustration svg {
+  filter: brightness(0) opacity(0.18);
+}
+
+.plant-card--unlocked:hover .plant-illustration svg {
+  animation: plant-sway 1.15s ease-in-out infinite;
+  transform-origin: 50% 88%;
 }
 
 .plant-card-copy {
@@ -825,6 +829,17 @@ button {
 
 .plant-card--unlocked .plant-status {
   color: var(--color-leaf-dark);
+}
+
+@keyframes plant-sway {
+  0%,
+  100% {
+    transform: rotate(-3deg);
+  }
+
+  50% {
+    transform: rotate(3deg);
+  }
 }
 
 .leaf-decoration {
@@ -1001,5 +1016,7 @@ button {
   *::after {
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
   }
 }

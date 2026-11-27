@@ -1,18 +1,35 @@
 [
   {
-    "id": "chap1-syntax-selectors",
+    "id": "chap1-syntax",
     "chapter": "Chương 1 - Tầng Thảm Mục (CSS Cơ bản)",
-    "title": "Cú pháp CSS và bộ chọn",
-    "theoryHtml": "<p>Một quy tắc CSS gồm bộ chọn và khối khai báo. Bộ chọn tìm phần tử HTML cần tạo kiểu; mỗi khai báo gồm tên thuộc tính và giá trị.</p><pre><code>.leaf {\n  color: green;\n}</code></pre><p>Bộ chọn lớp bắt đầu bằng dấu chấm, còn bộ chọn phần tử dùng tên thẻ.</p>",
+    "title": "Cú pháp CSS",
+    "theoryHtml": "<p>Một quy tắc CSS gồm bộ chọn và khối khai báo. Mỗi khai báo đặt một thuộc tính bằng một giá trị, kết thúc bằng dấu chấm phẩy.</p><pre><code>.lesson-card {\n  background-color: #e8f5e9;\n  border-radius: 12px;\n}</code></pre>",
     "starterHtml": "<section class=\"lesson-card\"><h2>Lá non</h2><p class=\"description\">Một mầm cây đang lớn.</p></section>",
     "starterCss": ".lesson-card {\n  padding: 16px;\n}\n",
-    "challengeText": "Viết quy tắc cho lớp .lesson-card để đặt nền màu #e8f5e9 và bo góc 12px. Chọn tiêu đề h2 bên trong thẻ để đặt màu chữ #1b5e20.",
+    "challengeText": "Viết quy tắc cho .lesson-card để đặt nền màu #e8f5e9 và bo góc 12px; mỗi khai báo cần kết thúc bằng dấu chấm phẩy.",
     "validationRules": [
       { "selector": ".lesson-card", "property": "background-color", "expected": "rgb(232, 245, 233)" },
-      { "selector": ".lesson-card", "property": "border-radius", "expected": "12px" },
-      { "selector": ".lesson-card h2", "property": "color", "expected": "rgb(27, 94, 32)" }
+      { "selector": ".lesson-card", "property": "border-radius", "expected": "12px" }
     ],
-    "plantReward": "Rêu phong"
+    "plantReward": "Rêu đá Tam Đảo",
+    "plantId": "reu-da",
+    "plantDescription": "Những thảm rêu xanh bám trên đá ẩm góp phần giữ nước trong các khu rừng mát của Tam Đảo."
+  },
+  {
+    "id": "chap1-selectors",
+    "chapter": "Chương 1 - Tầng Thảm Mục (CSS Cơ bản)",
+    "title": "Bộ chọn CSS",
+    "theoryHtml": "<p>Bộ chọn xác định phần tử HTML mà quy tắc CSS sẽ tạo kiểu. Dấu chấm chọn lớp, còn khoảng trắng chọn phần tử hậu duệ bên trong một phần tử khác.</p><pre><code>.lesson-card h2 {\n  color: #1b5e20;\n}\n.description {\n  font-style: italic;\n}</code></pre>",
+    "starterHtml": "<section class=\"lesson-card\"><h2>Lá non</h2><p class=\"description\">Một mầm cây đang lớn.</p></section>",
+    "starterCss": ".lesson-card {\n  padding: 16px;\n}\n",
+    "challengeText": "Dùng bộ chọn hậu duệ .lesson-card h2 để đặt màu chữ tiêu đề thành #1b5e20, sau đó dùng lớp .description để in nghiêng đoạn văn.",
+    "validationRules": [
+      { "selector": ".lesson-card h2", "property": "color", "expected": "rgb(27, 94, 32)" },
+      { "selector": ".description", "property": "font-style", "expected": "italic" }
+    ],
+    "plantReward": "Dương xỉ cổ đại",
+    "plantId": "duong-xi",
+    "plantDescription": "Dương xỉ sinh sản bằng bào tử và thường vươn những tàu lá non cuộn tròn dưới tán rừng ẩm."
   },
   {
     "id": "chap1-colors-units",
@@ -27,7 +44,9 @@
       { "selector": ".forest-banner", "property": "padding", "expected": "32px" },
       { "selector": ".forest-banner", "property": "min-height", "expected": "20vh" }
     ],
-    "plantReward": "Cây dương xỉ"
+    "plantReward": "Lan Hài Việt Nam",
+    "plantId": "lan-hai",
+    "plantDescription": "Hoa lan hài có cánh môi hình chiếc túi độc đáo, và nhiều loài bản địa Việt Nam cần được bảo tồn."
   },
   {
     "id": "chap1-box-model",
@@ -43,7 +62,9 @@
       { "selector": ".leaf-box", "property": "border-width", "expected": "2px" },
       { "selector": ".leaf-box", "property": "margin", "expected": "12px" }
     ],
-    "plantReward": "Sen đá"
+    "plantReward": "Trầu bà lá xẻ",
+    "plantId": "trau-ba",
+    "plantDescription": "Lá trầu bà xẻ lớn tạo dáng nhiệt đới quen thuộc trong nhà và khu vườn ở Việt Nam."
   },
   {
     "id": "chap1-typography",
@@ -59,7 +80,9 @@
       { "selector": ".forest-title", "property": "line-height", "expected": "44.8px" },
       { "selector": ".plant-note", "property": "text-align", "expected": "center" }
     ],
-    "plantReward": "Hoa cúc trắng"
+    "plantReward": "Cỏ may ven suối",
+    "plantId": "co-may",
+    "plantDescription": "Những hạt cỏ may nhỏ có móc dễ bám vào quần áo khi đi qua bãi cỏ ven suối."
   },
   {
     "id": "chap2-flexbox",
@@ -74,7 +97,9 @@
       { "selector": ".leaf-row", "property": "justify-content", "expected": "space-between" },
       { "selector": ".leaf-row", "property": "align-items", "expected": "center" }
     ],
-    "plantReward": "Cây trầu bà"
+    "plantReward": "Sen hồng Đồng Tháp Mười",
+    "plantId": "sen-hong",
+    "plantDescription": "Sen hồng nở giữa những vùng đầm lầy Đồng Tháp Mười, nơi lá sen nổi trên mặt nước."
   },
   {
     "id": "chap2-css-grid",
@@ -89,7 +114,9 @@
       { "selector": ".canopy-grid", "property": "grid-template-columns", "expected": "repeat(3, 1fr)" },
       { "selector": ".canopy-grid", "property": "gap", "expected": "16px" }
     ],
-    "plantReward": "Cây dẻ gai"
+    "plantReward": "Khóm Tre Ngà",
+    "plantId": "tre-nga",
+    "plantDescription": "Tre Ngà nổi bật với thân vàng xanh phân đốt, tạo thành bụi tre thanh mảnh ở miền nhiệt đới."
   },
   {
     "id": "chap2-positioning",
@@ -105,7 +132,9 @@
       { "selector": ".badge", "property": "top", "expected": "8px" },
       { "selector": ".badge", "property": "right", "expected": "8px" }
     ],
-    "plantReward": "Cây phong đỏ"
+    "plantReward": "Cây Trà Shan Tuyết cổ thụ",
+    "plantId": "tra-shan",
+    "plantDescription": "Những cây trà Shan Tuyết cổ thụ vùng núi phía Bắc có búp non phủ lớp lông trắng như tuyết."
   },
   {
     "id": "chap2-pseudo",
@@ -119,7 +148,9 @@
       { "selector": ".trail-link:hover", "property": "color", "expected": "rgb(27, 94, 32)" },
       { "selector": ".trail-link::before", "property": "content", "expected": "\"→ \"" }
     ],
-    "plantReward": "Hoa hướng dương"
+    "plantReward": "Cành Hoa Ban Tây Bắc",
+    "plantId": "hoa-ban",
+    "plantDescription": "Hoa ban nở thành chùm trắng tím vào mùa xuân và gắn liền với cảnh sắc núi rừng Tây Bắc."
   },
   {
     "id": "chap2-responsive",
@@ -133,7 +164,9 @@
       { "selector": ".forest-layout", "property": "grid-template-columns", "expected": "1fr 1fr" },
       { "selector": ".forest-layout", "property": "grid-template-columns", "expected": "1fr", "media": "(max-width: 600px)" }
     ],
-    "plantReward": "Cây bạch quả"
+    "plantReward": "Nhánh Mai Vàng Yên Tử",
+    "plantId": "mai-vang",
+    "plantDescription": "Mai vàng Yên Tử bung sắc vàng rực rỡ vào mùa xuân trên vùng núi Đông Bắc."
   },
   {
     "id": "chap3-variables",
@@ -147,7 +180,9 @@
       { "selector": ":root", "property": "--forest-accent", "expected": "#2e7d32" },
       { "selector": ".plant-card", "property": "color", "expected": "rgb(46, 125, 50)" }
     ],
-    "plantReward": "Trúc quân tử"
+    "plantReward": "Cây Pơ Mu Hoàng Liên Sơn",
+    "plantId": "po-mu",
+    "plantDescription": "Pơ Mu là cây lá kim thơm của núi cao Việt Nam, thường mọc trong những khu rừng mát Hoàng Liên Sơn."
   },
   {
     "id": "chap3-transitions-animations",
@@ -164,7 +199,9 @@
       { "selector": ".firefly", "property": "animation-iteration-count", "expected": "infinite" },
       { "selector": ".firefly", "property": "animation-direction", "expected": "alternate" }
     ],
-    "plantReward": "Hoa nhài"
+    "plantReward": "Cây Kim Giao Cát Bà",
+    "plantId": "kim-giao",
+    "plantDescription": "Kim giao là cây lá kim bản địa có tán xanh quanh năm, được ghi nhận trong các khu rừng Cát Bà."
   },
   {
     "id": "chap3-bem",
@@ -178,33 +215,25 @@
       { "selector": ".tree-card--highlighted", "property": "background-color", "expected": "rgb(232, 245, 233)" },
       { "selector": ".tree-card__title", "property": "font-size", "expected": "24px" }
     ],
-    "plantReward": "Cây nguyệt quế"
+    "plantReward": "Cây Nghiến cổ thụ",
+    "plantId": "nghien-co",
+    "plantDescription": "Nghiến là cây gỗ lớn của rừng đá vôi miền Bắc, có thể vươn thành những thân cổ thụ vững chãi."
   },
   {
     "id": "chap3-has-selector",
     "chapter": "Chương 3 - Tầng Vượt Tán (CSS Nâng cao)",
-    "title": "Bộ chọn quan hệ :has()",
-    "theoryHtml": "<p><code>:has()</code> chọn một phần tử dựa trên phần tử con hoặc hậu duệ phù hợp. Ví dụ, bộ chọn dưới đây chỉ áp dụng viền cho thẻ cây có chứa ảnh.</p><pre><code>.plant-card:has(img) {\n  border-color: green;\n}</code></pre>",
-    "starterHtml": "<article class=\"plant-card\"><img src=\"data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=\" alt=\"Lá xanh\"><h2>Lá trong nắng</h2></article>",
-    "starterCss": ".plant-card {\n  border: 2px solid transparent;\n}\n",
-    "challengeText": "Dùng bộ chọn .plant-card:has(img) để đặt màu viền thành #2e7d32 khi thẻ có ảnh.",
+    "title": "Tính năng hiện đại: :has() và clamp()",
+    "theoryHtml": "<p><code>:has()</code> chọn một phần tử dựa trên phần tử con hoặc hậu duệ phù hợp. Hàm <code>clamp(min, preferred, max)</code> tạo giá trị linh hoạt nhưng luôn nằm trong giới hạn.</p><pre><code>.plant-card:has(img) {\n  border-color: #2e7d32;\n}\n.plant-title {\n  font-size: clamp(1.25rem, 3vw, 2rem);\n}</code></pre>",
+    "starterHtml": "<article class=\"plant-card\"><img src=\"data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=\" alt=\"Lá xanh\"><h2 class=\"plant-title\">Lá trong nắng</h2></article>",
+    "starterCss": ".plant-card {\n  border: 2px solid transparent;\n}\n.plant-title {\n  font-weight: 700;\n}\n",
+    "challengeText": "Dùng .plant-card:has(img) để đặt màu viền thành #2e7d32 khi thẻ có ảnh, đồng thời đặt cỡ chữ .plant-title bằng clamp(1.25rem, 3vw, 2rem).",
     "validationRules": [
-      { "selector": ".plant-card:has(img)", "property": "border-color", "expected": "rgb(46, 125, 50)" }
-    ],
-    "plantReward": "Lan ý"
-  },
-  {
-    "id": "chap3-clamp",
-    "chapter": "Chương 3 - Tầng Vượt Tán (CSS Nâng cao)",
-    "title": "Kích thước linh hoạt với clamp()",
-    "theoryHtml": "<p><code>clamp(min, preferred, max)</code> giữ giá trị trong giới hạn tối thiểu và tối đa, đồng thời ưu tiên giá trị co giãn ở giữa. Cách này thường dùng để tạo cỡ chữ linh hoạt theo chiều rộng màn hình.</p><pre><code>.plant-title {\n  font-size: clamp(1.25rem, 3vw, 2rem);\n}</code></pre>",
-    "starterHtml": "<h2 class=\"plant-title\">Lá trong nắng</h2>",
-    "starterCss": ".plant-title {\n  font-weight: 700;\n}\n",
-    "challengeText": "Đặt cỡ chữ .plant-title bằng clamp(1.25rem, 3vw, 2rem) để chữ co giãn nhưng không nhỏ hơn 1.25rem hay lớn hơn 2rem.",
-    "validationRules": [
+      { "selector": ".plant-card:has(img)", "property": "border-color", "expected": "rgb(46, 125, 50)" },
       { "selector": ".plant-title", "property": "font-size", "expected": "clamp(1.25rem, 3vw, 2rem)" }
     ],
-    "plantReward": "Cỏ lau"
+    "plantReward": "Cây Sao Đen",
+    "plantId": "sao-den",
+    "plantDescription": "Sao Đen là cây thân thẳng, tán rộng thường được trồng tạo bóng mát trên nhiều tuyến phố Việt Nam."
   },
   {
     "id": "chap3-container-queries",
@@ -219,6 +248,8 @@
       { "selector": ".habitat", "property": "container-name", "expected": "habitat" },
       { "selector": ".habitat-card", "property": "display", "expected": "grid", "container": "habitat", "condition": "(min-width: 400px)" }
     ],
-    "plantReward": "Cây tuyết tùng"
+    "plantReward": "Đại thụ Chò Chỉ Cúc Phương",
+    "plantId": "cho-chi",
+    "plantDescription": "Chò Chỉ vươn cao trong rừng Cúc Phương, nơi nhiều cây lớn tạo thành tầng tán rừng đặc trưng."
   }
 ]

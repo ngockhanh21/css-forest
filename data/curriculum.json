@@ -737,5 +737,744 @@
     "solutionCss": ".dashboard {\n  display: grid;\n  min-height: 360px;\n  grid-template-columns: 220px 1fr;\n  grid-template-areas: \"head head\" \"nav main\" \"nav aside\";\n  gap: 12px;\n}\n.dashboard > * {\n  padding: 16px;\n  background-color: #e8efe5;\n}\n.dashboard-header {\n  grid-area: head;\n}\n.dashboard-nav {\n  grid-area: nav;\n}\n.dashboard-main {\n  grid-area: main;\n}\n.dashboard-aside {\n  grid-area: aside;\n}\n",
     "plantReward": "Sò đo",
     "isCapstone": true
+  },
+  {
+    "id": "chap6-grid-auto-fit",
+    "chapterId": 6,
+    "chapter": "Chương 6: Mạng Lưới Cộng Sinh - CSS Grid Nâng Cao",
+    "chapterLevel": "Trung cấp",
+    "chapterSummary": "Mạng Lưới Cộng Sinh phát triển kỹ năng Grid thích ứng, tự động sắp xếp và kết hợp với Flexbox.",
+    "title": "Lưới tự động thích ứng (auto-fit, auto-fill, minmax)",
+    "summary": "Tạo các cột thẻ cây tự co giãn với minmax và repeat.",
+    "duration": "18 phút",
+    "exp": 140,
+    "plantId": "duoc-can-gio",
+    "plantDescription": "Đước Cần Giờ có bộ rễ chống vững chắc, thích nghi với vùng bùn ngập mặn ven biển.",
+    "theoryHtml": "<p>Kết hợp <code>repeat()</code> với <code>auto-fit</code> hoặc <code>auto-fill</code> để trình duyệt tự quyết định số cột. <code>minmax()</code> đặt giới hạn nhỏ nhất và lớn nhất cho mỗi track. auto-fit thường co các track trống để nội dung còn lại giãn rộng; auto-fill giữ chỗ cho các track trống.</p><pre><code>.plant-grid {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));\n  gap: 12px;\n}</code></pre>",
+    "starterHtml": "<div class=\"adaptive-grid\"><article>Đước con</article><article>Mầm mắm</article><article>Lá bần</article></div>",
+    "starterCss": ".adaptive-grid {\n  gap: 12px;\n}\n.adaptive-grid article {\n  padding: 14px;\n}\n",
+    "challengeText": "Bật Grid và tạo các cột thích ứng bằng repeat(auto-fit, minmax(60px, 1fr)); giữ khoảng cách giữa các cột và hàng ở 12px.",
+    "validationRules": [
+      { "selector": ".adaptive-grid", "property": "display", "expected": "grid" },
+      { "selector": ".adaptive-grid", "property": "grid-template-columns", "expected": "repeat(3, 1fr)" },
+      { "selector": ".adaptive-grid", "property": "gap", "expected": "12px" }
+    ],
+    "hints": [
+      "Cột tự điều chỉnh khi số cột được giao cho trình duyệt quyết định.",
+      "repeat nhận auto-fit, còn minmax đặt bề rộng nhỏ nhất và giới hạn giãn bằng 1fr.",
+      "Dùng grid-template-columns: repeat(auto-fit, minmax(60px, 1fr)) trên .adaptive-grid."
+    ],
+    "solutionCss": ".adaptive-grid {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(60px, 1fr));\n  gap: 12px;\n}\n.adaptive-grid article {\n  padding: 14px;\n}\n",
+    "plantReward": "Đước Cần Giờ"
+  },
+  {
+    "id": "chap6-grid-dense",
+    "chapterId": 6,
+    "chapter": "Chương 6: Mạng Lưới Cộng Sinh - CSS Grid Nâng Cao",
+    "chapterLevel": "Trung cấp",
+    "chapterSummary": "Mạng Lưới Cộng Sinh phát triển kỹ năng Grid thích ứng, tự động sắp xếp và kết hợp với Flexbox.",
+    "title": "Lấp đầy khoảng trống (grid-auto-flow: dense)",
+    "summary": "Cho Grid tự lấp những ô trống bằng các mục đứng sau trong luồng.",
+    "duration": "16 phút",
+    "exp": 130,
+    "plantId": "tram-tra",
+    "plantDescription": "Tràm trà có lá thơm và thích nghi tốt với những khu vực đất ẩm, nhiều nắng ở miền Nam.",
+    "theoryHtml": "<p><code>grid-auto-flow</code> điều khiển cách đặt các mục không có vị trí chỉ định. Giá trị <code>row dense</code> ưu tiên lấp các khoảng trống ở hàng trước bằng mục phù hợp xuất hiện sau; thứ tự đọc trong DOM vẫn không thay đổi.</p><pre><code>.seed-map {\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n  grid-auto-flow: row dense;\n}</code></pre>",
+    "starterHtml": "<div class=\"dense-grid\"><article class=\"wide-seed\">Mảng cây lớn</article><article>Chồi A</article><article>Chồi B</article><article>Chồi C</article><article>Chồi D</article><article>Chồi E</article></div>",
+    "starterCss": ".dense-grid {\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n  grid-auto-rows: 56px;\n  gap: 8px;\n}\n.wide-seed {\n  grid-column: span 2;\n}\n.dense-grid article {\n  padding: 8px;\n}\n",
+    "challengeText": "Thiết lập luồng tự động theo hàng và bật dense để Grid có thể lấp các ô còn trống; giữ lưới ba cột.",
+    "validationRules": [
+      { "selector": ".dense-grid", "property": "grid-auto-flow", "expected": "row dense" },
+      { "selector": ".dense-grid", "property": "grid-template-columns", "expected": "repeat(3, 1fr)" }
+    ],
+    "hints": [
+      "Thuộc tính cần sửa nằm trên container .dense-grid.",
+      "grid-auto-flow nhận hướng row kết hợp từ khóa dense.",
+      "Thêm grid-auto-flow: row dense."
+    ],
+    "solutionCss": ".dense-grid {\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n  grid-auto-rows: 56px;\n  grid-auto-flow: row dense;\n  gap: 8px;\n}\n.wide-seed {\n  grid-column: span 2;\n}\n.dense-grid article {\n  padding: 8px;\n}\n",
+    "plantReward": "Tràm trà"
+  },
+  {
+    "id": "chap6-grid-subgrid",
+    "chapterId": 6,
+    "chapter": "Chương 6: Mạng Lưới Cộng Sinh - CSS Grid Nâng Cao",
+    "chapterLevel": "Trung cấp",
+    "chapterSummary": "Mạng Lưới Cộng Sinh phát triển kỹ năng Grid thích ứng, tự động sắp xếp và kết hợp với Flexbox.",
+    "title": "Đồng bộ lưới lồng nhau với subgrid",
+    "summary": "Căn các cột của lưới con theo chính những đường lưới của phần tử cha.",
+    "duration": "19 phút",
+    "exp": 150,
+    "plantId": "mam-bien",
+    "plantDescription": "Cây mắm tiên phong mọc ở bãi bồi ngập mặn và giúp giữ phù sa bằng hệ rễ đặc biệt.",
+    "theoryHtml": "<p>Thông thường, Grid lồng nhau tạo hệ track riêng. Với <code>subgrid</code>, lưới con có thể dùng lại các track của cha ở một trục, giúp các hàng hoặc cột của nhiều thẻ thẳng hàng chính xác. Trình duyệt hiện đại hỗ trợ subgrid trên cả hai trục.</p><pre><code>.cards { display: grid; grid-template-columns: repeat(3, 1fr); }\n.card { display: grid; grid-template-columns: subgrid; grid-column: span 3; }</code></pre>",
+    "starterHtml": "<div class=\"mangrove-grid\"><article class=\"mangrove-card\"><strong>Rễ mắm</strong><span>Giữ đất bồi</span><small>Vùng triều</small></article></div>",
+    "starterCss": ".mangrove-grid {\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n  gap: 10px;\n}\n.mangrove-card {\n  display: grid;\n  grid-column: span 3;\n  gap: 8px;\n}\n.mangrove-card > * {\n  padding: 10px;\n}\n",
+    "challengeText": "Dùng lại ba cột của .mangrove-grid bằng grid-template-columns: subgrid trên .mangrove-card để các thành phần trong thẻ cùng hàng với lưới cha.",
+    "validationRules": [
+      { "selector": ".mangrove-card", "property": "grid-template-columns", "expected": "subgrid" },
+      { "selector": ".mangrove-card", "property": "grid-column", "expected": "span 3" }
+    ],
+    "hints": [
+      "Lưới con cần tiếp tục là Grid và trải trên các cột cha.",
+      "Thay hệ cột tự khai báo của phần tử con bằng từ khóa subgrid.",
+      "Đặt grid-template-columns: subgrid trên .mangrove-card."
+    ],
+    "solutionCss": ".mangrove-grid {\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n  gap: 10px;\n}\n.mangrove-card {\n  display: grid;\n  grid-column: span 3;\n  grid-template-columns: subgrid;\n  gap: 8px;\n}\n.mangrove-card > * {\n  padding: 10px;\n}\n",
+    "plantReward": "Mắm biển"
+  },
+  {
+    "id": "chap6-grid-flex-coordination",
+    "chapterId": 6,
+    "chapter": "Chương 6: Mạng Lưới Cộng Sinh - CSS Grid Nâng Cao",
+    "chapterLevel": "Trung cấp",
+    "chapterSummary": "Mạng Lưới Cộng Sinh phát triển kỹ năng Grid thích ứng, tự động sắp xếp và kết hợp với Flexbox.",
+    "title": "Phối hợp thực chiến Grid & Flexbox",
+    "summary": "Dùng Grid cho bố cục nhiều chiều và Flexbox cho nội dung trong từng thẻ.",
+    "duration": "18 phút",
+    "exp": 140,
+    "plantId": "ban-chua",
+    "plantDescription": "Bần chua phát triển ở vùng cửa sông, nơi rễ cây chịu được thủy triều và nền bùn mặn.",
+    "theoryHtml": "<p>Grid phù hợp để chia trang thành các hàng và cột chính; Flexbox giải quyết việc căn chỉnh một chiều bên trong từng vùng. Phối hợp hai mô hình giúp bố cục rõ ràng mà không buộc một công cụ phải làm mọi việc.</p><pre><code>.conservation-board { display: grid; grid-template-columns: 1fr 1fr; }\n.stats-card { display: flex; justify-content: space-between; }</code></pre>",
+    "starterHtml": "<section class=\"habitat-board\"><article class=\"habitat-card\"><strong>Rừng ngập mặn</strong><span>Diện tích 2.4 km²</span></article><article class=\"habitat-card\"><strong>Chim nước</strong><span>18 loài ghi nhận</span></article></section>",
+    "starterCss": ".habitat-board {\n  gap: 12px;\n}\n.habitat-card {\n  padding: 14px;\n}\n",
+    "challengeText": "Dùng Grid để đặt hai thẻ thành hai cột bằng nhau với gap 12px; dùng Flexbox trong mỗi thẻ để đẩy nhãn và số liệu về hai phía.",
+    "validationRules": [
+      { "selector": ".habitat-board", "property": "display", "expected": "grid" },
+      { "selector": ".habitat-board", "property": "grid-template-columns", "expected": "repeat(2, 1fr)" },
+      { "selector": ".habitat-card", "property": "display", "expected": "flex" },
+      { "selector": ".habitat-card", "property": "justify-content", "expected": "space-between" }
+    ],
+    "hints": [
+      "Bắt đầu từ container lớn, sau đó xử lý cách sắp xếp nội dung trong từng card.",
+      "Hai cột dùng Grid; cặp nhãn và số liệu trong card có thể dùng Flexbox.",
+      "Đặt grid-template-columns: repeat(2, 1fr) cho .habitat-board và display:flex cùng justify-content:space-between cho .habitat-card."
+    ],
+    "solutionCss": ".habitat-board {\n  display: grid;\n  grid-template-columns: repeat(2, 1fr);\n  gap: 12px;\n}\n.habitat-card {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  padding: 14px;\n}\n",
+    "plantReward": "Bần chua"
+  },
+  {
+    "id": "chap6-debug-grid-overflow",
+    "chapterId": 6,
+    "chapter": "Chương 6: Mạng Lưới Cộng Sinh - CSS Grid Nâng Cao",
+    "chapterLevel": "Trung cấp",
+    "chapterSummary": "Mạng Lưới Cộng Sinh phát triển kỹ năng Grid thích ứng, tự động sắp xếp và kết hợp với Flexbox.",
+    "title": "[Debug] Sửa lỗi vỡ cột lưới khi tiêu đề quá dài",
+    "summary": "Ngăn một tên loài không có khoảng trắng làm giãn và phá vỡ cột Grid.",
+    "duration": "20 phút",
+    "exp": 170,
+    "plantId": "dua-nuoc",
+    "plantDescription": "Dừa nước mọc thành quần thể ở cửa sông và có quả kết thành chùm đặc trưng.",
+    "theoryHtml": "<p>Grid item mặc định có kích thước tối thiểu tự động, nên nội dung dài hoặc không thể ngắt dòng có thể ép cột rộng hơn dự kiến. <code>min-width: 0</code> cho phép item co lại theo track; <code>overflow-wrap: anywhere</code> tạo điểm ngắt khi gặp chuỗi dài.</p><pre><code>.species-card { min-width: 0; }\n.species-name { overflow-wrap: anywhere; }</code></pre>",
+    "starterHtml": "<div class=\"species-grid\"><article class=\"species-card\"><h2 class=\"species-name\">DuaNuocCuaSongTenRatDaiKhongCoKhoangTrang</h2><p>Cây bản địa ven cửa sông.</p></article><article class=\"species-card\"><h2 class=\"species-name\">Bần chua</h2><p>Loài cây chịu mặn.</p></article></div>",
+    "starterCss": ".species-grid {\n  display: grid;\n  grid-template-columns: repeat(2, 1fr);\n  gap: 12px;\n}\n.species-card {\n  padding: 12px;\n  background-color: #e8efe5;\n}\n.species-name {\n  overflow-wrap: normal;\n}\n",
+    "type": "debug",
+    "challengeText": "Sửa lỗi tên cây dài làm tràn khỏi cột: cho phép thẻ co trong track Grid và ngắt chuỗi tên dài ở bất kỳ vị trí phù hợp.",
+    "validationRules": [
+      { "selector": ".species-card", "property": "min-width", "expected": "0px" },
+      { "selector": ".species-name", "property": "overflow-wrap", "expected": "anywhere" },
+      { "selector": ".species-grid", "property": "grid-template-columns", "expected": "repeat(2, 1fr)" }
+    ],
+    "hints": [
+      "Vấn đề nằm ở kích thước tối thiểu mặc định của grid item và chuỗi không có điểm ngắt.",
+      "Cho phép từng card co nhỏ hơn kích thước min-content rồi bật cách ngắt từ phù hợp.",
+      "Đặt min-width: 0 trên .species-card và overflow-wrap: anywhere trên .species-name."
+    ],
+    "solutionCss": ".species-grid {\n  display: grid;\n  grid-template-columns: repeat(2, 1fr);\n  gap: 12px;\n}\n.species-card {\n  min-width: 0;\n  padding: 12px;\n  background-color: #e8efe5;\n}\n.species-name {\n  overflow-wrap: anywhere;\n}\n",
+    "plantReward": "Dừa nước"
+  },
+  {
+    "id": "chap7-position-relative-absolute",
+    "chapterId": 7,
+    "chapter": "Chương 7: Dây Leo & Tầng Gió - Position & Cắt hình",
+    "chapterLevel": "Trung cấp",
+    "chapterSummary": "Dây Leo & Tầng Gió khám phá định vị, lớp phủ và cách tạo khung hình cho nội dung.",
+    "title": "Định vị tương đối & tuyệt đối (relative, absolute)",
+    "summary": "Đặt huy hiệu vào góc thẻ bằng một phần tử cha làm mốc định vị.",
+    "duration": "16 phút",
+    "exp": 130,
+    "plantId": "lan-phi-diep",
+    "plantDescription": "Lan Phi Điệp là loài lan biểu sinh có hoa rủ thành chùm, thường bám trên thân cây lớn.",
+    "theoryHtml": "<p><code>position: relative</code> giữ phần tử trong luồng bình thường nhưng tạo mốc cho con định vị. <code>position: absolute</code> đưa phần tử ra khỏi luồng và đặt nó theo padding box của tổ tiên gần nhất có position khác static.</p><pre><code>.creature-card { position: relative; }\n.badge { position: absolute; top: 8px; right: 8px; }</code></pre>",
+    "starterHtml": "<article class=\"creature-card\"><h2>Lan Phi Điệp</h2><p>Loài lan sống trên thân cây.</p><span class=\"rare-badge\">Hiếm</span></article>",
+    "starterCss": ".creature-card {\n  padding: 24px;\n  background-color: #fcfdfb;\n}\n.rare-badge {\n  padding: 4px 8px;\n}\n",
+    "challengeText": "Biến .creature-card thành mốc định vị, rồi đặt .rare-badge tuyệt đối cách cạnh trên và phải 8px.",
+    "validationRules": [
+      { "selector": ".creature-card", "property": "position", "expected": "relative" },
+      { "selector": ".rare-badge", "property": "position", "expected": "absolute" },
+      { "selector": ".rare-badge", "property": "top", "expected": "8px" },
+      { "selector": ".rare-badge", "property": "right", "expected": "8px" }
+    ],
+    "hints": [
+      "Phần tử cha giữ vị trí trong trang; huy hiệu được đặt độc lập trên thẻ.",
+      "Cha cần relative, con cần absolute cùng hai offset theo cạnh trên và phải.",
+      "Đặt position: relative trên .creature-card, rồi position:absolute; top:8px; right:8px trên .rare-badge."
+    ],
+    "solutionCss": ".creature-card {\n  position: relative;\n  padding: 24px;\n  background-color: #fcfdfb;\n}\n.rare-badge {\n  position: absolute;\n  top: 8px;\n  right: 8px;\n  padding: 4px 8px;\n}\n",
+    "plantReward": "Lan Phi Điệp"
+  },
+  {
+    "id": "chap7-position-sticky-fixed",
+    "chapterId": 7,
+    "chapter": "Chương 7: Dây Leo & Tầng Gió - Position & Cắt hình",
+    "chapterLevel": "Trung cấp",
+    "chapterSummary": "Dây Leo & Tầng Gió khám phá định vị, lớp phủ và cách tạo khung hình cho nội dung.",
+    "title": "Định vị cố định & dính (fixed, sticky)",
+    "summary": "Giữ thanh công cụ dính ở đầu vùng cuộn và nút trợ giúp cố định ở góc.",
+    "duration": "16 phút",
+    "exp": 130,
+    "plantId": "hoa-giay-rung",
+    "plantDescription": "Hoa giấy rừng có lá bắc mỏng nhiều sắc màu và chịu nắng tốt ở vùng nhiệt đới.",
+    "theoryHtml": "<p><code>position: sticky</code> bám theo vùng cuộn sau khi chạm ngưỡng top hoặc bottom, nhưng vẫn giữ chỗ trong luồng. <code>position: fixed</code> thường định vị theo khung nhìn, phù hợp với nút luôn cần truy cập.</p><pre><code>.trail-toolbar { position: sticky; top: 0; }\n.help-button { position: fixed; bottom: 12px; right: 12px; }</code></pre>",
+    "starterHtml": "<section class=\"trail-page\"><header class=\"trail-toolbar\">Sổ tay đường mòn</header><p>Ghi chú hành trình qua những tầng cây xanh.</p><button class=\"help-button\" type=\"button\">?</button></section>",
+    "starterCss": ".trail-page {\n  min-height: 320px;\n}\n.trail-toolbar {\n  padding: 12px;\n  background-color: #e8efe5;\n}\n.help-button {\n  padding: 8px;\n}\n",
+    "challengeText": "Làm thanh .trail-toolbar dính ở đầu khung cuộn với top: 0; cố định .help-button cách đáy và cạnh phải 12px.",
+    "validationRules": [
+      { "selector": ".trail-toolbar", "property": "position", "expected": "sticky" },
+      { "selector": ".trail-toolbar", "property": "top", "expected": "0px" },
+      { "selector": ".help-button", "property": "position", "expected": "fixed" },
+      { "selector": ".help-button", "property": "bottom", "expected": "12px" }
+    ],
+    "hints": [
+      "Hai phần tử có hành vi định vị khác nhau: một bám trong luồng, một gắn với khung nhìn.",
+      "Thanh công cụ cần sticky và nút trợ giúp cần fixed.",
+      "Đặt position: sticky; top: 0 cho toolbar và position: fixed; bottom: 12px; right: 12px cho nút."
+    ],
+    "solutionCss": ".trail-page {\n  min-height: 320px;\n}\n.trail-toolbar {\n  position: sticky;\n  top: 0;\n  padding: 12px;\n  background-color: #e8efe5;\n}\n.help-button {\n  position: fixed;\n  right: 12px;\n  bottom: 12px;\n  padding: 8px;\n}\n",
+    "plantReward": "Hoa giấy rừng"
+  },
+  {
+    "id": "chap7-stacking-context",
+    "chapterId": 7,
+    "chapter": "Chương 7: Dây Leo & Tầng Gió - Position & Cắt hình",
+    "chapterLevel": "Trung cấp",
+    "chapterSummary": "Dây Leo & Tầng Gió khám phá định vị, lớp phủ và cách tạo khung hình cho nội dung.",
+    "title": "Quản lý lớp phủ (z-index & Stacking Context)",
+    "summary": "Tổ chức các lớp chú giải nổi trong một stacking context có giới hạn rõ ràng.",
+    "duration": "17 phút",
+    "exp": 140,
+    "plantId": "day-gam",
+    "plantDescription": "Dây gắm leo cao trong rừng nhiệt đới, tạo thành những nhánh dài len qua tầng tán.",
+    "theoryHtml": "<p><code>z-index</code> sắp xếp các lớp trong stacking context, không phải một con số toàn cục. Một số thuộc tính như transform, opacity nhỏ hơn 1 và isolation có thể tạo context mới; <code>isolation: isolate</code> giúp nhóm lớp không chen vào các context bên ngoài.</p><pre><code>.specimen { position: relative; isolation: isolate; }\n.specimen-image { position: relative; z-index: 1; }\n.specimen-note { position: absolute; z-index: 2; }</code></pre>",
+    "starterHtml": "<article class=\"specimen\"><div class=\"specimen-image\">Ảnh lá dây gắm</div><span class=\"specimen-note\">Chú thích nổi</span></article>",
+    "starterCss": ".specimen {\n  position: relative;\n  min-height: 140px;\n}\n.specimen-image {\n  position: relative;\n}\n.specimen-note {\n  position: absolute;\n  top: 12px;\n  right: 12px;\n}\n",
+    "challengeText": "Tách lớp phủ của .specimen khỏi các stacking context bên ngoài; đặt chú thích lên trên ảnh bằng z-index 2 và ảnh ở lớp 1.",
+    "validationRules": [
+      { "selector": ".specimen", "property": "isolation", "expected": "isolate" },
+      { "selector": ".specimen-image", "property": "z-index", "expected": "1" },
+      { "selector": ".specimen-note", "property": "z-index", "expected": "2" }
+    ],
+    "hints": [
+      "Hãy tạo một stacking context riêng cho thẻ chứa rồi sắp xếp các lớp bên trong.",
+      "isolation: isolate tạo context; z-index có hiệu lực ở đây vì các lớp đã positioned.",
+      "Thêm isolation: isolate cho .specimen và đặt z-index 1/2 cho ảnh/chú thích."
+    ],
+    "solutionCss": ".specimen {\n  position: relative;\n  isolation: isolate;\n  min-height: 140px;\n}\n.specimen-image {\n  position: relative;\n  z-index: 1;\n}\n.specimen-note {\n  position: absolute;\n  z-index: 2;\n  top: 12px;\n  right: 12px;\n}\n",
+    "plantReward": "Dây gắm"
+  },
+  {
+    "id": "chap7-aspect-ratio-clipping",
+    "chapterId": 7,
+    "chapter": "Chương 7: Dây Leo & Tầng Gió - Position & Cắt hình",
+    "chapterLevel": "Trung cấp",
+    "chapterSummary": "Dây Leo & Tầng Gió khám phá định vị, lớp phủ và cách tạo khung hình cho nội dung.",
+    "title": "Tỉ lệ khung & Cắt khối (aspect-ratio, overflow, clip-path)",
+    "summary": "Giữ khung ảnh vuông, cắt phần tràn và tạo mặt nạ hình tròn.",
+    "duration": "17 phút",
+    "exp": 140,
+    "plantId": "phong-lan-que",
+    "plantDescription": "Phong lan quế tỏa hương thơm nhẹ và thường nở thành chùm nhỏ dưới tán rừng.",
+    "theoryHtml": "<p><code>aspect-ratio</code> giữ tỉ lệ khung mà không cần đặt đồng thời chiều rộng và chiều cao. <code>overflow: hidden</code> cắt nội dung vượt khung; <code>clip-path</code> có thể tạo mặt nạ hình học cho ảnh và khối trang trí.</p><pre><code>.portrait { aspect-ratio: 1 / 1; overflow: hidden; clip-path: circle(50%); }</code></pre>",
+    "starterHtml": "<div class=\"orchid-portrait\"><div class=\"orchid-art\">Hoa phong lan quế</div></div>",
+    "starterCss": ".orchid-portrait {\n  width: 180px;\n  background-color: #e8efe5;\n}\n.orchid-art {\n  min-height: 220px;\n  padding: 16px;\n}\n",
+    "challengeText": "Tạo khung .orchid-portrait có aspect-ratio 1 / 1, cắt nội dung tràn và dùng clip-path hình tròn để tạo ảnh chân dung cây.",
+    "validationRules": [
+      { "selector": ".orchid-portrait", "property": "aspect-ratio", "expected": "1 / 1" },
+      { "selector": ".orchid-portrait", "property": "overflow", "expected": "hidden" },
+      { "selector": ".orchid-portrait", "property": "clip-path", "expected": "circle(50%)" }
+    ],
+    "hints": [
+      "Tỉ lệ và mặt nạ đặt trên khung ngoài; nội dung vượt khung sẽ bị cắt.",
+      "Giá trị 1 / 1 tạo khung vuông; circle(50%) dùng bán kính nửa khung.",
+      "Thêm aspect-ratio: 1 / 1, overflow: hidden và clip-path: circle(50%)."
+    ],
+    "solutionCss": ".orchid-portrait {\n  width: 180px;\n  aspect-ratio: 1 / 1;\n  overflow: hidden;\n  clip-path: circle(50%);\n  background-color: #e8efe5;\n}\n.orchid-art {\n  min-height: 220px;\n  padding: 16px;\n}\n",
+    "plantReward": "Phong lan quế"
+  },
+  {
+    "id": "chap7-capstone-floating-toolbar",
+    "chapterId": 7,
+    "chapter": "Chương 7: Dây Leo & Tầng Gió - Position & Cắt hình",
+    "chapterLevel": "Trung cấp",
+    "chapterSummary": "Dây Leo & Tầng Gió khám phá định vị, lớp phủ và cách tạo khung hình cho nội dung.",
+    "title": "[Capstone] Thẻ sinh vật có huy hiệu nổi & thanh công cụ dính",
+    "summary": "Kết hợp relative, absolute, sticky và z-index trong một thẻ hồ sơ sinh vật.",
+    "duration": "25 phút",
+    "exp": 200,
+    "plantId": "tam-gui",
+    "plantDescription": "Tầm gửi sống bám trên cành cây chủ và phát tán hạt nhờ chim rừng.",
+    "theoryHtml": "<p>Thẻ hồ sơ có thể tạo điểm nhấn bằng huy hiệu định vị tuyệt đối, trong khi thanh công cụ dính giúp bộ lọc luôn ở gần người xem khi cuộn. Hãy tổ chức stacking context để huy hiệu phủ đúng lớp, đồng thời giữ nội dung chính trong luồng tài liệu.</p><pre><code>.field-guide { position: relative; isolation: isolate; }\n.badge { position: absolute; z-index: 2; }\n.guide-tools { position: sticky; top: 0; }</code></pre>",
+    "starterHtml": "<article class=\"field-guide\"><div class=\"guide-tools\">Tất cả loài · Cây ký sinh · Cây gỗ</div><div class=\"guide-body\"><h2>Tầm gửi rừng</h2><p>Hồ sơ về một loài sống trên cành chủ.</p><span class=\"guide-badge\">Đặc biệt</span></div></article>",
+    "starterCss": ".field-guide {\n  padding: 16px;\n}\n.guide-tools {\n  padding: 10px;\n}\n.guide-body {\n  position: relative;\n  min-height: 130px;\n  padding: 20px;\n}\n.guide-badge {\n  top: 8px;\n  right: 8px;\n}\n",
+    "challengeText": "Tạo stacking context cho thẻ; làm thanh công cụ dính ở đầu vùng cuộn; đặt huy hiệu tuyệt đối trên góc phải phía trên của phần nội dung và đưa nó lên lớp 2.",
+    "validationRules": [
+      { "selector": ".field-guide", "property": "position", "expected": "relative" },
+      { "selector": ".field-guide", "property": "isolation", "expected": "isolate" },
+      { "selector": ".guide-tools", "property": "position", "expected": "sticky" },
+      { "selector": ".guide-badge", "property": "position", "expected": "absolute" },
+      { "selector": ".guide-badge", "property": "z-index", "expected": "2" }
+    ],
+    "hints": [
+      "Thẻ ngoài cung cấp mốc chung; thanh công cụ và huy hiệu có hai vai trò định vị khác nhau.",
+      "Dùng sticky cho công cụ, absolute cho huy hiệu, rồi đặt huy hiệu ở lớp cao hơn.",
+      "Đặt position:relative và isolation:isolate trên .field-guide; sticky trên .guide-tools; absolute cùng z-index:2 trên .guide-badge."
+    ],
+    "solutionCss": ".field-guide {\n  position: relative;\n  isolation: isolate;\n  padding: 16px;\n}\n.guide-tools {\n  position: sticky;\n  top: 0;\n  z-index: 1;\n  padding: 10px;\n}\n.guide-body {\n  position: relative;\n  min-height: 130px;\n  padding: 20px;\n}\n.guide-badge {\n  position: absolute;\n  z-index: 2;\n  top: 8px;\n  right: 8px;\n}\n",
+    "plantReward": "Tầm gửi",
+    "isCapstone": true
+  },
+  {
+    "id": "chap8-interaction-states",
+    "chapterId": 8,
+    "chapter": "Chương 8: Hoa Lá Biến Sắc - Pseudo & Logic Selectors",
+    "chapterLevel": "Nâng cao",
+    "chapterSummary": "Hoa Lá Biến Sắc khai thác pseudo-class, pseudo-element và bộ chọn logic để mô tả trạng thái giao diện.",
+    "title": "Trạng thái tương tác (:hover, :focus-visible, :active)",
+    "summary": "Tạo phản hồi trực quan cho thao tác rê chuột, bàn phím và nhấn nút.",
+    "duration": "16 phút",
+    "exp": 130,
+    "plantId": "bang-lang",
+    "plantDescription": "Bằng lăng tím nở thành chùm hoa rực rỡ và đổi sắc theo mùa ở nhiều tỉnh thành Việt Nam.",
+    "theoryHtml": "<p>Pseudo-class biểu diễn trạng thái mà phần tử đang có. <code>:hover</code> phản hồi khi rê chuột, <code>:focus-visible</code> giúp người dùng bàn phím nhận biết tiêu điểm, còn <code>:active</code> áp dụng trong lúc kích hoạt. Nên giữ dấu focus rõ ràng để hỗ trợ truy cập.</p><pre><code>.field-button:hover { background: #6b9e3e; }\n.field-button:focus-visible { outline: 3px solid #e0961f; }\n.field-button:active { transform: scale(0.98); }</code></pre>",
+    "starterHtml": "<button class=\"field-button\" type=\"button\">Khám phá bằng lăng</button>",
+    "starterCss": ".field-button {\n  padding: 12px 18px;\n  border: 0;\n  color: #2c4c3b;\n}\n",
+    "challengeText": "Đổi nền nút sang #6b9e3e khi hover, thêm outline 3px màu #e0961f cho focus-visible và thu nút nhẹ bằng scale(0.98) khi active.",
+    "validationRules": [
+      { "selector": ".field-button:hover", "property": "background-color", "expected": "#6b9e3e" },
+      { "selector": ".field-button:focus-visible", "property": "outline-width", "expected": "3px" },
+      { "selector": ".field-button:active", "property": "transform", "expected": "scale(0.98)" }
+    ],
+    "hints": [
+      "Mỗi trạng thái được viết như một pseudo-class sau bộ chọn nút.",
+      "Hover đổi nền, focus-visible tạo đường viền ngoài, active dùng transform.",
+      "Tạo ba quy tắc :hover, :focus-visible và :active với đúng thuộc tính trong đề."
+    ],
+    "solutionCss": ".field-button {\n  padding: 12px 18px;\n  border: 0;\n  color: #2c4c3b;\n}\n.field-button:hover {\n  background-color: #6b9e3e;\n}\n.field-button:focus-visible {\n  outline: 3px solid #e0961f;\n}\n.field-button:active {\n  transform: scale(0.98);\n}\n",
+    "plantReward": "Bằng lăng"
+  },
+  {
+    "id": "chap8-structural-selectors",
+    "chapterId": 8,
+    "chapter": "Chương 8: Hoa Lá Biến Sắc - Pseudo & Logic Selectors",
+    "chapterLevel": "Nâng cao",
+    "chapterSummary": "Hoa Lá Biến Sắc khai thác pseudo-class, pseudo-element và bộ chọn logic để mô tả trạng thái giao diện.",
+    "title": "Bộ chọn cấu trúc cây (:nth-child, :first-of-type, :empty)",
+    "summary": "Chọn phần tử dựa trên vị trí trong danh sách và trạng thái rỗng.",
+    "duration": "17 phút",
+    "exp": 140,
+    "plantId": "phuong-vi",
+    "plantDescription": "Phượng vĩ thắp đỏ những con đường mùa hè với tán hoa rộng và rực rỡ.",
+    "theoryHtml": "<p><code>:nth-child()</code> chọn theo vị trí giữa mọi anh em, ví dụ odd hoặc 2n. <code>:first-of-type</code> tìm phần tử đầu tiên cùng loại thẻ; <code>:empty</code> khớp phần tử không có con hay nội dung văn bản.</p><pre><code>li:nth-child(odd) { background: #e8efe5; }\nh2:first-of-type { color: #2c4c3b; }\n.note:empty { min-height: 24px; }</code></pre>",
+    "starterHtml": "<section class=\"botanical-list\"><h2>Danh sách hoa</h2><ul><li>Phượng vĩ</li><li>Bằng lăng</li><li>Hoa ban</li><li>Đỗ quyên</li></ul><p class=\"empty-caption\"></p></section>",
+    "starterCss": ".botanical-list {\n  padding: 12px;\n}\n",
+    "challengeText": "Tô nền #e8efe5 cho các li ở vị trí lẻ, đổi màu h2 đầu tiên cùng loại thành #2c4c3b và tạo vùng rỗng cao 24px cho .empty-caption.",
+    "validationRules": [
+      { "selector": ".botanical-list li:nth-child(odd)", "property": "background-color", "expected": "#e8efe5" },
+      { "selector": ".botanical-list h2:first-of-type", "property": "color", "expected": "#2c4c3b" },
+      { "selector": ".empty-caption:empty", "property": "min-height", "expected": "24px" }
+    ],
+    "hints": [
+      "Các pseudo-class vị trí được gắn trực tiếp lên loại phần tử cần chọn.",
+      "odd khớp vị trí lẻ; first-of-type xét loại thẻ; empty yêu cầu phần tử không chứa nội dung.",
+      "Dùng li:nth-child(odd), h2:first-of-type và .empty-caption:empty cho ba quy tắc."
+    ],
+    "solutionCss": ".botanical-list {\n  padding: 12px;\n}\n.botanical-list li:nth-child(odd) {\n  background-color: #e8efe5;\n}\n.botanical-list h2:first-of-type {\n  color: #2c4c3b;\n}\n.empty-caption:empty {\n  min-height: 24px;\n}\n",
+    "plantReward": "Phượng vĩ"
+  },
+  {
+    "id": "chap8-logical-selectors",
+    "chapterId": 8,
+    "chapter": "Chương 8: Hoa Lá Biến Sắc - Pseudo & Logic Selectors",
+    "chapterLevel": "Nâng cao",
+    "chapterSummary": "Hoa Lá Biến Sắc khai thác pseudo-class, pseudo-element và bộ chọn logic để mô tả trạng thái giao diện.",
+    "title": "Bộ chọn logic hiện đại (:is, :where, :not, :has)",
+    "summary": "Rút gọn nhóm bộ chọn và chọn phần tử cha dựa trên nội dung con.",
+    "duration": "19 phút",
+    "exp": 160,
+    "plantId": "loc-vung",
+    "plantDescription": "Lộc vừng ven sông có chùm hoa rủ dài, tạo sắc đỏ hồng nổi bật khi vào mùa nở.",
+    "theoryHtml": "<p><code>:is()</code> gom nhóm bộ chọn và giữ specificity của nhánh mạnh nhất; <code>:where()</code> gom nhóm nhưng có specificity bằng 0. <code>:not()</code> loại trừ một trạng thái, còn <code>:has()</code> chọn phần tử cha dựa trên hậu duệ phù hợp.</p><pre><code>.plant-card:has(.rare-mark) { border-color: #e0961f; }\n:is(h2, h3) { color: #2c4c3b; }\n:where(.plant-card, .field-note) { padding: 12px; }\n.plant-card:not(.archived) { opacity: 1; }</code></pre>",
+    "starterHtml": "<article class=\"logic-card\"><h2 class=\"logic-title\">Lộc vừng</h2><span class=\"rare-mark\">Hoa hiếm</span><p class=\"logic-note\">Nở thành chùm rủ.</p></article>",
+    "starterCss": ".logic-card {\n  padding: 12px;\n  border: 2px solid #dcd6c8;\n}\n",
+    "challengeText": "Dùng :has(.rare-mark) để tô nền thẻ; :is() để đổi màu tiêu đề; :where() để đặt màu chữ ghi chú; :not(.archived) để tạo outline cho thẻ chưa lưu trữ.",
+    "validationRules": [
+      { "selector": ".logic-card:has(.rare-mark)", "property": "background-color", "expected": "#e8efe5" },
+      { "selector": ":is(.logic-title, .logic-note)", "property": "color", "expected": "#2c4c3b" },
+      { "selector": ":where(.logic-note)", "property": "font-style", "expected": "italic" },
+      { "selector": ".logic-card:not(.archived)", "property": "outline-style", "expected": "solid" }
+    ],
+    "hints": [
+      "Các hàm logic có thể lồng bộ chọn trong ngoặc và dùng trên phần tử thật trong HTML.",
+      ":has kiểm tra hậu duệ; :is gom nhóm; :where không tăng specificity; :not loại trạng thái.",
+      "Tạo bốn quy tắc cho :has(.rare-mark), :is(.logic-title, .logic-note), :where(.logic-note) và :not(.archived)."
+    ],
+    "solutionCss": ".logic-card {\n  padding: 12px;\n  border: 2px solid #dcd6c8;\n}\n.logic-card:has(.rare-mark) {\n  background-color: #e8efe5;\n}\n:is(.logic-title, .logic-note) {\n  color: #2c4c3b;\n}\n:where(.logic-note) {\n  font-style: italic;\n}\n.logic-card:not(.archived) {\n  outline: 1px solid #6b9e3e;\n}\n",
+    "plantReward": "Lộc vừng"
+  },
+  {
+    "id": "chap8-pseudo-elements",
+    "chapterId": 8,
+    "chapter": "Chương 8: Hoa Lá Biến Sắc - Pseudo & Logic Selectors",
+    "chapterLevel": "Nâng cao",
+    "chapterSummary": "Hoa Lá Biến Sắc khai thác pseudo-class, pseudo-element và bộ chọn logic để mô tả trạng thái giao diện.",
+    "title": "Phần tử giả trang trí (::before, ::after, ::selection)",
+    "summary": "Thêm chi tiết trang trí mà không phải chèn thêm phần tử HTML.",
+    "duration": "17 phút",
+    "exp": 140,
+    "plantId": "sau-dong",
+    "plantDescription": "Sấu rừng mang tán lá xanh rợp bóng, đồng thời cho quả được dùng trong nhiều món ăn Việt.",
+    "theoryHtml": "<p>Pseudo-element tạo kiểu cho một phần của phần tử hoặc vùng nội dung sinh ra bằng CSS. <code>::before</code> và <code>::after</code> cần thuộc tính <code>content</code> để hiển thị; <code>::selection</code> tạo màu riêng cho phần văn bản người dùng đang chọn.</p><pre><code>.quote::before { content: \"“\"; color: #6b9e3e; }\n.quote::after { content: \"”\"; }\n::selection { color: white; background: #2c4c3b; }</code></pre>",
+    "starterHtml": "<blockquote class=\"forest-quote\">Tiếng lá kể chuyện qua mùa mưa nắng.</blockquote>",
+    "starterCss": ".forest-quote {\n  padding: 16px;\n  color: #2c4c3b;\n}\n",
+    "challengeText": "Thêm dấu mở ngoặc kép xanh bằng ::before, dấu đóng ngoặc kép bằng ::after, rồi đặt nền vùng chọn văn bản màu #6b9e3e và chữ trắng.",
+    "validationRules": [
+      { "selector": ".forest-quote::before", "property": "content", "expected": "\"“\"" },
+      { "selector": ".forest-quote::after", "property": "content", "expected": "\"”\"" },
+      { "selector": ".forest-quote::selection", "property": "background-color", "expected": "#6b9e3e" }
+    ],
+    "hints": [
+      "Dấu ngoặc kép có thể được tạo như nội dung giả ở hai đầu đoạn trích.",
+      "content nhận chuỗi có dấu ngoặc; vùng chọn dùng pseudo-element toàn cục ::selection.",
+      "Đặt content: \"“\" trong ::before, content: \"”\" trong ::after và background-color: #6b9e3e cho ::selection."
+    ],
+    "solutionCss": ".forest-quote {\n  padding: 16px;\n  color: #2c4c3b;\n}\n.forest-quote::before {\n  content: \"“\";\n  color: #6b9e3e;\n}\n.forest-quote::after {\n  content: \"”\";\n}\n::selection {\n  color: #ffffff;\n  background-color: #6b9e3e;\n}\n",
+    "plantReward": "Sấu rừng"
+  },
+  {
+    "id": "chap8-debug-tooltip",
+    "chapterId": 8,
+    "chapter": "Chương 8: Hoa Lá Biến Sắc - Pseudo & Logic Selectors",
+    "chapterLevel": "Nâng cao",
+    "chapterSummary": "Hoa Lá Biến Sắc khai thác pseudo-class, pseudo-element và bộ chọn logic để mô tả trạng thái giao diện.",
+    "title": "[Debug] Sửa lỗi tooltip bị cắt & hiệu ứng hover giật cục",
+    "summary": "Sửa vùng chứa cắt mất tooltip và thêm transition để chuyển động hover êm hơn.",
+    "duration": "20 phút",
+    "exp": 170,
+    "plantId": "phong-huong",
+    "plantDescription": "Phong hương có lá thơm và thường sinh trưởng ở vùng núi phía Bắc Việt Nam.",
+    "theoryHtml": "<p>Tooltip đặt tuyệt đối có thể bị cắt nếu một tổ tiên đặt <code>overflow: hidden</code>. Ngoài ra, thay đổi transform mà không có transition tạo cảm giác bật giật. Hãy để vùng chứa cho phép phần tràn hiển thị và chuyển tiếp transform trong một khoảng thời gian ngắn.</p><pre><code>.tooltip-shelf { overflow: visible; }\n.tooltip-card { transition: transform 180ms ease; }\n.tooltip-card:hover { transform: translateY(-4px); }</code></pre>",
+    "starterHtml": "<section class=\"tooltip-shelf\"><article class=\"tooltip-card\"><h2>Phong hương</h2><span class=\"tooltip-label\">Lá thơm vùng núi</span><p>Rê vào thẻ để xem chú giải.</p></article></section>",
+    "starterCss": ".tooltip-shelf {\n  position: relative;\n  overflow: hidden;\n  padding: 20px;\n}\n.tooltip-card {\n  position: relative;\n  transition: none;\n  padding: 18px;\n}\n.tooltip-label {\n  position: absolute;\n  top: -18px;\n  right: 4px;\n  opacity: 0;\n}\n.tooltip-card:hover .tooltip-label {\n  opacity: 1;\n}\n",
+    "type": "debug",
+    "challengeText": "Tooltip đang bị cắt bởi vùng chứa và thẻ nhảy đột ngột khi hover. Cho phép overflow hiển thị, tạo transition transform 180ms ease và nâng thẻ lên 4px khi rê chuột.",
+    "validationRules": [
+      { "selector": ".tooltip-shelf", "property": "overflow", "expected": "visible" },
+      { "selector": ".tooltip-card", "property": "transition-duration", "expected": "180ms" },
+      { "selector": ".tooltip-card:hover", "property": "transform", "expected": "translateY(-4px)" },
+      { "selector": ".tooltip-card:hover .tooltip-label", "property": "opacity", "expected": "1" }
+    ],
+    "hints": [
+      "Lần theo tổ tiên có overflow hidden và kiểm tra transition trên phần tử đang được hover.",
+      "Cho vùng chứa overflow visible; transition nên đặt ở trạng thái cơ sở của thẻ.",
+      "Đặt overflow:visible trên .tooltip-shelf, transition:transform 180ms ease trên .tooltip-card và transform:translateY(-4px) khi hover."
+    ],
+    "solutionCss": ".tooltip-shelf {\n  position: relative;\n  overflow: visible;\n  padding: 20px;\n}\n.tooltip-card {\n  position: relative;\n  transition: transform 180ms ease;\n  padding: 18px;\n}\n.tooltip-label {\n  position: absolute;\n  top: -18px;\n  right: 4px;\n  opacity: 0;\n}\n.tooltip-card:hover {\n  transform: translateY(-4px);\n}\n.tooltip-card:hover .tooltip-label {\n  opacity: 1;\n}\n",
+    "plantReward": "Phong hương"
+  },
+  {
+    "id": "chap9-mobile-first",
+    "chapterId": 9,
+    "chapter": "Chương 9: Thích Nghi Khí Hậu - Responsive & Theme",
+    "chapterLevel": "Nâng cao",
+    "chapterSummary": "Thích Nghi Khí Hậu giúp bố cục và giao diện thích ứng với màn hình, vùng chứa và chế độ màu.",
+    "title": "Tư duy Mobile-First & @media Queries",
+    "summary": "Xây dựng bố cục một cột trước rồi mở rộng thành lưới khi màn hình đủ rộng.",
+    "duration": "18 phút",
+    "exp": 140,
+    "plantId": "po-mu",
+    "plantDescription": "Pơ Mu là cây gỗ quý của vùng núi cao, tỏa hương thơm đặc trưng và sống lâu năm.",
+    "theoryHtml": "<p>Mobile-first bắt đầu với kiểu cơ sở đơn giản cho màn hình hẹp, rồi thêm cải tiến bằng <code>@media (min-width: ...)</code>. Cách này giúp nội dung hoạt động tốt trên thiết bị nhỏ trước khi tận dụng thêm không gian lớn.</p><pre><code>.field-grid { display: grid; grid-template-columns: 1fr; }\n@media (min-width: 640px) {\n  .field-grid { grid-template-columns: repeat(2, 1fr); }\n}</code></pre>",
+    "starterHtml": "<div class=\"mobile-grid\"><article>Pơ Mu</article><article>Kim Giao</article><article>Thông đỏ</article></div>",
+    "starterCss": ".mobile-grid {\n  display: grid;\n  gap: 12px;\n}\n.mobile-grid article {\n  padding: 12px;\n}\n",
+    "challengeText": "Đặt bố cục cơ sở một cột cho màn hình nhỏ; từ 640px trở lên chuyển thành hai cột bằng nhau trong media query.",
+    "validationRules": [
+      { "selector": ".mobile-grid", "property": "grid-template-columns", "expected": "1fr", "media": "(max-width: 640px)" },
+      { "selector": ".mobile-grid", "property": "grid-template-columns", "expected": "repeat(2, 1fr)", "media": "(min-width: 641px)" }
+    ],
+    "hints": [
+      "Đặt kiểu cơ sở ngoài media query rồi chỉ ghi đè ở breakpoint lớn.",
+      "Một cột dùng 1fr; hai cột bằng nhau dùng repeat(2, 1fr).",
+      "Viết @media (min-width: 640px) với grid-template-columns: repeat(2, 1fr); phần cơ sở đặt 1fr."
+    ],
+    "solutionCss": ".mobile-grid {\n  display: grid;\n  grid-template-columns: 1fr;\n  gap: 12px;\n}\n.mobile-grid article {\n  padding: 12px;\n}\n@media (min-width: 640px) {\n  .mobile-grid {\n    grid-template-columns: repeat(2, 1fr);\n  }\n}\n",
+    "plantReward": "Pơ Mu"
+  },
+  {
+    "id": "chap9-fluid-sizing",
+    "chapterId": 9,
+    "chapter": "Chương 9: Thích Nghi Khí Hậu - Responsive & Theme",
+    "chapterLevel": "Nâng cao",
+    "chapterSummary": "Thích Nghi Khí Hậu giúp bố cục và giao diện thích ứng với màn hình, vùng chứa và chế độ màu.",
+    "title": "Co giãn mượt không cần Breakpoint (clamp, min, max)",
+    "summary": "Tạo kích thước chữ linh hoạt nhưng vẫn nằm trong giới hạn dễ đọc.",
+    "duration": "16 phút",
+    "exp": 140,
+    "plantId": "kim-giao",
+    "plantDescription": "Kim giao là cây lá kim quý hiếm của các khu rừng đá vôi miền Bắc Việt Nam.",
+    "theoryHtml": "<p><code>clamp(min, preferred, max)</code> giới hạn một giá trị trong khoảng xác định nhưng cho phép nó co giãn mượt theo khung nhìn. <code>min()</code> chọn giá trị nhỏ hơn, còn <code>max()</code> chọn giá trị lớn hơn trong danh sách; các hàm này thường thay thế nhiều breakpoint nhỏ.</p><pre><code>.headline { font-size: clamp(1.5rem, 5vw, 3rem); }\n.panel { width: min(100%, 42rem); }\n.panel { padding: max(1rem, 3vw); }</code></pre>",
+    "starterHtml": "<article class=\"fluid-card\"><h2 class=\"fluid-title\">Ngọn cây vươn cao</h2><p>Kiểu chữ co giãn theo không gian sẵn có.</p></article>",
+    "starterCss": ".fluid-card {\n  max-width: 640px;\n}\n.fluid-title {\n  line-height: 1.1;\n}\n",
+    "challengeText": "Dùng clamp để đặt cỡ chữ tiêu đề từ 1.5rem đến 3rem với giá trị linh hoạt 5vw; dùng min(100%, 42rem) làm chiều rộng tối đa thẻ.",
+    "validationRules": [
+      { "selector": ".fluid-title", "property": "font-size", "expected": "clamp(1.5rem, 5vw, 3rem)" },
+      { "selector": ".fluid-card", "property": "max-width", "expected": "min(100%, 42rem)" }
+    ],
+    "hints": [
+      "Hai hàm nhận danh sách giá trị và tự tính theo không gian hiện hành.",
+      "clamp có thứ tự min, preferred, max; min() chọn giới hạn nhỏ hơn.",
+      "Đặt font-size: clamp(1.5rem, 5vw, 3rem) và max-width: min(100%, 42rem)."
+    ],
+    "solutionCss": ".fluid-card {\n  max-width: min(100%, 42rem);\n}\n.fluid-title {\n  font-size: clamp(1.5rem, 5vw, 3rem);\n  line-height: 1.1;\n}\n",
+    "plantReward": "Kim giao"
+  },
+  {
+    "id": "chap9-container-queries",
+    "chapterId": 9,
+    "chapter": "Chương 9: Thích Nghi Khí Hậu - Responsive & Theme",
+    "chapterLevel": "Nâng cao",
+    "chapterSummary": "Thích Nghi Khí Hậu giúp bố cục và giao diện thích ứng với màn hình, vùng chứa và chế độ màu.",
+    "title": "Truy vấn theo kích thước thẻ (@container, đơn vị cqw)",
+    "summary": "Đổi cách trình bày dựa trên kích thước card thay vì kích thước màn hình.",
+    "duration": "19 phút",
+    "exp": 160,
+    "plantId": "thuy-tung",
+    "plantDescription": "Thủy tùng là loài cây cổ quý hiếm, sinh trưởng ở vùng núi ẩm và lạnh của Việt Nam.",
+    "theoryHtml": "<p><code>container-type: inline-size</code> đánh dấu một phần tử làm container truy vấn theo chiều ngang. <code>@container</code> áp dụng kiểu cho hậu duệ dựa trên kích thước container gần nhất; đơn vị <code>cqw</code> bằng một phần trăm chiều rộng container.</p><pre><code>.plant-card { container-type: inline-size; }\n@container (min-width: 280px) {\n  .plant-copy { display: grid; grid-template-columns: 1fr 1fr; }\n}\n.plant-title { font-size: 5cqw; }</code></pre>",
+    "starterHtml": "<article class=\"container-card\"><div class=\"container-copy\"><h2 class=\"container-title\">Thủy tùng</h2><p>Loài cây cổ của vùng núi ẩm.</p></div></article>",
+    "starterCss": ".container-card {\n  width: 320px;\n  padding: 12px;\n}\n.container-copy {\n  gap: 8px;\n}\n",
+    "challengeText": "Đặt .container-card làm container theo chiều ngang; khi container rộng ít nhất 280px, đổi .container-copy thành Grid hai cột và đặt cỡ chữ tiêu đề bằng 5cqw.",
+    "validationRules": [
+      { "selector": ".container-card", "property": "container-type", "expected": "inline-size" },
+      { "selector": ".container-copy", "property": "display", "expected": "grid", "condition": "(min-width: 280px)", "container": true },
+      { "selector": ".container-title", "property": "font-size", "expected": "5cqw" }
+    ],
+    "hints": [
+      "Container query tác động lên hậu duệ của phần tử được đánh dấu làm container.",
+      "Khai báo container-type trên card, sau đó viết @container cho nội dung bên trong.",
+      "Dùng container-type:inline-size, @container (min-width:280px) và font-size:5cqw."
+    ],
+    "solutionCss": ".container-card {\n  container-type: inline-size;\n  width: 320px;\n  padding: 12px;\n}\n.container-copy {\n  gap: 8px;\n}\n.container-title {\n  font-size: 5cqw;\n}\n@container (min-width: 280px) {\n  .container-copy {\n    display: grid;\n    grid-template-columns: 1fr 1fr;\n  }\n}\n",
+    "plantReward": "Thủy tùng"
+  },
+  {
+    "id": "chap9-css-variables-color-scheme",
+    "chapterId": 9,
+    "chapter": "Chương 9: Thích Nghi Khí Hậu - Responsive & Theme",
+    "chapterLevel": "Nâng cao",
+    "chapterSummary": "Thích Nghi Khí Hậu giúp bố cục và giao diện thích ứng với màn hình, vùng chứa và chế độ màu.",
+    "title": "Biến CSS (:root) & Chuyển giao diện tự động (light-dark)",
+    "summary": "Khai báo màu dùng chung và để trình duyệt chọn sắc độ theo color scheme.",
+    "duration": "18 phút",
+    "exp": 150,
+    "plantId": "thong-do",
+    "plantDescription": "Thông đỏ có lá kim và quả đỏ mọng, là loài cây quý hiếm của một số vùng núi cao.",
+    "theoryHtml": "<p>Custom properties được khai báo bằng dấu gạch ngang kép, thường đặt ở <code>:root</code> để chia sẻ trong toàn trang. Hàm <code>light-dark()</code> chọn màu sáng hoặc tối theo <code>color-scheme</code> được thiết lập cho tài liệu hoặc phần tử.</p><pre><code>:root {\n  color-scheme: light dark;\n  --forest-ink: #2c4c3b;\n}\n.leaf { color: light-dark(var(--forest-ink), #e4ece6); }</code></pre>",
+    "starterHtml": "<article class=\"theme-card\"><h2 class=\"theme-leaf\">Thông đỏ</h2><p>Màu chữ phản hồi theo giao diện.</p></article>",
+    "starterCss": ".theme-card {\n  padding: 16px;\n}\n",
+    "challengeText": "Trong :root, bật color-scheme: light dark và khai báo --forest-ink: #2c4c3b; dùng biến này làm màu sáng của .theme-leaf qua light-dark(), với màu tối #e4ece6.",
+    "validationRules": [
+      { "selector": ".theme-leaf", "property": "--forest-ink", "expected": "#2c4c3b" },
+      { "selector": ".theme-leaf", "property": "color-scheme", "expected": "light dark" },
+      { "selector": ".theme-leaf", "property": "color", "expected": "light-dark(var(--forest-ink), #e4ece6)" }
+    ],
+    "hints": [
+      "Biến có thể được kế thừa từ :root, còn color-scheme thông báo các bảng màu được hỗ trợ.",
+      "Khai báo biến ở :root rồi dùng var() làm đối số màu sáng của light-dark().",
+      "Đặt --forest-ink:#2c4c3b và color-scheme:light dark trên :root; đặt color:light-dark(var(--forest-ink), #e4ece6) cho tiêu đề."
+    ],
+    "solutionCss": ":root {\n  color-scheme: light dark;\n  --forest-ink: #2c4c3b;\n}\n.theme-card {\n  padding: 16px;\n}\n.theme-leaf {\n  color-scheme: light dark;\n  color: light-dark(var(--forest-ink), #e4ece6);\n}\n",
+    "plantReward": "Thông đỏ"
+  },
+  {
+    "id": "chap9-capstone-encyclopedia",
+    "chapterId": 9,
+    "chapter": "Chương 9: Thích Nghi Khí Hậu - Responsive & Theme",
+    "chapterLevel": "Nâng cao",
+    "chapterSummary": "Thích Nghi Khí Hậu giúp bố cục và giao diện thích ứng với màn hình, vùng chứa và chế độ màu.",
+    "title": "[Capstone] Trang bách khoa thực vật tương thích mọi màn hình",
+    "summary": "Kết hợp Grid thích ứng, kiểu chữ linh hoạt và màu theme để hoàn thiện trang bách khoa.",
+    "duration": "28 phút",
+    "exp": 200,
+    "plantId": "tram-huong",
+    "plantDescription": "Trầm hương hình thành trong thân cây dó bầu và gắn với nghề thủ công lâu đời ở Việt Nam.",
+    "theoryHtml": "<p>Một trang bách khoa cần duy trì khả năng đọc trên màn hình nhỏ và tận dụng bố cục nhiều cột khi có thêm không gian. Hãy kết hợp Grid tự thích ứng, cỡ chữ clamp, custom properties và <code>light-dark()</code> để tạo giao diện thống nhất.</p><pre><code>.encyclopedia { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }\n.title { font-size: clamp(1.5rem, 4vw, 2.5rem); }\n:root { color-scheme: light dark; }</code></pre>",
+    "starterHtml": "<main class=\"encyclopedia\"><header class=\"ency-header\"><h1 class=\"ency-title\">Bách khoa thực vật</h1><p>Ghi chép các loài cây rừng Việt Nam.</p></header><section class=\"ency-cards\"><article>Trầm hương</article><article>Kim giao</article><article>Pơ Mu</article></section></main>",
+    "starterCss": ".encyclopedia {\n  gap: 16px;\n}\n.ency-header,\n.ency-cards article {\n  padding: 16px;\n}\n",
+    "challengeText": "Dùng Grid tạo trang có vùng tiêu đề trải hết chiều ngang và lưới card thích ứng bằng auto-fit/minmax; đặt tiêu đề clamp(1.5rem, 4vw, 2.5rem), bật color-scheme sáng/tối và tạo khoảng cách 16px.",
+    "validationRules": [
+      { "selector": ".encyclopedia", "property": "display", "expected": "grid" },
+      { "selector": ".encyclopedia", "property": "grid-template-areas", "expected": "\"header\" \"cards\"" },
+      { "selector": ".ency-title", "property": "font-size", "expected": "clamp(1.5rem, 4vw, 2.5rem)" },
+      { "selector": ".encyclopedia", "property": "gap", "expected": "16px" },
+      { "selector": ".ency-header", "property": "grid-area", "expected": "header" },
+      { "selector": ".ency-cards", "property": "grid-area", "expected": "cards" }
+    ],
+    "hints": [
+      "Tách trang thành hai vùng có tên; vùng tiêu đề và vùng lưới card là con trực tiếp.",
+      "grid-template-areas mô tả hàng; clamp giữ cỡ chữ trong giới hạn; color-scheme bật hỗ trợ theme.",
+      "Tạo các vùng header và cards, gán grid-area tương ứng, đặt gap:16px và cỡ chữ clamp theo đề."
+    ],
+    "solutionCss": ":root {\n  color-scheme: light dark;\n}\n.encyclopedia {\n  display: grid;\n  grid-template-areas: \"header\" \"cards\";\n  gap: 16px;\n}\n.ency-header {\n  grid-area: header;\n  padding: 16px;\n}\n.ency-title {\n  font-size: clamp(1.5rem, 4vw, 2.5rem);\n}\n.ency-cards {\n  grid-area: cards;\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));\n  gap: 12px;\n}\n.ency-cards article {\n  padding: 16px;\n}\n",
+    "plantReward": "Trầm hương",
+    "isCapstone": true
+  },
+  {
+    "id": "chap10-transform-3d",
+    "chapterId": 10,
+    "chapter": "Chương 10: Đỉnh Rừng Đại Thụ - Motion & CSS Hiện Đại",
+    "chapterLevel": "Nâng cao",
+    "chapterSummary": "Đỉnh Rừng Đại Thụ kết hợp chuyển động, hiệu ứng hình ảnh và kỹ thuật CSS hiện đại.",
+    "title": "Biến hình không gian 2D & 3D (transform, perspective)",
+    "summary": "Tạo không gian chiều sâu và điều khiển mặt phẳng ba chiều bằng transform.",
+    "duration": "18 phút",
+    "exp": 150,
+    "plantId": "nghien-co",
+    "plantDescription": "Nghiến cổ thụ là cây gỗ lớn sống lâu năm trong các khu rừng đá vôi nhiệt đới.",
+    "theoryHtml": "<p><code>transform</code> hỗ trợ dịch chuyển, xoay, phóng to và nghiêng phần tử mà không làm thay đổi luồng bố cục. Với 3D, <code>perspective</code> tạo điểm nhìn trên phần tử cha, còn <code>transform-style: preserve-3d</code> giữ các con trong cùng không gian chiều sâu.</p><pre><code>.scene { perspective: 700px; }\n.tree-card { transform-style: preserve-3d; }\n.tree-card:hover { transform: rotateY(18deg) translateZ(12px); }</code></pre>",
+    "starterHtml": "<div class=\"tree-scene\"><article class=\"tree-model\"><h2>Nghiến cổ thụ</h2><p>Một thân cây vươn qua nhiều tầng rừng.</p><span>Tuổi cây: hàng trăm năm</span></article></div>",
+    "starterCss": ".tree-scene {\n  padding: 24px;\n}\n.tree-model {\n  padding: 20px;\n  background-color: #e8efe5;\n}\n",
+    "challengeText": "Tạo perspective 700px trên .tree-scene, giữ các mặt con trong không gian 3D bằng preserve-3d và xoay thẻ 18deg quanh trục Y khi hover.",
+    "validationRules": [
+      { "selector": ".tree-scene", "property": "perspective", "expected": "700px" },
+      { "selector": ".tree-model", "property": "transform-style", "expected": "preserve-3d" },
+      { "selector": ".tree-model:hover", "property": "transform", "expected": "rotateY(18deg) translateZ(12px)" }
+    ],
+    "hints": [
+      "Perspective đặt trên sân khấu; preserve-3d và transform thuộc về thẻ được xoay.",
+      "Hover selector được kiểm tra như trạng thái tương tác; thứ tự transform có thể ảnh hưởng cảm giác chuyển động.",
+      "Đặt perspective:700px, transform-style:preserve-3d và transform:rotateY(18deg) translateZ(12px) khi hover."
+    ],
+    "solutionCss": ".tree-scene {\n  perspective: 700px;\n  padding: 24px;\n}\n.tree-model {\n  transform-style: preserve-3d;\n  padding: 20px;\n  background-color: #e8efe5;\n}\n.tree-model:hover {\n  transform: rotateY(18deg) translateZ(12px);\n}\n",
+    "plantReward": "Nghiến cổ thụ"
+  },
+  {
+    "id": "chap10-transitions",
+    "chapterId": 10,
+    "chapter": "Chương 10: Đỉnh Rừng Đại Thụ - Motion & CSS Hiện Đại",
+    "chapterLevel": "Nâng cao",
+    "chapterSummary": "Đỉnh Rừng Đại Thụ kết hợp chuyển động, hiệu ứng hình ảnh và kỹ thuật CSS hiện đại.",
+    "title": "Chuyển tiếp mượt mà (transition, cubic-bezier)",
+    "summary": "Điều khiển thuộc tính chuyển tiếp, thời lượng và đường cong tăng giảm tốc.",
+    "duration": "16 phút",
+    "exp": 140,
+    "plantId": "sao-den",
+    "plantDescription": "Sao đen là cây gỗ lớn cho bóng mát, thường được trồng dọc đường phố và trong rừng.",
+    "theoryHtml": "<p><code>transition</code> nội suy thay đổi giữa các giá trị có thể chuyển tiếp. Chỉ định thuộc tính cụ thể giúp tránh chuyển động thừa; <code>cubic-bezier()</code> cho phép tinh chỉnh nhịp tăng giảm tốc.</p><pre><code>.canopy-link {\n  transition: transform 300ms cubic-bezier(0.2, 0.8, 0.2, 1);\n}\n.canopy-link:hover { transform: translateY(-3px); }</code></pre>",
+    "starterHtml": "<a class=\"canopy-link\" href=\"#canopy\">Tìm hiểu Sao Đen</a>",
+    "starterCss": ".canopy-link {\n  display: inline-block;\n  padding: 12px 16px;\n  color: #2c4c3b;\n}\n",
+    "challengeText": "Tạo chuyển tiếp transform kéo dài 300ms với cubic-bezier(0.2, 0.8, 0.2, 1); khi hover, đưa liên kết lên trên 3px.",
+    "validationRules": [
+      { "selector": ".canopy-link", "property": "transition-duration", "expected": "300ms" },
+      { "selector": ".canopy-link", "property": "transition-timing-function", "expected": "cubic-bezier(0.2, 0.8, 0.2, 1)" },
+      { "selector": ".canopy-link:hover", "property": "transform", "expected": "translateY(-3px)" }
+    ],
+    "hints": [
+      "Transition ở trạng thái cơ sở vẫn hoạt động khi trạng thái hover đổi transform.",
+      "Khai báo thuộc tính, duration và timing function trên cùng một dòng shorthand hoặc các thuộc tính riêng.",
+      "Dùng transition: transform 300ms cubic-bezier(0.2, 0.8, 0.2, 1) và transform: translateY(-3px) khi hover."
+    ],
+    "solutionCss": ".canopy-link {\n  display: inline-block;\n  padding: 12px 16px;\n  color: #2c4c3b;\n  transition: transform 300ms cubic-bezier(0.2, 0.8, 0.2, 1);\n}\n.canopy-link:hover {\n  transform: translateY(-3px);\n}\n",
+    "plantReward": "Sao đen"
+  },
+  {
+    "id": "chap10-keyframe-animation",
+    "chapterId": 10,
+    "chapter": "Chương 10: Đỉnh Rừng Đại Thụ - Motion & CSS Hiện Đại",
+    "chapterLevel": "Nâng cao",
+    "chapterSummary": "Đỉnh Rừng Đại Thụ kết hợp chuyển động, hiệu ứng hình ảnh và kỹ thuật CSS hiện đại.",
+    "title": "Hoạt ảnh đa bước (@keyframes, animation)",
+    "summary": "Tạo chu kỳ chuyển động nhiều bước để mô phỏng một chiếc lá đang đung đưa.",
+    "duration": "18 phút",
+    "exp": 150,
+    "plantId": "lim-xanh",
+    "plantDescription": "Lim xanh là cây gỗ quý của rừng nhiệt đới, có tán rộng và thân cây vững chãi.",
+    "theoryHtml": "<p><code>@keyframes</code> định nghĩa các trạng thái trung gian theo phần trăm thời gian. Thuộc tính <code>animation</code> gắn tên keyframes, thời lượng, easing, số lần lặp và hướng phát cho phần tử.</p><pre><code>@keyframes leaf-sway {\n  0%, 100% { transform: rotate(-4deg); }\n  50% { transform: rotate(4deg); }\n}\n.leaf { animation: leaf-sway 2s ease-in-out infinite; }</code></pre>",
+    "starterHtml": "<div class=\"canopy-stage\"><span class=\"animated-leaf\">Lá lim</span></div>",
+    "starterCss": ".canopy-stage {\n  padding: 30px;\n}\n.animated-leaf {\n  display: inline-block;\n  transform-origin: bottom center;\n}\n",
+    "challengeText": "Tạo @keyframes leaf-sway với góc xoay -4deg ở đầu/cuối và 4deg ở giữa; chạy hoạt ảnh trong 2s, ease-in-out và lặp vô hạn.",
+    "validationRules": [
+      { "selector": ".animated-leaf", "property": "animation-name", "expected": "leaf-sway" },
+      { "selector": ".animated-leaf", "property": "animation-duration", "expected": "2s" },
+      { "selector": ".animated-leaf", "property": "animation-iteration-count", "expected": "infinite" }
+    ],
+    "hints": [
+      "Khai báo các keyframe riêng rồi tham chiếu tên đó từ phần tử lá.",
+      "Hai đầu chu kỳ có thể gộp thành 0%, 100%; mốc giữa dùng 50%.",
+      "Tạo @keyframes leaf-sway và gán animation: leaf-sway 2s ease-in-out infinite."
+    ],
+    "solutionCss": ".canopy-stage {\n  padding: 30px;\n}\n.animated-leaf {\n  display: inline-block;\n  transform-origin: bottom center;\n  animation: leaf-sway 2s ease-in-out infinite;\n}\n@keyframes leaf-sway {\n  0%, 100% {\n    transform: rotate(-4deg);\n  }\n  50% {\n    transform: rotate(4deg);\n  }\n}\n",
+    "plantReward": "Lim xanh"
+  },
+  {
+    "id": "chap10-glass-filters",
+    "chapterId": 10,
+    "chapter": "Chương 10: Đỉnh Rừng Đại Thụ - Motion & CSS Hiện Đại",
+    "chapterLevel": "Nâng cao",
+    "chapterSummary": "Đỉnh Rừng Đại Thụ kết hợp chuyển động, hiệu ứng hình ảnh và kỹ thuật CSS hiện đại.",
+    "title": "Hiệu ứng kính mờ & Bộ lọc (backdrop-filter, filter, mix-blend-mode)",
+    "summary": "Tạo lớp kính trong mờ và điều chỉnh cách hình ảnh hòa trộn với nền.",
+    "duration": "17 phút",
+    "exp": 150,
+    "plantId": "go-do",
+    "plantDescription": "Gõ đỏ có sắc gỗ ấm và là loài cây bản địa quý được quản lý bảo tồn nghiêm ngặt.",
+    "theoryHtml": "<p><code>backdrop-filter</code> làm mờ hoặc biến đổi những gì nằm phía sau một lớp bán trong suốt. <code>filter</code> áp dụng hiệu ứng trực tiếp lên phần tử; <code>mix-blend-mode</code> thay đổi cách màu của phần tử hòa với nền phía sau.</p><pre><code>.glass-note { backdrop-filter: blur(8px); background: rgb(252 253 251 / 70%); }\n.specimen-image { filter: saturate(1.2); mix-blend-mode: multiply; }</code></pre>",
+    "starterHtml": "<div class=\"filter-scene\"><div class=\"specimen-image\">Tán lá gõ đỏ</div><aside class=\"glass-note\">Quan sát lớp cây cổ thụ</aside></div>",
+    "starterCss": ".filter-scene {\n  position: relative;\n  min-height: 180px;\n  padding: 18px;\n  background: linear-gradient(135deg, #6b9e3e, #2c4c3b);\n}\n.specimen-image {\n  padding: 30px;\n}\n.glass-note {\n  padding: 12px;\n  background-color: rgb(252 253 251 / 70%);\n}\n",
+    "challengeText": "Làm mờ hậu cảnh dưới .glass-note bằng blur(8px); tăng độ bão hòa hình cây lên 1.2 và dùng mix-blend-mode: multiply.",
+    "validationRules": [
+      { "selector": ".glass-note", "property": "backdrop-filter", "expected": "blur(8px)" },
+      { "selector": ".specimen-image", "property": "filter", "expected": "saturate(1.2)" },
+      { "selector": ".specimen-image", "property": "mix-blend-mode", "expected": "multiply" }
+    ],
+    "hints": [
+      "Mỗi bộ lọc thuộc một phần tử khác nhau: hậu cảnh của tấm kính và chính hình cây.",
+      "backdrop-filter tác động phía sau phần tử; filter và blend mode áp dụng trên hình.",
+      "Đặt backdrop-filter:blur(8px), filter:saturate(1.2) và mix-blend-mode:multiply."
+    ],
+    "solutionCss": ".filter-scene {\n  position: relative;\n  min-height: 180px;\n  padding: 18px;\n  background: linear-gradient(135deg, #6b9e3e, #2c4c3b);\n}\n.specimen-image {\n  padding: 30px;\n  filter: saturate(1.2);\n  mix-blend-mode: multiply;\n}\n.glass-note {\n  padding: 12px;\n  background-color: rgb(252 253 251 / 70%);\n  backdrop-filter: blur(8px);\n}\n",
+    "plantReward": "Gõ đỏ"
+  },
+  {
+    "id": "chap10-capstone-3d-boss",
+    "chapterId": 10,
+    "chapter": "Chương 10: Đỉnh Rừng Đại Thụ - Motion & CSS Hiện Đại",
+    "chapterLevel": "Nâng cao",
+    "chapterSummary": "Đỉnh Rừng Đại Thụ kết hợp chuyển động, hiệu ứng hình ảnh và kỹ thuật CSS hiện đại.",
+    "title": "[Capstone] Trùm cuối Đại Thụ: Thẻ sinh vật tương tác 3D toàn diện",
+    "summary": "Tổng hợp chiều sâu 3D, chuyển động, hoạt ảnh và hiệu ứng kính trên thẻ sinh vật.",
+    "duration": "30 phút",
+    "exp": 200,
+    "plantId": "cho-chi",
+    "plantDescription": "Chò chỉ là đại thụ của rừng Cúc Phương, thân thẳng cao vút và có thể sống qua nhiều thế kỷ.",
+    "theoryHtml": "<p>Thẻ trùm cuối kết hợp các kỹ thuật đã học: perspective tạo chiều sâu, transform-style giữ không gian 3D, transition giúp tương tác êm, keyframes tạo nhịp chuyển động lặp và backdrop-filter bổ sung một lớp kính mờ. Hãy tôn trọng tùy chọn giảm chuyển động của hệ thống khi dùng hiệu ứng thực tế.</p><pre><code>.boss-scene { perspective: 900px; }\n.boss-card { transform-style: preserve-3d; transition: transform 500ms cubic-bezier(0.2, 0.8, 0.2, 1); }\n.boss-card:hover { transform: rotateY(12deg) rotateX(4deg); }\n@media (prefers-reduced-motion: reduce) { .boss-card { transition: none; } }</code></pre>",
+    "starterHtml": "<div class=\"boss-scene\"><article class=\"boss-card\"><div class=\"boss-art\">Chò Chỉ Cúc Phương</div><div class=\"boss-glass\"><strong>Đại thụ bảo tồn</strong><span>Rừng nguyên sinh</span></div><span class=\"boss-mark\">✦</span></article></div>",
+    "starterCss": ".boss-scene {\n  padding: 28px;\n}\n.boss-card {\n  position: relative;\n  min-height: 200px;\n  padding: 20px;\n}\n.boss-art {\n  padding: 28px;\n}\n.boss-glass {\n  padding: 12px;\n}\n",
+    "challengeText": "Hoàn thiện thẻ tương tác: tạo perspective 900px, giữ 3D trên card, chuyển tiếp transform 500ms bằng cubic-bezier, xoay quanh X/Y khi hover, thêm hoạt ảnh pulse 3s và kính mờ 8px cho nhãn.",
+    "validationRules": [
+      { "selector": ".boss-scene", "property": "perspective", "expected": "900px" },
+      { "selector": ".boss-card", "property": "transform-style", "expected": "preserve-3d" },
+      { "selector": ".boss-card", "property": "transition-duration", "expected": "500ms" },
+      { "selector": ".boss-card:hover", "property": "transform", "expected": "rotateY(12deg) rotateX(4deg)" },
+      { "selector": ".boss-card", "property": "animation-duration", "expected": "3s" },
+      { "selector": ".boss-glass", "property": "backdrop-filter", "expected": "blur(8px)" }
+    ],
+    "hints": [
+      "Sân khấu, thẻ, lớp kính và trạng thái hover mỗi phần có vai trò CSS riêng.",
+      "Đặt perspective trên sân khấu; transition, transform-style và animation trên card; backdrop-filter trên nhãn.",
+      "Dùng perspective:900px, transform-style:preserve-3d, transition 500ms, @keyframes pulse 3s và backdrop-filter:blur(8px)."
+    ],
+    "solutionCss": ".boss-scene {\n  perspective: 900px;\n  padding: 28px;\n}\n.boss-card {\n  position: relative;\n  min-height: 200px;\n  padding: 20px;\n  transform-style: preserve-3d;\n  transition: transform 500ms cubic-bezier(0.2, 0.8, 0.2, 1);\n  animation: boss-pulse 3s ease-in-out infinite;\n}\n.boss-card:hover {\n  transform: rotateY(12deg) rotateX(4deg);\n}\n.boss-art {\n  padding: 28px;\n}\n.boss-glass {\n  padding: 12px;\n  backdrop-filter: blur(8px);\n  background-color: rgb(252 253 251 / 70%);\n}\n.boss-mark {\n  position: absolute;\n  top: 8px;\n  right: 8px;\n  transform: translateZ(24px);\n}\n@keyframes boss-pulse {\n  0%, 100% {\n    filter: brightness(1);\n  }\n  50% {\n    filter: brightness(1.08);\n  }\n}\n@media (prefers-reduced-motion: reduce) {\n  .boss-card {\n    animation: none;\n    transition: none;\n  }\n}\n",
+    "plantReward": "Đại thụ Chò Chỉ Cúc Phương",
+    "isCapstone": true
   }
 ]

@@ -725,11 +725,11 @@ function evaluateRule(frameDocument, frameWindow, rule) {
   const selectorWithoutPseudoElement = pseudoElement
     ? rule.selector.replace(/::(before|after|first-line|first-letter|marker|placeholder|selection)\s*$/i, "")
     : rule.selector;
-  const selectorWithoutHover = selectorWithoutPseudoElement.replace(/:hover\b/g, "");
+  const selectorWithoutState = selectorWithoutPseudoElement.replace(/:(?:hover|focus-visible|active)\b/g, "");
 
   let element;
   try {
-    element = frameDocument.querySelector(selectorWithoutHover);
+    element = frameDocument.querySelector(selectorWithoutState);
   } catch (error) {
     return [{
       selector: rule.selector,
@@ -782,24 +782,25 @@ function evaluateRule(frameDocument, frameWindow, rule) {
 }
 
 function applyValidationState(frameDocument, selector, target) {
-  if (!selector.includes(":hover")) {
+  const stateMatch = /:(hover|focus-visible|active)\b/.exec(selector);
+  if (!stateMatch) {
     return () => {};
   }
 
-  const hoverOwnerSelector = selector.slice(0, selector.indexOf(":hover")).trim();
-  const hoverOwner = frameDocument.querySelector(hoverOwnerSelector);
-  if (!hoverOwner) {
+  const stateOwnerSelector = selector.slice(0, stateMatch.index).trim();
+  const stateOwner = frameDocument.querySelector(stateOwnerSelector);
+  if (!stateOwner) {
     return () => {};
   }
 
-  const stateClass = `css-forest-hover-check-${Date.now()}`;
+  const stateClass = `css-forest-state-check-${Date.now()}`;
   const stateStyle = frameDocument.createElement("style");
-  stateStyle.textContent = elements.cssEditor.value.replace(/:hover\b/g, `.${stateClass}`);
-  hoverOwner.classList.add(stateClass);
+  stateStyle.textContent = `${elements.cssEditor.value.replace(/:(?:hover|focus-visible|active)\b/g, `.${stateClass}`)}\n.${stateClass} { transition: none !important; }`;
+  stateOwner.classList.add(stateClass);
   frameDocument.head.append(stateStyle);
 
   return () => {
-    hoverOwner.classList.remove(stateClass);
+    stateOwner.classList.remove(stateClass);
     stateStyle.remove();
   };
 }
@@ -859,6 +860,13 @@ function normalizeExpectedValue(frameDocument, frameWindow, element, property, e
 function valuesMatch(actual, expected, property, originalExpected) {
   const actualValue = actual.replace(/\s+/g, " ").trim();
   const expectedValue = expected.replace(/\s+/g, " ").trim();
+  if (
+    property === "grid-template-columns"
+    && originalExpected.trim() === "subgrid"
+    && actualValue.startsWith("subgrid")
+  ) {
+    return true;
+  }
   if (actualValue === expectedValue) {
     return true;
   }

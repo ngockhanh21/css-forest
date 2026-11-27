@@ -303,9 +303,10 @@ async function loadCurriculum() {
       lessonsByChapter.get(lesson.chapter).push(lesson);
     }
     for (const [chapterName, chapterLessons] of lessonsByChapter) {
-      const capstones = chapterLessons.filter(lesson => lesson.isCapstone === true);
-      if (capstones.length !== 1 || capstones[0] !== chapterLessons[chapterLessons.length - 1]) {
-        throw new Error(`Chương "${chapterName}" cần có đúng một capstone ở bài cuối.`);
+      const endingLessons = chapterLessons.filter(lesson =>
+        lesson.type === "debug" || lesson.isCapstone === true);
+      if (endingLessons.length !== 1 || endingLessons[0] !== chapterLessons[chapterLessons.length - 1]) {
+        throw new Error(`Chương "${chapterName}" cần có đúng một bài Debug hoặc Capstone ở bài cuối.`);
       }
     }
 
@@ -881,23 +882,43 @@ function gridTracksMatch(actual, expected) {
     return false;
   }
 
-  const expectedFractions = expectedTracks.map(track => track.match(/^(\d*\.?\d+)fr$/i));
-  const actualFractions = actualTracks.map(track => track.match(/^(\d*\.?\d+)fr$/i));
-  if (expectedFractions.every(Boolean) && actualFractions.every(Boolean)) {
-    return expectedFractions.every((match, index) =>
-      Number(match[1]) === Number(actualFractions[index][1]));
-  }
-
-  if (!expectedFractions.every(Boolean)) {
+  const expectedValues = expectedTracks.map(track => track.match(/^(\d*\.?\d+)(px|fr)$/i));
+  const actualValues = actualTracks.map(track => track.match(/^(\d*\.?\d+)(px|fr)$/i));
+  if (expectedValues.some(value => !value) || actualValues.some(value => !value)) {
     return false;
   }
 
-  const actualSizes = actualTracks.map(track => Number.parseFloat(track));
-  const expectedSizes = expectedFractions.map(match => Number(match[1]));
-  const actualTotal = actualSizes.reduce((sum, size) => sum + size, 0);
-  const expectedTotal = expectedSizes.reduce((sum, size) => sum + size, 0);
-  return actualTotal > 0 && expectedSizes.every((size, index) =>
-    Math.abs(actualSizes[index] / actualTotal - size / expectedTotal) < 0.03);
+  const fixedTracksMatch = expectedValues.every((match, index) =>
+    match[2].toLowerCase() !== "px"
+    || (
+      actualValues[index][2].toLowerCase() === "px"
+      && Math.abs(Number(match[1]) - Number(actualValues[index][1])) <= 0.5
+    ));
+  if (!fixedTracksMatch) {
+    return false;
+  }
+
+  const fractionalIndexes = expectedValues
+    .map((match, index) => match[2].toLowerCase() === "fr" ? index : -1)
+    .filter(index => index !== -1);
+  if (fractionalIndexes.length === 0) {
+    return true;
+  }
+
+  if (fractionalIndexes.every(index => actualValues[index][2].toLowerCase() === "fr")) {
+    return fractionalIndexes.every(index =>
+      Number(expectedValues[index][1]) === Number(actualValues[index][1]));
+  }
+
+  const actualFractionTotal = fractionalIndexes.reduce((total, index) =>
+    total + Number(actualValues[index][1]), 0);
+  const expectedFractionTotal = fractionalIndexes.reduce((total, index) =>
+    total + Number(expectedValues[index][1]), 0);
+  return actualFractionTotal > 0 && fractionalIndexes.every(index =>
+    Math.abs(
+      Number(actualValues[index][1]) / actualFractionTotal
+      - Number(expectedValues[index][1]) / expectedFractionTotal
+    ) < 0.03);
 }
 
 function expandGridRepeat(value) {

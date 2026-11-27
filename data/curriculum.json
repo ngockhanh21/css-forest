@@ -1,412 +1,741 @@
 [
   {
-    "id": "chap1-syntax",
-    "chapter": "Chương 1 - Tầng Thảm Mục (CSS Cơ bản)",
-    "title": "Cú pháp CSS",
-    "theoryHtml": "<p>Một quy tắc CSS gồm bộ chọn và khối khai báo. Mỗi khai báo đặt một thuộc tính bằng một giá trị, kết thúc bằng dấu chấm phẩy.</p><pre><code>.lesson-card {\n  background-color: #e8f5e9;\n  border-radius: 12px;\n}</code></pre>",
-    "starterHtml": "<section class=\"lesson-card\"><h2>Lá non</h2><p class=\"description\">Một mầm cây đang lớn.</p></section>",
-    "starterCss": ".lesson-card {\n  padding: 16px;\n}\n",
-    "challengeText": "Viết quy tắc cho .lesson-card để đặt nền màu #e8f5e9 và bo góc 12px; mỗi khai báo cần kết thúc bằng dấu chấm phẩy.",
-    "hints": [
-      "Chỉnh trực tiếp quy tắc dành cho .lesson-card.",
-      "Bạn cần đặt màu nền và bán kính bo góc; hai thuộc tính là background-color và border-radius.",
-      "Dùng background-color: #e8f5e9 và border-radius: 12px trong cùng quy tắc .lesson-card."
-    ],
-    "solutionCss": ".lesson-card {\n  padding: 16px;\n  background-color: #e8f5e9;\n  border-radius: 12px;\n}\n",
-    "validationRules": [
-      { "selector": ".lesson-card", "property": "background-color", "expected": "rgb(232, 245, 233)" },
-      { "selector": ".lesson-card", "property": "border-radius", "expected": "12px" }
-    ],
-    "plantReward": "Rêu đá Tam Đảo",
+    "id": "chap1-syntax-embedding",
+    "chapterId": 1,
+    "chapter": "Chương 1: Tầng Thảm Mục - Nền tảng & Selectors",
+    "chapterLevel": "Cơ bản",
+    "chapterSummary": "Tầng Thảm Mục giúp người học nắm cấu trúc CSS, cách chọn phần tử và xử lý độ ưu tiên.",
+    "title": "Cú pháp CSS & Cách nhúng",
+    "summary": "Nhận biết bộ chọn, khối khai báo và các cách đưa CSS vào trang web.",
+    "duration": "12 phút",
+    "exp": 100,
     "plantId": "reu-da",
-    "plantDescription": "Những thảm rêu xanh bám trên đá ẩm góp phần giữ nước trong các khu rừng mát của Tam Đảo."
+    "plantDescription": "Những thảm rêu xanh bám trên đá ẩm góp phần giữ nước trong các khu rừng mát của Tam Đảo.",
+    "theoryHtml": "<p>Một quy tắc CSS gồm bộ chọn và khối khai báo. Mỗi khai báo có tên thuộc tính, dấu hai chấm, giá trị và dấu chấm phẩy. Có thể viết CSS nội tuyến, trong thẻ <code>&lt;style&gt;</code> hoặc trong tệp riêng; tệp riêng giúp tái sử dụng và bảo trì thuận tiện.</p><pre><code>.sprout-card {\n  background-color: #e8efe5;\n  border-radius: 12px;\n}</code></pre>",
+    "starterHtml": "<article class=\"sprout-card\"><h2>Mầm rêu</h2><p>Một chiếc lá đang mở ra.</p></article>",
+    "starterCss": ".sprout-card {\n  padding: 12px;\n}\n",
+    "challengeText": "Hoàn thiện quy tắc .sprout-card bằng cách đặt nền #e8efe5 và bo góc 12px. Giữ cú pháp mỗi khai báo kết thúc bằng dấu chấm phẩy.",
+    "validationRules": [
+      { "selector": ".sprout-card", "property": "background-color", "expected": "#e8efe5" },
+      { "selector": ".sprout-card", "property": "border-radius", "expected": "12px" }
+    ],
+    "hints": [
+      "Bạn chỉ cần bổ sung hai khai báo vào quy tắc .sprout-card hiện có.",
+      "Màu nền dùng background-color; độ cong của góc dùng border-radius.",
+      "Đặt background-color: #e8efe5 và border-radius: 12px trong .sprout-card."
+    ],
+    "solutionCss": ".sprout-card {\n  padding: 12px;\n  background-color: #e8efe5;\n  border-radius: 12px;\n}\n",
+    "plantReward": "Rêu đá Tam Đảo"
   },
   {
-    "id": "chap1-selectors",
-    "chapter": "Chương 1 - Tầng Thảm Mục (CSS Cơ bản)",
-    "title": "Bộ chọn CSS",
-    "theoryHtml": "<p>Bộ chọn xác định phần tử HTML mà quy tắc CSS sẽ tạo kiểu. Dấu chấm chọn lớp, còn khoảng trắng chọn phần tử hậu duệ bên trong một phần tử khác.</p><pre><code>.lesson-card h2 {\n  color: #1b5e20;\n}\n.description {\n  font-style: italic;\n}</code></pre>",
-    "starterHtml": "<section class=\"lesson-card\"><h2>Lá non</h2><p class=\"description\">Một mầm cây đang lớn.</p></section>",
-    "starterCss": ".lesson-card {\n  padding: 16px;\n}\n",
-    "challengeText": "Dùng bộ chọn hậu duệ .lesson-card h2 để đặt màu chữ tiêu đề thành #1b5e20, sau đó dùng lớp .description để in nghiêng đoạn văn.",
-    "hints": [
-      "Tạo hai quy tắc riêng: một quy tắc nhắm vào tiêu đề và một quy tắc nhắm vào đoạn mô tả.",
-      "Bộ chọn tiêu đề là .lesson-card h2; lớp đoạn văn là .description.",
-      "Đặt color: #1b5e20 cho .lesson-card h2 và font-style: italic cho .description."
-    ],
-    "solutionCss": ".lesson-card {\n  padding: 16px;\n}\n.lesson-card h2 {\n  color: #1b5e20;\n}\n.description {\n  font-style: italic;\n}\n",
-    "validationRules": [
-      { "selector": ".lesson-card h2", "property": "color", "expected": "rgb(27, 94, 32)" },
-      { "selector": ".description", "property": "font-style", "expected": "italic" }
-    ],
-    "plantReward": "Dương xỉ cổ đại",
+    "id": "chap1-basic-selectors",
+    "chapterId": 1,
+    "chapter": "Chương 1: Tầng Thảm Mục - Nền tảng & Selectors",
+    "chapterLevel": "Cơ bản",
+    "chapterSummary": "Tầng Thảm Mục giúp người học nắm cấu trúc CSS, cách chọn phần tử và xử lý độ ưu tiên.",
+    "title": "Bộ chọn cơ bản (tag, .class, #id, thuộc tính)",
+    "summary": "Phân biệt bộ chọn phần tử, lớp, định danh và thuộc tính qua một thẻ cây.",
+    "duration": "15 phút",
+    "exp": 110,
     "plantId": "duong-xi",
-    "plantDescription": "Dương xỉ sinh sản bằng bào tử và thường vươn những tàu lá non cuộn tròn dưới tán rừng ẩm."
+    "plantDescription": "Dương xỉ sinh sản bằng bào tử và thường vươn những tàu lá non cuộn tròn dưới tán rừng ẩm.",
+    "theoryHtml": "<p>Bộ chọn phần tử như <code>h2</code> áp dụng cho mọi thẻ cùng tên. Dấu chấm nhắm vào class, dấu thăng nhắm vào id, còn ngoặc vuông chọn phần tử có thuộc tính phù hợp. Hãy chọn đúng phạm vi để tránh tạo kiểu ngoài ý muốn.</p><pre><code>h2 { color: #2c4c3b; }\n.note { font-style: italic; }\n#root { border: 1px solid; }\n[data-stage=\"seedling\"] { padding: 1rem; }</code></pre>",
+    "starterHtml": "<section id=\"seed-bed\" class=\"selector-bed\" data-stage=\"seedling\"><h2>Lá dương xỉ</h2><p class=\"selector-note\">Chồi non dưới tán cây.</p></section>",
+    "starterCss": ".selector-bed {\n  padding: 12px;\n}\n",
+    "challengeText": "Dùng bộ chọn tag h2 đổi màu tiêu đề thành #2c4c3b, dùng .selector-note để in nghiêng, dùng #seed-bed tạo viền trái 4px và dùng [data-stage=\"seedling\"] đặt nền #fcfdfb.",
+    "validationRules": [
+      { "selector": "h2", "property": "color", "expected": "#2c4c3b" },
+      { "selector": ".selector-note", "property": "font-style", "expected": "italic" },
+      { "selector": "#seed-bed", "property": "border-left-style", "expected": "solid" },
+      { "selector": "[data-stage=\"seedling\"]", "property": "background-color", "expected": "#fcfdfb" }
+    ],
+    "hints": [
+      "Mỗi cách chọn nhắm đến một đặc điểm khác nhau của cùng thẻ section hoặc các thẻ con.",
+      "Thẻ h2 có thể chọn theo tag; phần mô tả có class; khung có id và data-stage.",
+      "Tạo bốn quy tắc cho h2, .selector-note, #seed-bed và [data-stage=\"seedling\"] với các thuộc tính được yêu cầu."
+    ],
+    "solutionCss": ".selector-bed {\n  padding: 12px;\n}\nh2 {\n  color: #2c4c3b;\n}\n.selector-note {\n  font-style: italic;\n}\n#seed-bed {\n  border-left: 4px solid #6b9e3e;\n}\n[data-stage=\"seedling\"] {\n  background-color: #fcfdfb;\n}\n",
+    "plantReward": "Dương xỉ cổ đại"
   },
   {
-    "id": "chap1-colors-units",
-    "chapter": "Chương 1 - Tầng Thảm Mục (CSS Cơ bản)",
-    "title": "Màu sắc và đơn vị đo",
-    "theoryHtml": "<p>CSS hỗ trợ màu dạng tên, mã hex và RGB. Đơn vị px có kích thước cố định, rem dựa trên cỡ chữ gốc của trang, còn vw và vh lần lượt dựa trên chiều rộng và chiều cao cửa sổ trình duyệt.</p><pre><code>.banner {\n  color: #ffffff;\n  padding: 1rem;\n  min-height: 20vh;\n}</code></pre>",
-    "starterHtml": "<section class=\"forest-banner\"><h2>Khu rừng xanh</h2><p>Khám phá những tầng cây.</p></section>",
-    "starterCss": ".forest-banner {\n  padding: 1rem;\n}\n",
-    "challengeText": "Đặt màu chữ tiêu đề thành trắng bằng mã hex #ffffff. Tạo khoảng đệm 2rem cho khung và chiều cao tối thiểu 20vh.",
-    "hints": [
-      "Khung và tiêu đề cần được tạo kiểu bằng hai bộ chọn khác nhau.",
-      "Dùng .forest-banner cho padding và min-height; dùng .forest-banner h2 để đổi màu chữ.",
-      "Đặt padding: 2rem và min-height: 20vh trên .forest-banner, cùng color: #ffffff trên tiêu đề."
-    ],
-    "solutionCss": ".forest-banner {\n  padding: 2rem;\n  min-height: 20vh;\n}\n.forest-banner h2 {\n  color: #ffffff;\n}\n",
-    "validationRules": [
-      { "selector": ".forest-banner h2", "property": "color", "expected": "rgb(255, 255, 255)" },
-      { "selector": ".forest-banner", "property": "padding", "expected": "32px" },
-      { "selector": ".forest-banner", "property": "min-height", "expected": "20vh" }
-    ],
-    "plantReward": "Lan Hài Việt Nam",
+    "id": "chap1-combinators",
+    "chapterId": 1,
+    "chapter": "Chương 1: Tầng Thảm Mục - Nền tảng & Selectors",
+    "chapterLevel": "Cơ bản",
+    "chapterSummary": "Tầng Thảm Mục giúp người học nắm cấu trúc CSS, cách chọn phần tử và xử lý độ ưu tiên.",
+    "title": "Bộ chọn tổ hợp (>, +, ~)",
+    "summary": "Dùng quan hệ cha-con và anh em để chọn đúng nhánh trong một danh sách.",
+    "duration": "16 phút",
+    "exp": 120,
     "plantId": "lan-hai",
-    "plantDescription": "Hoa lan hài có cánh môi hình chiếc túi độc đáo, và nhiều loài bản địa Việt Nam cần được bảo tồn."
+    "plantDescription": "Hoa lan hài có cánh môi hình chiếc túi độc đáo, và nhiều loài bản địa Việt Nam cần được bảo tồn.",
+    "theoryHtml": "<p>Dấu <code>&gt;</code> chọn con trực tiếp, dấu <code>+</code> chọn phần tử anh em đứng ngay sau, còn dấu <code>~</code> chọn mọi anh em phía sau cùng cha. Các tổ hợp này giúp diễn tả cấu trúc HTML mà không cần thêm class cho mọi phần tử.</p><pre><code>.bed &gt; .leaf { padding: 8px; }\n.first + .leaf { color: green; }\n.first ~ .leaf { border-bottom: 1px solid; }</code></pre>",
+    "starterHtml": "<ul class=\"branch-list\"><li class=\"branch branch--first\">Nhánh đầu</li><li class=\"branch\">Nhánh kế tiếp</li><li class=\"branch\">Nhánh cuối</li></ul>",
+    "starterCss": ".branch-list {\n  padding-left: 0;\n  list-style: none;\n}\n",
+    "challengeText": "Chọn các .branch con trực tiếp để tạo viền trái 2px, chọn nhánh ngay sau .branch--first để đổi màu chữ #e0961f, rồi dùng quan hệ anh em tổng quát để in nghiêng nhánh cuối.",
+    "validationRules": [
+      { "selector": ".branch-list > .branch", "property": "border-left-style", "expected": "solid" },
+      { "selector": ".branch--first + .branch", "property": "color", "expected": "#e0961f" },
+      { "selector": ".branch--first ~ .branch:last-child", "property": "font-style", "expected": "italic" }
+    ],
+    "hints": [
+      "Quan sát thứ tự các li trong ul và chọn đúng quan hệ giữa chúng.",
+      "Dùng > cho con trực tiếp, + cho anh em liền kề và ~ cho anh em đứng sau.",
+      "Viết lần lượt .branch-list > .branch, .branch--first + .branch và .branch--first ~ .branch:last-child."
+    ],
+    "solutionCss": ".branch-list {\n  padding-left: 0;\n  list-style: none;\n}\n.branch-list > .branch {\n  border-left: 2px solid #6b9e3e;\n}\n.branch--first + .branch {\n  color: #e0961f;\n}\n.branch--first ~ .branch:last-child {\n  font-style: italic;\n}\n",
+    "plantReward": "Lan Hài Việt Nam"
   },
   {
-    "id": "chap1-box-model",
-    "chapter": "Chương 1 - Tầng Thảm Mục (CSS Cơ bản)",
-    "title": "Mô hình hộp: margin, padding và border",
-    "theoryHtml": "<p>Mỗi phần tử được xem như một chiếc hộp gồm nội dung, padding ở bên trong, border bao quanh và margin tạo khoảng cách bên ngoài. Với <code>box-sizing: border-box</code>, chiều rộng đã bao gồm padding và border.</p><pre><code>.leaf-box {\n  box-sizing: border-box;\n  padding: 16px;\n  border: 2px solid green;\n  margin: 12px;\n}</code></pre>",
-    "starterHtml": "<div class=\"leaf-box\"><p>Lá được bảo vệ trong chiếc hộp.</p></div>",
-    "starterCss": ".leaf-box {\n  width: 240px;\n}\n",
-    "challengeText": "Thiết lập box-sizing: border-box cho .leaf-box, thêm padding 16px, viền liền dày 2px màu #2e7d32 và margin 12px.",
-    "hints": [
-      "Tất cả thay đổi đều thuộc quy tắc .leaf-box.",
-      "Mô hình hộp cần box-sizing, padding, border và margin; thuộc tính border gộp độ dày, kiểu và màu.",
-      "Dùng border-box, padding: 16px, border: 2px solid #2e7d32 và margin: 12px."
-    ],
-    "solutionCss": ".leaf-box {\n  width: 240px;\n  box-sizing: border-box;\n  padding: 16px;\n  border: 2px solid #2e7d32;\n  margin: 12px;\n}\n",
-    "validationRules": [
-      { "selector": ".leaf-box", "property": "box-sizing", "expected": "border-box" },
-      { "selector": ".leaf-box", "property": "padding", "expected": "16px" },
-      { "selector": ".leaf-box", "property": "border-width", "expected": "2px" },
-      { "selector": ".leaf-box", "property": "margin", "expected": "12px" }
-    ],
-    "plantReward": "Trầu bà lá xẻ",
+    "id": "chap1-specificity-layers",
+    "chapterId": 1,
+    "chapter": "Chương 1: Tầng Thảm Mục - Nền tảng & Selectors",
+    "chapterLevel": "Cơ bản",
+    "chapterSummary": "Tầng Thảm Mục giúp người học nắm cấu trúc CSS, cách chọn phần tử và xử lý độ ưu tiên.",
+    "title": "Độ ưu tiên (Specificity) & Phân tầng @layer",
+    "summary": "Tìm hiểu cách thứ tự cascade layer ảnh hưởng đến kết quả trước độ đặc hiệu.",
+    "duration": "18 phút",
+    "exp": 140,
     "plantId": "trau-ba",
-    "plantDescription": "Lá trầu bà xẻ lớn tạo dáng nhiệt đới quen thuộc trong nhà và khu vườn ở Việt Nam."
-  },
-  {
-    "id": "chap1-debug-box-model",
-    "chapter": "Chương 1 - Tầng Thảm Mục (CSS Cơ bản)",
-    "type": "debug",
-    "title": "Bác Sĩ Rừng Xanh: Khung Lá Bị Tràn",
-    "theoryHtml": "<p>Chế độ hộp <code>content-box</code> cộng padding và border vào ngoài kích thước đã khai báo. Đặt <code>box-sizing: border-box</code> để chiều rộng bao gồm cả padding và border, giúp khung nằm gọn trong luống.</p><pre><code>.doctor-card {\n  box-sizing: border-box;\n}</code></pre>",
-    "starterHtml": "<section class=\"doctor-bed\"><article class=\"doctor-card\"><h2>Chồi non</h2><p>Chiếc hộp này đang tràn khỏi luống.</p></article></section>",
-    "starterCss": ".doctor-bed {\n  width: 240px;\n  padding: 12px;\n  border: 2px solid #6b9e3e;\n}\n.doctor-card {\n  width: 240px;\n  padding: 24px;\n  border: 4px solid #2c4c3b;\n}\n",
-    "challengeText": "Sửa lỗi chiếc hộp .doctor-card bị tràn do kích thước nội dung chưa tính padding và border. Giữ nguyên chiều rộng 240px và làm cho hộp nằm gọn trong luống.",
+    "plantDescription": "Lá trầu bà xẻ lớn tạo dáng nhiệt đới quen thuộc trong nhà và khu vườn ở Việt Nam.",
+    "theoryHtml": "<p>Specificity so sánh mức độ cụ thể của bộ chọn, nhưng thứ tự cascade cũng quan trọng. Với các khai báo thường trong những layer khác nhau, layer được khai báo sau có ưu tiên cao hơn layer trước, kể cả khi bộ chọn ở layer trước có id.</p><pre><code>@layer base, canopy;\n@layer base { #title { color: red; } }\n@layer canopy { .title { color: green; } }</code></pre>",
+    "starterHtml": "<h2 id=\"layer-title\" class=\"layer-title\">Tán lá trong nắng</h2>",
+    "starterCss": "@layer base, canopy;\n@layer base {\n  #layer-title {\n    color: #a53d2d;\n  }\n}\n",
+    "challengeText": "Giữ nguyên màu đỏ trong layer base, rồi thêm layer canopy được khai báo sau để đặt .layer-title thành màu #2c4c3b. Quan sát thứ tự layer thắng trước specificity.",
     "validationRules": [
-      { "selector": ".doctor-card", "property": "box-sizing", "expected": "border-box" },
-      { "selector": ".doctor-card", "property": "width", "expected": "240px" }
+      { "selector": "#layer-title", "property": "color", "expected": "#2c4c3b" }
     ],
     "hints": [
-      "Lỗi nằm ở cách trình duyệt cộng kích thước nội dung với khoảng đệm và đường viền.",
-      "Bạn không cần đổi chiều rộng đã khai báo; hãy đổi mô hình tính kích thước của .doctor-card.",
-      "Thêm box-sizing: border-box vào .doctor-card."
+      "Thứ tự layer đã được khai báo ở đầu CSS là base trước canopy.",
+      "Tạo khai báo màu trong @layer canopy; không cần tăng độ đặc hiệu bằng id.",
+      "Thêm @layer canopy { .layer-title { color: #2c4c3b; } }."
     ],
-    "solutionCss": ".doctor-bed {\n  width: 240px;\n  padding: 12px;\n  border: 2px solid #6b9e3e;\n}\n.doctor-card {\n  box-sizing: border-box;\n  width: 240px;\n  padding: 24px;\n  border: 4px solid #2c4c3b;\n}\n"
+    "solutionCss": "@layer base, canopy;\n@layer base {\n  #layer-title {\n    color: #a53d2d;\n  }\n}\n@layer canopy {\n  .layer-title {\n    color: #2c4c3b;\n  }\n}\n",
+    "plantReward": "Trầu bà lá xẻ"
   },
   {
-    "id": "chap1-typography",
-    "chapter": "Chương 1 - Tầng Thảm Mục (CSS Cơ bản)",
-    "title": "Typography cơ bản",
-    "theoryHtml": "<p>Typography điều khiển cách văn bản hiển thị. <code>font-family</code> chọn phông chữ, <code>font-size</code> đặt kích thước, <code>font-weight</code> điều chỉnh độ đậm và <code>line-height</code> tạo khoảng cách giữa các dòng.</p><pre><code>.forest-title {\n  font-size: 2rem;\n  line-height: 1.4;\n  font-weight: 700;\n}</code></pre>",
-    "starterHtml": "<article class=\"plant-note\"><h2 class=\"forest-title\">Nhật ký khu rừng</h2><p>Ghi lại những điều thú vị trên đường đi.</p></article>",
-    "starterCss": ".plant-note p {\n  margin: 0;\n}\n",
-    "challengeText": "Đặt cỡ chữ tiêu đề .forest-title là 2rem, độ đậm 700 và line-height 1.4. Căn giữa nội dung văn bản của .plant-note.",
-    "hints": [
-      "Tiêu đề và phần ghi chú cần hai quy tắc riêng.",
-      "Trong .forest-title, đặt font-size, font-weight và line-height; căn chữ bằng text-align trên .plant-note.",
-      "Dùng font-size: 2rem, font-weight: 700, line-height: 1.4 và text-align: center."
-    ],
-    "solutionCss": ".plant-note p {\n  margin: 0;\n}\n.forest-title {\n  font-size: 2rem;\n  font-weight: 700;\n  line-height: 1.4;\n}\n.plant-note {\n  text-align: center;\n}\n",
-    "isCapstone": true,
-    "validationRules": [
-      { "selector": ".forest-title", "property": "font-size", "expected": "32px" },
-      { "selector": ".forest-title", "property": "font-weight", "expected": "700" },
-      { "selector": ".forest-title", "property": "line-height", "expected": "44.8px" },
-      { "selector": ".plant-note", "property": "text-align", "expected": "center" }
-    ],
-    "plantReward": "Cỏ may ven suối",
+    "id": "chap1-debug-specificity",
+    "chapterId": 1,
+    "chapter": "Chương 1: Tầng Thảm Mục - Nền tảng & Selectors",
+    "chapterLevel": "Cơ bản",
+    "chapterSummary": "Tầng Thảm Mục giúp người học nắm cấu trúc CSS, cách chọn phần tử và xử lý độ ưu tiên.",
+    "title": "[Debug] Sửa lỗi xung đột độ ưu tiên CSS",
+    "summary": "Sửa một quy tắc id trong cascade layer để thẻ lá nhận đúng màu của lớp vườn.",
+    "duration": "18 phút",
+    "exp": 150,
     "plantId": "co-may",
-    "plantDescription": "Những hạt cỏ may nhỏ có móc dễ bám vào quần áo khi đi qua bãi cỏ ven suối."
+    "plantDescription": "Những hạt cỏ may nhỏ có móc dễ bám vào quần áo khi đi qua bãi cỏ ven suối.",
+    "theoryHtml": "<p>Nhiệm vụ Debug bắt đầu bằng việc lần theo quy tắc đang thắng trong cascade. Một id có specificity cao, nhưng khai báo thường trong layer được xếp sau vẫn có thể thắng khai báo trong layer trước. Tránh chữa cháy bằng <code>!important</code> khi có thể sửa cấu trúc.</p><pre><code>@layer base, garden;\n@layer base { #leaf { color: brown; } }\n@layer garden { .leaf { color: green; } }</code></pre>",
+    "starterHtml": "<p id=\"priority-leaf\" class=\"priority-leaf\">Chiếc lá cần được cứu màu.</p>",
+    "starterCss": "@layer base, garden;\n@layer base {\n  #priority-leaf {\n    color: #a53d2d;\n  }\n}\n",
+    "type": "debug",
+    "challengeText": "Chiếc lá đang bị quy tắc id trong layer base ép màu đỏ. Thêm một khai báo trong layer garden để khôi phục màu xanh #2c4c3b mà không dùng !important.",
+    "validationRules": [
+      { "selector": "#priority-leaf", "property": "color", "expected": "#2c4c3b" }
+    ],
+    "hints": [
+      "Đọc thứ tự @layer ở đầu mã và xác định layer nào được xếp sau.",
+      "Tạo quy tắc mới cho class .priority-leaf bên trong layer garden.",
+      "Thêm @layer garden { .priority-leaf { color: #2c4c3b; } }."
+    ],
+    "solutionCss": "@layer base, garden;\n@layer base {\n  #priority-leaf {\n    color: #a53d2d;\n  }\n}\n@layer garden {\n  .priority-leaf {\n    color: #2c4c3b;\n  }\n}\n",
+    "plantReward": "Cỏ may ven suối"
   },
   {
-    "id": "chap2-flexbox",
-    "chapter": "Chương 2 - Tầng Tán Lá (CSS Trung cấp)",
-    "title": "Bố cục Flexbox",
-    "theoryHtml": "<p>Flexbox sắp xếp các phần tử theo một trục chính. Dùng <code>display: flex</code> trên phần tử cha, sau đó căn chỉnh các phần tử con bằng <code>justify-content</code> và <code>align-items</code>.</p><pre><code>.leaf-row {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n}</code></pre>",
-    "starterHtml": "<div class=\"leaf-row\"><span class=\"leaf\">Lá 1</span><span class=\"leaf\">Lá 2</span><span class=\"leaf\">Lá 3</span></div>",
-    "starterCss": ".leaf-row {\n  gap: 12px;\n}\n.leaf {\n  padding: 12px;\n}\n",
-    "challengeText": "Biến .leaf-row thành vùng Flexbox, phân bố các lá bằng space-between và căn chúng giữa theo trục dọc.",
-    "hints": [
-      "Bố cục Flexbox được bật trên phần tử cha .leaf-row.",
-      "Sau khi bật flex, hai thuộc tính căn chỉnh cần dùng là justify-content và align-items.",
-      "Đặt display: flex, justify-content: space-between và align-items: center trên .leaf-row."
-    ],
-    "solutionCss": ".leaf-row {\n  display: flex;\n  gap: 12px;\n  justify-content: space-between;\n  align-items: center;\n}\n.leaf {\n  padding: 12px;\n}\n",
+    "id": "chap2-modern-colors",
+    "chapterId": 2,
+    "chapter": "Chương 2: Đất Mùn & Rễ Cây - Box Model & Đơn vị",
+    "chapterLevel": "Cơ bản",
+    "chapterSummary": "Đất Mùn & Rễ Cây giúp người học kiểm soát màu sắc, kích thước và mô hình hộp.",
+    "title": "Hệ màu hiện đại (HEX, RGB, HSL, OKLCH)",
+    "summary": "Thử các cách biểu diễn màu phổ biến để phối những sắc xanh cho khu vườn.",
+    "duration": "16 phút",
+    "exp": 110,
+    "plantId": "cu-nang",
+    "plantDescription": "Củ năng phát triển dưới lớp bùn ẩm và thường được thu hoạch ở các vùng đất ngập nước.",
+    "theoryHtml": "<p>HEX gọn cho các màu quen thuộc, RGB mô tả ba kênh sáng, HSL tách sắc độ khỏi độ bão hòa và độ sáng, còn OKLCH cho phép điều chỉnh màu theo cảm nhận thị giác đồng đều hơn. Trình duyệt hiện đại có thể chuyển các cú pháp này thành cùng một màu hiển thị.</p><pre><code>.leaf-a { background: #6b9e3e; }\n.leaf-b { background: rgb(62 123 86); }\n.leaf-c { background: hsl(142 34% 36%); }\n.leaf-d { background: oklch(0.65 0.13 145); }</code></pre>",
+    "starterHtml": "<div class=\"color-garden\"><span class=\"color-hex\">HEX</span><span class=\"color-rgb\">RGB</span><span class=\"color-hsl\">HSL</span><span class=\"color-oklch\">OKLCH</span></div>",
+    "starterCss": ".color-garden {\n  display: flex;\n  gap: 8px;\n}\n.color-garden span {\n  padding: 12px;\n}\n",
+    "challengeText": "Đặt nền cho .color-hex bằng #6b9e3e, cho .color-rgb bằng rgb(62 123 86), cho .color-hsl bằng hsl(142 34% 36%) và cho .color-oklch bằng oklch(0.65 0.13 145).",
     "validationRules": [
-      { "selector": ".leaf-row", "property": "display", "expected": "flex" },
-      { "selector": ".leaf-row", "property": "justify-content", "expected": "space-between" },
-      { "selector": ".leaf-row", "property": "align-items", "expected": "center" }
+      { "selector": ".color-hex", "property": "background-color", "expected": "#6b9e3e" },
+      { "selector": ".color-rgb", "property": "background-color", "expected": "rgb(62 123 86)" },
+      { "selector": ".color-hsl", "property": "background-color", "expected": "hsl(142 34% 36%)" },
+      { "selector": ".color-oklch", "property": "background-color", "expected": "oklch(0.65 0.13 145)" }
     ],
-    "plantReward": "Sen hồng Đồng Tháp Mười",
+    "hints": [
+      "Mỗi ô màu có một class riêng, vì vậy hãy tạo bốn quy tắc ngắn.",
+      "Cú pháp HEX bắt đầu bằng #; RGB dùng ba kênh; HSL dùng hue, saturation, lightness; OKLCH dùng lightness, chroma và hue.",
+      "Gán chính xác bốn giá trị màu được nêu trong đề cho các class tương ứng."
+    ],
+    "solutionCss": ".color-garden {\n  display: flex;\n  gap: 8px;\n}\n.color-garden span {\n  padding: 12px;\n}\n.color-hex {\n  background-color: #6b9e3e;\n}\n.color-rgb {\n  background-color: rgb(62 123 86);\n}\n.color-hsl {\n  background-color: hsl(142 34% 36%);\n}\n.color-oklch {\n  background-color: oklch(0.65 0.13 145);\n}\n",
+    "plantReward": "Củ năng miền Tây"
+  },
+  {
+    "id": "chap2-length-units",
+    "chapterId": 2,
+    "chapter": "Chương 2: Đất Mùn & Rễ Cây - Box Model & Đơn vị",
+    "chapterLevel": "Cơ bản",
+    "chapterSummary": "Đất Mùn & Rễ Cây giúp người học kiểm soát màu sắc, kích thước và mô hình hộp.",
+    "title": "Đơn vị đo lường (px, %, rem, em)",
+    "summary": "So sánh đơn vị tuyệt đối và đơn vị tương đối trong kích thước chữ, khoảng cách.",
+    "duration": "15 phút",
+    "exp": 110,
+    "plantId": "khoai-nuoc",
+    "plantDescription": "Khoai nước có những chiếc lá lớn hình tim thường mọc ở nơi đất ẩm ven ao hồ.",
+    "theoryHtml": "<p><code>px</code> thường dùng cho kích thước chính xác, <code>%</code> phụ thuộc kích thước vùng chứa, <code>rem</code> dựa trên cỡ chữ gốc của trang và <code>em</code> dựa trên cỡ chữ của phần tử hiện hành. Đơn vị tương đối giúp giao diện thích nghi tốt hơn.</p><pre><code>.garden { font-size: 20px; }\n.label { font-size: 1.25rem; margin-left: 1em; }</code></pre>",
+    "starterHtml": "<section class=\"units-root\"><p class=\"unit-label\">Mầm cây theo tỷ lệ</p></section>",
+    "starterCss": ".units-root {\n  font-size: 20px;\n}\n.unit-label {\n  color: #2c4c3b;\n}\n",
+    "challengeText": "Đặt cỡ chữ .unit-label là 1.25rem và khoảng cách bên trái là 1em. Với cỡ chữ gốc 16px và vùng chứa 20px, hai giá trị này lần lượt tương ứng 20px.",
+    "validationRules": [
+      { "selector": ".unit-label", "property": "font-size", "expected": "1.25rem" },
+      { "selector": ".unit-label", "property": "margin-left", "expected": "1em" }
+    ],
+    "hints": [
+      "rem và em đều là đơn vị tương đối nhưng lấy mốc từ hai nơi khác nhau.",
+      "Với cỡ chữ gốc 16px, 1.25rem bằng 20px; với phần tử cha 20px, 1em cũng bằng 20px.",
+      "Đặt font-size: 1.25rem và margin-left: 1em cho .unit-label."
+    ],
+    "solutionCss": ".units-root {\n  font-size: 20px;\n}\n.unit-label {\n  color: #2c4c3b;\n  font-size: 1.25rem;\n  margin-left: 1em;\n}\n",
+    "plantReward": "Khoai nước ven ao"
+  },
+  {
+    "id": "chap2-viewport-units",
+    "chapterId": 2,
+    "chapter": "Chương 2: Đất Mùn & Rễ Cây - Box Model & Đơn vị",
+    "chapterLevel": "Cơ bản",
+    "chapterSummary": "Đất Mùn & Rễ Cây giúp người học kiểm soát màu sắc, kích thước và mô hình hộp.",
+    "title": "Đơn vị khung nhìn (vh, vw, dvh)",
+    "summary": "Dùng kích thước khung nhìn để tạo vùng cây co giãn theo cửa sổ trình duyệt.",
+    "duration": "14 phút",
+    "exp": 120,
+    "plantId": "gung-rung",
+    "plantDescription": "Gừng rừng là cây thân thảo có thân rễ thơm và thường sinh trưởng ở nơi có bóng cây.",
+    "theoryHtml": "<p><code>vw</code> tính theo chiều rộng khung nhìn, <code>vh</code> theo chiều cao khung nhìn. <code>dvh</code> là chiều cao khung nhìn động, hữu ích trên thiết bị di động khi thanh trình duyệt xuất hiện hoặc ẩn đi.</p><pre><code>.hero { width: 50vw; min-height: 20vh; }\n.mobile-hero { min-height: 60dvh; }</code></pre>",
+    "starterHtml": "<section class=\"viewport-card\"><h2>Khoảng trời trong rừng</h2><p>Khung này thích nghi với cửa sổ.</p></section>",
+    "starterCss": ".viewport-card {\n  padding: 12px;\n  background-color: #e8efe5;\n}\n",
+    "challengeText": "Đặt chiều rộng .viewport-card bằng 50vw, chiều cao bằng 20dvh và chiều cao tối thiểu bằng 15vh để luyện cả ba đơn vị khung nhìn.",
+    "validationRules": [
+      { "selector": ".viewport-card", "property": "width", "expected": "50vw" },
+      { "selector": ".viewport-card", "property": "height", "expected": "20dvh" },
+      { "selector": ".viewport-card", "property": "min-height", "expected": "15vh" }
+    ],
+    "hints": [
+      "Ba đơn vị đều lấy kích thước từ khung nhìn nhưng áp dụng cho các thuộc tính khác nhau.",
+      "Dùng vw cho width, dvh cho height và vh cho min-height.",
+      "Đặt width: 50vw, height: 20dvh và min-height: 15vh trên .viewport-card."
+    ],
+    "solutionCss": ".viewport-card {\n  padding: 12px;\n  background-color: #e8efe5;\n  width: 50vw;\n  height: 20dvh;\n  min-height: 15vh;\n}\n",
+    "plantReward": "Gừng rừng"
+  },
+  {
+    "id": "chap2-box-model",
+    "chapterId": 2,
+    "chapter": "Chương 2: Đất Mùn & Rễ Cây - Box Model & Đơn vị",
+    "chapterLevel": "Cơ bản",
+    "chapterSummary": "Đất Mùn & Rễ Cây giúp người học kiểm soát màu sắc, kích thước và mô hình hộp.",
+    "title": "Mô hình hộp (margin, padding, border, box-sizing)",
+    "summary": "Điều khiển phần bên trong và bên ngoài của hộp để nội dung không bị tràn.",
+    "duration": "18 phút",
+    "exp": 130,
+    "plantId": "nghe-den",
+    "plantDescription": "Nghệ đen có thân rễ sẫm màu và được trồng ở nhiều vùng nhiệt đới của Việt Nam.",
+    "theoryHtml": "<p>Box Model gồm content, padding, border và margin. Mặc định, <code>content-box</code> cộng padding và border thêm vào chiều rộng đã khai báo. Với <code>border-box</code>, chiều rộng đã gồm padding và border nên khung dễ kiểm soát hơn.</p><pre><code>.leaf-box {\n  box-sizing: border-box;\n  width: 260px;\n  padding: 16px;\n  border: 3px solid #6b9e3e;\n  margin: 12px;\n}</code></pre>",
+    "starterHtml": "<article class=\"root-box\"><h2>Rễ cây trong hộp</h2><p>Khoảng đệm giữ nội dung an toàn.</p></article>",
+    "starterCss": ".root-box {\n  width: 260px;\n}\n",
+    "challengeText": "Thiết lập .root-box theo border-box, thêm padding 16px, viền trái 3px liền màu #6b9e3e và margin phía trên 12px.",
+    "validationRules": [
+      { "selector": ".root-box", "property": "box-sizing", "expected": "border-box" },
+      { "selector": ".root-box", "property": "padding", "expected": "16px" },
+      { "selector": ".root-box", "property": "border-left-style", "expected": "solid" },
+      { "selector": ".root-box", "property": "margin-top", "expected": "12px" }
+    ],
+    "hints": [
+      "Các thay đổi đều thuộc hộp .root-box.",
+      "Dùng box-sizing để đổi cách tính kích thước; padding ở trong và margin ở ngoài border.",
+      "Đặt box-sizing: border-box, padding: 16px, border-left: 3px solid #6b9e3e và margin-top: 12px."
+    ],
+    "solutionCss": ".root-box {\n  width: 260px;\n  box-sizing: border-box;\n  padding: 16px;\n  border-left: 3px solid #6b9e3e;\n  margin-top: 12px;\n}\n",
+    "plantReward": "Nghệ đen"
+  },
+  {
+    "id": "chap2-debug-overflow-collapse",
+    "chapterId": 2,
+    "chapter": "Chương 2: Đất Mùn & Rễ Cây - Box Model & Đơn vị",
+    "chapterLevel": "Cơ bản",
+    "chapterSummary": "Đất Mùn & Rễ Cây giúp người học kiểm soát màu sắc, kích thước và mô hình hộp.",
+    "title": "[Debug] Xử lý tràn hộp & sập lề (Margin Collapse)",
+    "summary": "Ngăn hộp con tràn khỏi luống và giữ lề trên bên trong vùng chứa.",
+    "duration": "20 phút",
+    "exp": 160,
+    "plantId": "sam-ngoc-linh",
+    "plantDescription": "Sâm Ngọc Linh là loài cây dược liệu quý của vùng núi Ngọc Linh, cần sinh trưởng trong môi trường rừng mát.",
+    "theoryHtml": "<p>Khi hộp dùng <code>content-box</code>, padding và border làm kích thước thực lớn hơn width. Ngoài ra, margin trên của phần tử con đầu tiên có thể gộp ra ngoài phần tử cha. <code>box-sizing: border-box</code> và <code>display: flow-root</code> lần lượt xử lý hai vấn đề này.</p><pre><code>.bed { display: flow-root; }\n.card { box-sizing: border-box; }</code></pre>",
+    "starterHtml": "<section class=\"soil-bed\"><article class=\"soil-card\"><h2>Chồi sâm</h2><p>Chiếc hộp đang tràn và lề bị gộp.</p></article></section>",
+    "starterCss": ".soil-bed {\n  width: 260px;\n  background-color: #e8efe5;\n}\n.soil-card {\n  width: 260px;\n  margin-top: 24px;\n  padding: 20px;\n  border: 4px solid #2c4c3b;\n}\n",
+    "type": "debug",
+    "challengeText": "Sửa cả hai lỗi: .soil-card phải nằm gọn trong luống rộng 260px, và margin-top của con không được sập ra ngoài .soil-bed.",
+    "validationRules": [
+      { "selector": ".soil-card", "property": "box-sizing", "expected": "border-box" },
+      { "selector": ".soil-bed", "property": "display", "expected": "flow-root" }
+    ],
+    "hints": [
+      "Tách hai triệu chứng: kích thước thực vượt width và margin của con thoát khỏi cha.",
+      "Dùng border-box cho thẻ, còn flow-root tạo formatting context mới cho luống.",
+      "Đặt box-sizing: border-box trên .soil-card và display: flow-root trên .soil-bed."
+    ],
+    "solutionCss": ".soil-bed {\n  width: 260px;\n  background-color: #e8efe5;\n  display: flow-root;\n}\n.soil-card {\n  width: 260px;\n  margin-top: 24px;\n  padding: 20px;\n  border: 4px solid #2c4c3b;\n  box-sizing: border-box;\n}\n",
+    "plantReward": "Sâm Ngọc Linh"
+  },
+  {
+    "id": "chap3-system-fonts",
+    "chapterId": 3,
+    "chapter": "Chương 3: Suối Nguồn Văn Bản - Typography & Nền",
+    "chapterLevel": "Cơ bản",
+    "chapterSummary": "Suối Nguồn Văn Bản phát triển kỹ năng chữ, xử lý nội dung và tạo nền thị giác.",
+    "title": "Phông chữ hệ thống & Nhúng Font",
+    "summary": "Chọn phông chữ dự phòng hợp lý và định hình cấp bậc tiêu đề trong giao diện.",
+    "duration": "15 phút",
+    "exp": 110,
     "plantId": "sen-hong",
-    "plantDescription": "Sen hồng nở giữa những vùng đầm lầy Đồng Tháp Mười, nơi lá sen nổi trên mặt nước."
+    "plantDescription": "Sen hồng nở giữa những vùng đầm lầy Đồng Tháp Mười, nơi lá sen nổi trên mặt nước.",
+    "theoryHtml": "<p>Font stack liệt kê nhiều phông chữ để trình duyệt lần lượt tìm lựa chọn khả dụng. Phông hệ thống tải nhanh và hòa hợp với thiết bị; <code>@font-face</code> có thể khai báo tệp font tự lưu trữ khi dự án có quyền sử dụng tệp đó.</p><pre><code>.title {\n  font-family: system-ui, sans-serif;\n  font-weight: 700;\n}</code></pre>",
+    "starterHtml": "<article class=\"font-card\"><h2 class=\"font-title\">Nhật ký hồ sen</h2><p>Ghi lại sắc màu của buổi sớm.</p></article>",
+    "starterCss": ".font-card {\n  padding: 16px;\n}\n",
+    "challengeText": "Đặt .font-title dùng font stack Georgia, serif, cỡ chữ 1.75rem và độ đậm 700 để tạo tiêu đề có cá tính.",
+    "validationRules": [
+      { "selector": ".font-title", "property": "font-size", "expected": "1.75rem" },
+      { "selector": ".font-title", "property": "font-weight", "expected": "700" }
+    ],
+    "hints": [
+      "Tạo quy tắc riêng cho .font-title để không đổi phông của toàn trang.",
+      "font-family nhận danh sách dự phòng; font-size và font-weight thiết lập cấp bậc chữ.",
+      "Đặt font-family: Georgia, serif; font-size: 1.75rem; font-weight: 700 trên .font-title."
+    ],
+    "solutionCss": ".font-card {\n  padding: 16px;\n}\n.font-title {\n  font-family: Georgia, serif;\n  font-size: 1.75rem;\n  font-weight: 700;\n}\n",
+    "plantReward": "Sen hồng Đồng Tháp Mười"
   },
   {
-    "id": "chap2-css-grid",
-    "chapter": "Chương 2 - Tầng Tán Lá (CSS Trung cấp)",
-    "title": "Bố cục CSS Grid",
-    "theoryHtml": "<p>CSS Grid tạo bố cục theo hàng và cột. Khai báo <code>display: grid</code> trên phần tử cha rồi xác định cột bằng <code>grid-template-columns</code>; hàm <code>repeat()</code> giúp viết gọn các cột lặp lại.</p><pre><code>.canopy-grid {\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n  gap: 16px;\n}</code></pre>",
-    "starterHtml": "<div class=\"canopy-grid\"><div class=\"grid-cell\">Nắng</div><div class=\"grid-cell\">Mưa</div><div class=\"grid-cell\">Gió</div></div>",
-    "starterCss": ".canopy-grid {\n  gap: 16px;\n}\n.grid-cell {\n  padding: 20px;\n}\n",
-    "challengeText": "Tạo lưới cho .canopy-grid với ba cột có chiều rộng bằng nhau bằng repeat(3, 1fr), đồng thời giữ khoảng cách giữa các ô là 16px.",
-    "hints": [
-      "Bật Grid trên vùng chứa .canopy-grid, không phải trên từng ô.",
-      "Khai báo ba cột bằng hàm repeat với mỗi cột nhận một phần không gian.",
-      "Dùng display: grid và grid-template-columns: repeat(3, 1fr); giữ gap: 16px."
-    ],
-    "solutionCss": ".canopy-grid {\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n  gap: 16px;\n}\n.grid-cell {\n  padding: 20px;\n}\n",
+    "id": "chap3-type-rhythm",
+    "chapterId": 3,
+    "chapter": "Chương 3: Suối Nguồn Văn Bản - Typography & Nền",
+    "chapterLevel": "Cơ bản",
+    "chapterSummary": "Suối Nguồn Văn Bản phát triển kỹ năng chữ, xử lý nội dung và tạo nền thị giác.",
+    "title": "Nhịp điệu chữ (line-height, letter-spacing, text-align)",
+    "summary": "Tạo nhịp đọc dễ chịu bằng khoảng cách dòng, khoảng cách ký tự và căn chữ.",
+    "duration": "14 phút",
+    "exp": 110,
+    "plantId": "sung-nuoc",
+    "plantDescription": "Súng nước nở trên mặt ao tĩnh lặng với lá tròn nổi và hoa nhiều màu.",
+    "theoryHtml": "<p><code>line-height</code> điều chỉnh khoảng cách giữa các dòng, <code>letter-spacing</code> thay đổi độ thoáng của ký tự và <code>text-align</code> căn nội dung theo chiều ngang. Các giá trị vừa phải giúp đoạn văn dễ đọc.</p><pre><code>.journal {\n  line-height: 1.6;\n  letter-spacing: 0.04em;\n  text-align: center;\n}</code></pre>",
+    "starterHtml": "<p class=\"rhythm-text\">Dòng chữ trôi êm như mặt nước dưới tán cây.</p>",
+    "starterCss": ".rhythm-text {\n  max-width: 360px;\n}\n",
+    "challengeText": "Đặt line-height: 1.6, letter-spacing: 0.04em và text-align: center cho .rhythm-text.",
     "validationRules": [
-      { "selector": ".canopy-grid", "property": "display", "expected": "grid" },
-      { "selector": ".canopy-grid", "property": "grid-template-columns", "expected": "repeat(3, 1fr)" },
-      { "selector": ".canopy-grid", "property": "gap", "expected": "16px" }
+      { "selector": ".rhythm-text", "property": "line-height", "expected": "1.6" },
+      { "selector": ".rhythm-text", "property": "letter-spacing", "expected": "0.04em" },
+      { "selector": ".rhythm-text", "property": "text-align", "expected": "center" }
     ],
-    "plantReward": "Khóm Tre Ngà",
-    "plantId": "tre-nga",
-    "plantDescription": "Tre Ngà nổi bật với thân vàng xanh phân đốt, tạo thành bụi tre thanh mảnh ở miền nhiệt đới."
+    "hints": [
+      "Cả ba thuộc tính đều tác động trực tiếp lên đoạn văn .rhythm-text.",
+      "line-height có thể là số không đơn vị; letter-spacing nhận một độ dài; text-align nhận center.",
+      "Thêm line-height: 1.6, letter-spacing: 0.04em và text-align: center."
+    ],
+    "solutionCss": ".rhythm-text {\n  max-width: 360px;\n  line-height: 1.6;\n  letter-spacing: 0.04em;\n  text-align: center;\n}\n",
+    "plantReward": "Súng nước"
   },
   {
-    "id": "chap2-positioning",
-    "chapter": "Chương 2 - Tầng Tán Lá (CSS Trung cấp)",
-    "title": "Định vị phần tử",
-    "theoryHtml": "<p><code>relative</code> dịch phần tử từ vị trí ban đầu mà vẫn giữ chỗ trong bố cục. <code>absolute</code> định vị theo tổ tiên đã được định vị gần nhất; <code>fixed</code> bám theo cửa sổ trình duyệt, còn <code>sticky</code> chuyển từ tương đối sang cố định khi cuộn đến ngưỡng.</p><pre><code>.tree-card {\n  position: relative;\n}\n.badge {\n  position: absolute;\n  top: 8px;\n  right: 8px;\n}</code></pre>",
-    "starterHtml": "<article class=\"tree-card\"><h2>Cây cổ thụ</h2><span class=\"badge\">Mới</span></article>",
-    "starterCss": ".tree-card {\n  padding: 24px;\n}\n",
-    "challengeText": "Đặt .tree-card làm ngữ cảnh định vị tương đối. Định vị .badge tuyệt đối ở góc trên bên phải, cách mỗi cạnh 8px.",
-    "hints": [
-      "Phần tử chứa cần tạo ngữ cảnh định vị trước khi đặt nhãn.",
-      "Đặt .tree-card là relative và .badge là absolute.",
-      "Dùng position: relative trên .tree-card; đặt position: absolute, top: 8px, right: 8px trên .badge."
-    ],
-    "solutionCss": ".tree-card {\n  padding: 24px;\n  position: relative;\n}\n.badge {\n  position: absolute;\n  top: 8px;\n  right: 8px;\n}\n",
+    "id": "chap3-text-overflow",
+    "chapterId": 3,
+    "chapter": "Chương 3: Suối Nguồn Văn Bản - Typography & Nền",
+    "chapterLevel": "Cơ bản",
+    "chapterSummary": "Suối Nguồn Văn Bản phát triển kỹ năng chữ, xử lý nội dung và tạo nền thị giác.",
+    "title": "Xử lý tràn văn bản (ellipsis, line-clamp, word-break)",
+    "summary": "Giữ nhãn gọn, giới hạn đoạn nhiều dòng và xử lý từ dài trong khung hẹp.",
+    "duration": "18 phút",
+    "exp": 130,
+    "plantId": "thuy-truc",
+    "plantDescription": "Thủy trúc là cây thân mảnh ưa ẩm, thường được trồng ven hồ và trong các khu vườn nước.",
+    "theoryHtml": "<p><code>text-overflow: ellipsis</code> hiển thị dấu ba chấm khi một dòng bị cắt, thường đi kèm <code>white-space: nowrap</code> và <code>overflow: hidden</code>. <code>-webkit-line-clamp</code> giới hạn số dòng; <code>word-break</code> điều khiển cách ngắt từ dài.</p><pre><code>.label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }\n.summary { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }</code></pre>",
+    "starterHtml": "<section class=\"overflow-demo\"><p class=\"single-line\">Lối mòn dẫn sâu vào khu rừng xanh mát</p><p class=\"clamped-copy\">Đây là đoạn ghi chép dài về khu vườn. Nội dung được giới hạn để giữ thẻ gọn gàng khi hiển thị nhiều dòng văn bản.</p><p class=\"long-word\">SieuDaiKhongCoKhoangTrangDeKiemTra</p></section>",
+    "starterCss": ".overflow-demo {\n  width: 240px;\n}\n",
+    "challengeText": "Tạo dấu ba chấm cho .single-line bằng cách ẩn phần tràn và giữ một dòng; giới hạn .clamped-copy còn 2 dòng; dùng word-break: break-all cho .long-word.",
     "validationRules": [
-      { "selector": ".tree-card", "property": "position", "expected": "relative" },
-      { "selector": ".badge", "property": "position", "expected": "absolute" },
-      { "selector": ".badge", "property": "top", "expected": "8px" },
-      { "selector": ".badge", "property": "right", "expected": "8px" }
+      { "selector": ".single-line", "property": "text-overflow", "expected": "ellipsis" },
+      { "selector": ".single-line", "property": "white-space", "expected": "nowrap" },
+      { "selector": ".clamped-copy", "property": "-webkit-line-clamp", "expected": "2" },
+      { "selector": ".long-word", "property": "word-break", "expected": "break-all" }
     ],
-    "plantReward": "Cây Trà Shan Tuyết cổ thụ",
-    "plantId": "tra-shan",
-    "plantDescription": "Những cây trà Shan Tuyết cổ thụ vùng núi phía Bắc có búp non phủ lớp lông trắng như tuyết."
+    "hints": [
+      "Dấu ba chấm cần ba thuộc tính phối hợp; giới hạn dòng cần thiết lập cách hiển thị hộp.",
+      "Dùng text-overflow, white-space và overflow cho nhãn; dùng display: -webkit-box cùng -webkit-line-clamp cho đoạn dài.",
+      "Đặt ellipsis, nowrap, hidden; đặt line-clamp bằng 2 và word-break: break-all."
+    ],
+    "solutionCss": ".overflow-demo {\n  width: 240px;\n}\n.single-line {\n  white-space: nowrap;\n  overflow: hidden;\n  text-overflow: ellipsis;\n}\n.clamped-copy {\n  display: -webkit-box;\n  -webkit-box-orient: vertical;\n  -webkit-line-clamp: 2;\n  overflow: hidden;\n}\n.long-word {\n  word-break: break-all;\n}\n",
+    "plantReward": "Thủy trúc"
   },
   {
-    "id": "chap2-pseudo",
-    "chapter": "Chương 2 - Tầng Tán Lá (CSS Trung cấp)",
-    "title": "Pseudo-classes và pseudo-elements",
-    "theoryHtml": "<p>Pseudo-class chọn trạng thái của phần tử, chẳng hạn <code>:hover</code> khi rê chuột. Pseudo-element tạo kiểu cho một phần của phần tử hoặc thêm nội dung trang trí, như <code>::before</code>.</p><pre><code>.trail-link:hover {\n  color: darkgreen;\n}\n.trail-link::before {\n  content: \"→ \";\n}</code></pre>",
-    "starterHtml": "<a class=\"trail-link\" href=\"#forest\">Lối mòn trong rừng</a>",
-    "starterCss": ".trail-link {\n  color: #2e7d32;\n}\n",
-    "challengeText": "Dùng :hover để đổi màu chữ .trail-link thành #1b5e20. Dùng ::before để thêm ký hiệu mũi tên \"→ \" trước liên kết.",
-    "hints": [
-      "Hiệu ứng màu cần trạng thái hover; mũi tên được thêm bằng pseudo-element.",
-      "Viết .trail-link:hover cho màu chữ và .trail-link::before cho thuộc tính content.",
-      "Đặt color: #1b5e20 khi hover và content: \"→ \" trên ::before."
-    ],
-    "solutionCss": ".trail-link {\n  color: #2e7d32;\n}\n.trail-link:hover {\n  color: #1b5e20;\n}\n.trail-link::before {\n  content: \"→ \";\n}\n",
-    "validationRules": [
-      { "selector": ".trail-link:hover", "property": "color", "expected": "rgb(27, 94, 32)" },
-      { "selector": ".trail-link::before", "property": "content", "expected": "\"→ \"" }
-    ],
-    "plantReward": "Cành Hoa Ban Tây Bắc",
+    "id": "chap3-gradients",
+    "chapterId": 3,
+    "chapter": "Chương 3: Suối Nguồn Văn Bản - Typography & Nền",
+    "chapterLevel": "Cơ bản",
+    "chapterSummary": "Suối Nguồn Văn Bản phát triển kỹ năng chữ, xử lý nội dung và tạo nền thị giác.",
+    "title": "Nghệ thuật Background & Gradients (linear, radial, conic)",
+    "summary": "Tạo chiều sâu cho bề mặt bằng ba kiểu chuyển sắc phổ biến trong CSS.",
+    "duration": "17 phút",
+    "exp": 130,
     "plantId": "hoa-ban",
-    "plantDescription": "Hoa ban nở thành chùm trắng tím vào mùa xuân và gắn liền với cảnh sắc núi rừng Tây Bắc."
-  },
-  {
-    "id": "chap2-debug-flex-axis",
-    "chapter": "Chương 2 - Tầng Tán Lá (CSS Trung cấp)",
-    "type": "debug",
-    "title": "Bác Sĩ Rừng Xanh: Lối Đi Sai Trục",
-    "theoryHtml": "<p>Với <code>flex-direction: row</code>, trục chính chạy ngang và trục phụ chạy dọc. <code>justify-content</code> phân bố phần tử trên trục chính, còn <code>align-items</code> căn chỉnh trên trục phụ.</p><pre><code>.clinic-row {\n  flex-direction: row;\n  justify-content: space-between;\n  align-items: center;\n}</code></pre>",
-    "starterHtml": "<div class=\"clinic-row\"><span class=\"rescue-leaf\">Lá thứ nhất</span><span class=\"rescue-leaf\">Lá thứ hai</span><span class=\"rescue-leaf\">Lá thứ ba</span></div>",
-    "starterCss": ".clinic-row {\n  display: flex;\n  flex-direction: column;\n  justify-content: center;\n  align-items: flex-start;\n  gap: 12px;\n}\n.rescue-leaf {\n  padding: 10px 14px;\n  border: 1px solid #6b9e3e;\n}\n",
-    "challengeText": "Khôi phục lối đi thành một hàng ngang, giãn đều ba chiếc lá theo trục chính và căn giữa chúng theo trục phụ.",
+    "plantDescription": "Hoa ban nở thành chùm trắng tím vào mùa xuân và gắn liền với cảnh sắc núi rừng Tây Bắc.",
+    "theoryHtml": "<p><code>linear-gradient()</code> chuyển màu theo đường thẳng, <code>radial-gradient()</code> tỏa từ một điểm hoặc vùng tròn, còn <code>conic-gradient()</code> xoay màu quanh tâm. Các gradient là giá trị của <code>background-image</code> và có thể xếp lớp với ảnh nền.</p><pre><code>.dawn { background-image: linear-gradient(90deg, #e8efe5, #6b9e3e); }\n.glow { background-image: radial-gradient(circle, #fcfdfb, #3e7b56); }</code></pre>",
+    "starterHtml": "<div class=\"gradient-garden\"><div class=\"linear-tile\">Linear</div><div class=\"radial-tile\">Radial</div><div class=\"conic-tile\">Conic</div></div>",
+    "starterCss": ".gradient-garden {\n  display: grid;\n  gap: 8px;\n}\n.gradient-garden div {\n  min-height: 48px;\n}\n",
+    "challengeText": "Tạo nền linear-gradient(90deg, #e8efe5, #6b9e3e), radial-gradient(circle, #fcfdfb, #3e7b56) và conic-gradient(from 180deg, #e8efe5, #6b9e3e) cho ba ô tương ứng.",
     "validationRules": [
-      { "selector": ".clinic-row", "property": "display", "expected": "flex" },
-      { "selector": ".clinic-row", "property": "flex-direction", "expected": "row" },
-      { "selector": ".clinic-row", "property": "justify-content", "expected": "space-between" },
-      { "selector": ".clinic-row", "property": "align-items", "expected": "center" }
+      { "selector": ".linear-tile", "property": "background-image", "expected": "linear-gradient(90deg, #e8efe5, #6b9e3e)" },
+      { "selector": ".radial-tile", "property": "background-image", "expected": "radial-gradient(circle, #fcfdfb, #3e7b56)" },
+      { "selector": ".conic-tile", "property": "background-image", "expected": "conic-gradient(from 180deg, #e8efe5, #6b9e3e)" }
     ],
     "hints": [
-      "Bắt đầu bằng việc xác định trục chính sau khi chọn hướng Flexbox.",
-      "Các lá cần nằm ngang nên dùng row; hãy dùng justify-content để phân bố ngang và align-items để căn dọc.",
-      "Đặt flex-direction: row, justify-content: space-between và align-items: center trên .clinic-row."
+      "Mỗi loại gradient là một ảnh nền riêng của từng ô.",
+      "linear nhận hướng, radial nhận hình dạng và conic có thể nhận góc bắt đầu.",
+      "Đặt background-image cho .linear-tile, .radial-tile và .conic-tile theo đúng ba giá trị trong đề."
     ],
-    "solutionCss": ".clinic-row {\n  display: flex;\n  flex-direction: row;\n  justify-content: space-between;\n  align-items: center;\n  gap: 12px;\n}\n.rescue-leaf {\n  padding: 10px 14px;\n  border: 1px solid #6b9e3e;\n}\n"
+    "solutionCss": ".gradient-garden {\n  display: grid;\n  gap: 8px;\n}\n.gradient-garden div {\n  min-height: 48px;\n}\n.linear-tile {\n  background-image: linear-gradient(90deg, #e8efe5, #6b9e3e);\n}\n.radial-tile {\n  background-image: radial-gradient(circle, #fcfdfb, #3e7b56);\n}\n.conic-tile {\n  background-image: conic-gradient(from 180deg, #e8efe5, #6b9e3e);\n}\n",
+    "plantReward": "Hoa Ban Tây Bắc"
   },
   {
-    "id": "chap2-responsive",
-    "chapter": "Chương 2 - Tầng Tán Lá (CSS Trung cấp)",
-    "title": "Responsive và Media Queries",
-    "theoryHtml": "<p>Thiết kế responsive giúp giao diện thích nghi với nhiều kích thước màn hình. Media query áp dụng quy tắc khi điều kiện đúng; ví dụ <code>max-width: 600px</code> nhắm đến cửa sổ có chiều rộng tối đa 600px.</p><pre><code>.forest-layout {\n  display: grid;\n  grid-template-columns: 1fr 1fr;\n}\n@media (max-width: 600px) {\n  .forest-layout {\n    grid-template-columns: 1fr;\n  }\n}</code></pre>",
-    "starterHtml": "<div class=\"forest-layout\"><article class=\"forest-panel\">Thảm cây</article><article class=\"forest-panel\">Tán cây</article></div>",
-    "starterCss": ".forest-layout {\n  display: grid;\n  gap: 16px;\n}\n",
-    "challengeText": "Tạo hai cột bằng nhau cho .forest-layout trên màn hình rộng. Trong media query max-width: 600px, chuyển bố cục thành một cột.",
-    "hints": [
-      "Bố cục mặc định dùng hai cột; chỉ thay đổi số cột trong media query.",
-      "Thêm grid-template-columns: 1fr 1fr cho .forest-layout, rồi ghi đè bên trong @media (max-width: 600px).",
-      "Ở màn hình nhỏ dùng grid-template-columns: 1fr; giữ nguyên display: grid."
-    ],
-    "solutionCss": ".forest-layout {\n  display: grid;\n  grid-template-columns: 1fr 1fr;\n  gap: 16px;\n}\n@media (max-width: 600px) {\n  .forest-layout {\n    grid-template-columns: 1fr;\n  }\n}\n",
-    "isCapstone": true,
+    "id": "chap3-capstone-magazine",
+    "chapterId": 3,
+    "chapter": "Chương 3: Suối Nguồn Văn Bản - Typography & Nền",
+    "chapterLevel": "Cơ bản",
+    "chapterSummary": "Suối Nguồn Văn Bản phát triển kỹ năng chữ, xử lý nội dung và tạo nền thị giác.",
+    "title": "[Capstone] Thiết kế trang bìa tạp chí thực vật",
+    "summary": "Kết hợp nhịp điệu chữ và gradient để tạo một trang bìa tạp chí cân đối.",
+    "duration": "25 phút",
+    "exp": 200,
+    "plantId": "do-quyen",
+    "plantDescription": "Đỗ quyên rừng nở rực rỡ ở nhiều vùng núi cao mát mẻ của Việt Nam.",
+    "theoryHtml": "<p>Trang bìa cần có thứ bậc thị giác rõ: tiêu đề lớn, dòng dẫn dễ đọc và hình nền tạo cảm xúc. Hãy kết hợp <code>display: grid</code>, khoảng cách chữ phù hợp và gradient để đặt chữ trên nền mà vẫn giữ tương phản.</p><pre><code>.cover { display: grid; place-items: center; }\n.cover-art { background-image: radial-gradient(circle, #fcfdfb, #6b9e3e); }</code></pre>",
+    "starterHtml": "<article class=\"cover\"><div class=\"cover-art\"><span class=\"cover-kicker\">Tạp chí Khu Rừng</span><h1 class=\"cover-title\">Những mùa lá</h1><p class=\"cover-subtitle\">Chuyện kể từ tầng tán xanh</p></div></article>",
+    "starterCss": ".cover {\n  min-height: 360px;\n  padding: 24px;\n}\n.cover-art {\n  padding: 28px;\n  color: #2c4c3b;\n}\n",
+    "challengeText": "Thiết kế bìa bằng cách căn giữa nội dung .cover theo lưới, tạo gradient radial cho .cover-art, đặt tiêu đề 2.5rem và làm dòng dẫn thoáng với line-height: 1.6.",
     "validationRules": [
-      { "selector": ".forest-layout", "property": "grid-template-columns", "expected": "1fr 1fr" },
-      { "selector": ".forest-layout", "property": "grid-template-columns", "expected": "1fr", "media": "(max-width: 600px)" }
+      { "selector": ".cover", "property": "display", "expected": "grid" },
+      { "selector": ".cover", "property": "place-items", "expected": "center" },
+      { "selector": ".cover-art", "property": "background-image", "expected": "radial-gradient(circle at top, #fcfdfb, #6b9e3e)" },
+      { "selector": ".cover-title", "property": "font-size", "expected": "2.5rem" },
+      { "selector": ".cover-subtitle", "property": "line-height", "expected": "1.6" }
     ],
-    "plantReward": "Nhánh Mai Vàng Yên Tử",
+    "hints": [
+      "Dùng grid trên lớp bìa để căn nội dung; lớp nghệ thuật nhận gradient và các quy tắc chữ.",
+      "place-items căn theo cả hai trục; radial-gradient có thể bắt đầu tại top.",
+      "Đặt place-items: center, gradient radial, font-size: 2.5rem và line-height: 1.6 theo đề."
+    ],
+    "solutionCss": ".cover {\n  min-height: 360px;\n  padding: 24px;\n  display: grid;\n  place-items: center;\n}\n.cover-art {\n  padding: 28px;\n  color: #2c4c3b;\n  background-image: radial-gradient(circle at top, #fcfdfb, #6b9e3e);\n}\n.cover-title {\n  font-size: 2.5rem;\n}\n.cover-subtitle {\n  line-height: 1.6;\n}\n",
+    "plantReward": "Đỗ quyên rừng",
+    "isCapstone": true
+  },
+  {
+    "id": "chap4-flex-axes",
+    "chapterId": 4,
+    "chapter": "Chương 4: Rừng Tre Thẳng Tắp - Flexbox Toàn Tập",
+    "chapterLevel": "Trung cấp",
+    "chapterSummary": "Rừng Tre Thẳng Tắp hướng dẫn xây dựng bố cục một chiều linh hoạt bằng Flexbox.",
+    "title": "Trục chính/phụ & display: flex",
+    "summary": "Khởi tạo Flexbox và xác định hướng của trục chính cùng trục phụ.",
+    "duration": "15 phút",
+    "exp": 110,
+    "plantId": "tre-nga",
+    "plantDescription": "Tre Ngà nổi bật với thân vàng xanh phân đốt, tạo thành bụi tre thanh mảnh ở miền nhiệt đới.",
+    "theoryHtml": "<p>Khi đặt <code>display: flex</code> trên phần tử cha, các con trực tiếp trở thành flex items. Mặc định, <code>flex-direction: row</code> đặt trục chính theo chiều ngang; trục phụ vuông góc với nó. Đổi sang column sẽ đảo hướng hai trục.</p><pre><code>.bamboo-row {\n  display: flex;\n  flex-direction: row;\n}</code></pre>",
+    "starterHtml": "<div class=\"bamboo-row\"><span class=\"bamboo-leaf\">Lá 1</span><span class=\"bamboo-leaf\">Lá 2</span><span class=\"bamboo-leaf\">Lá 3</span></div>",
+    "starterCss": ".bamboo-row {\n  gap: 12px;\n}\n.bamboo-leaf {\n  padding: 12px;\n}\n",
+    "challengeText": "Bật Flexbox trên .bamboo-row và đặt hướng row để ba chiếc lá xếp theo trục chính nằm ngang.",
+    "validationRules": [
+      { "selector": ".bamboo-row", "property": "display", "expected": "flex" },
+      { "selector": ".bamboo-row", "property": "flex-direction", "expected": "row" }
+    ],
+    "hints": [
+      "Bố cục được bật ở phần tử cha, không phải từng lá.",
+      "display xác định mô hình; flex-direction xác định hướng trục chính.",
+      "Đặt display: flex và flex-direction: row trên .bamboo-row."
+    ],
+    "solutionCss": ".bamboo-row {\n  display: flex;\n  flex-direction: row;\n  gap: 12px;\n}\n.bamboo-leaf {\n  padding: 12px;\n}\n",
+    "plantReward": "Tre Ngà"
+  },
+  {
+    "id": "chap4-flex-alignment",
+    "chapterId": 4,
+    "chapter": "Chương 4: Rừng Tre Thẳng Tắp - Flexbox Toàn Tập",
+    "chapterLevel": "Trung cấp",
+    "chapterSummary": "Rừng Tre Thẳng Tắp hướng dẫn xây dựng bố cục một chiều linh hoạt bằng Flexbox.",
+    "title": "Căn chỉnh & Khoảng cách (justify-content, align-items, gap)",
+    "summary": "Phân bố các flex item trên trục chính và căn chúng theo trục phụ.",
+    "duration": "16 phút",
+    "exp": 120,
+    "plantId": "truc-quan-tu",
+    "plantDescription": "Trúc quân tử có thân thẳng và tán lá thanh mảnh, thường tạo thành bụi xanh gọn gàng.",
+    "theoryHtml": "<p><code>justify-content</code> phân bố flex items dọc trục chính; <code>align-items</code> căn chúng trên trục phụ. Thuộc tính <code>gap</code> tạo khoảng cách đồng đều mà không cần thêm margin cho từng item.</p><pre><code>.trail-tools {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  gap: 16px;\n}</code></pre>",
+    "starterHtml": "<div class=\"trail-tools\"><button>La bàn</button><button>Bản đồ</button><button>Ống nhòm</button></div>",
+    "starterCss": ".trail-tools {\n  display: flex;\n}\n.trail-tools button {\n  padding: 10px;\n}\n",
+    "challengeText": "Dàn đều ba nút bằng space-between, căn giữa theo trục phụ và tạo gap 16px trên .trail-tools.",
+    "validationRules": [
+      { "selector": ".trail-tools", "property": "justify-content", "expected": "space-between" },
+      { "selector": ".trail-tools", "property": "align-items", "expected": "center" },
+      { "selector": ".trail-tools", "property": "gap", "expected": "16px" }
+    ],
+    "hints": [
+      "Cả ba thuộc tính căn chỉnh nằm trên container flex.",
+      "space-between xử lý trục chính, center căn trục phụ và gap tạo khoảng hở.",
+      "Thêm justify-content: space-between, align-items: center và gap: 16px."
+    ],
+    "solutionCss": ".trail-tools {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  gap: 16px;\n}\n.trail-tools button {\n  padding: 10px;\n}\n",
+    "plantReward": "Trúc quân tử"
+  },
+  {
+    "id": "chap4-flex-wrap-direction",
+    "chapterId": 4,
+    "chapter": "Chương 4: Rừng Tre Thẳng Tắp - Flexbox Toàn Tập",
+    "chapterLevel": "Trung cấp",
+    "chapterSummary": "Rừng Tre Thẳng Tắp hướng dẫn xây dựng bố cục một chiều linh hoạt bằng Flexbox.",
+    "title": "Xuống dòng & Đảo chiều (flex-wrap, flex-direction, align-content)",
+    "summary": "Cho các flex item xuống dòng, đảo hướng hàng và phân bố nhiều hàng.",
+    "duration": "17 phút",
+    "exp": 130,
+    "plantId": "vau-dang",
+    "plantDescription": "Vầu đắng là loài tre rừng mọc thành bụi, góp phần tạo tầng cây đặc trưng ở miền núi.",
+    "theoryHtml": "<p><code>flex-wrap: wrap</code> cho phép item chuyển sang hàng mới khi thiếu chỗ. <code>flex-direction: row-reverse</code> đảo thứ tự hiển thị theo trục ngang, còn <code>align-content</code> phân bố các hàng khi container có nhiều dòng.</p><pre><code>.seed-row {\n  display: flex;\n  flex-wrap: wrap;\n  flex-direction: row-reverse;\n  align-content: space-between;\n}</code></pre>",
+    "starterHtml": "<div class=\"seed-row\"><span>Hạt 1</span><span>Hạt 2</span><span>Hạt 3</span><span>Hạt 4</span></div>",
+    "starterCss": ".seed-row {\n  display: flex;\n  min-height: 180px;\n  gap: 12px;\n}\n.seed-row span {\n  width: 45%;\n  padding: 12px;\n}\n",
+    "challengeText": "Cho .seed-row xuống dòng, đảo chiều hàng bằng row-reverse và phân bố các hàng bằng align-content: space-between.",
+    "validationRules": [
+      { "selector": ".seed-row", "property": "flex-wrap", "expected": "wrap" },
+      { "selector": ".seed-row", "property": "flex-direction", "expected": "row-reverse" },
+      { "selector": ".seed-row", "property": "align-content", "expected": "space-between" }
+    ],
+    "hints": [
+      "Các thuộc tính này tác động lên container flex.",
+      "Dùng wrap để tạo nhiều hàng; row-reverse đảo hướng; align-content căn các hàng.",
+      "Đặt flex-wrap: wrap, flex-direction: row-reverse và align-content: space-between."
+    ],
+    "solutionCss": ".seed-row {\n  display: flex;\n  min-height: 180px;\n  gap: 12px;\n  flex-wrap: wrap;\n  flex-direction: row-reverse;\n  align-content: space-between;\n}\n.seed-row span {\n  width: 45%;\n  padding: 12px;\n}\n",
+    "plantReward": "Vầu đắng"
+  },
+  {
+    "id": "chap4-flex-sizing",
+    "chapterId": 4,
+    "chapter": "Chương 4: Rừng Tre Thẳng Tắp - Flexbox Toàn Tập",
+    "chapterLevel": "Trung cấp",
+    "chapterSummary": "Rừng Tre Thẳng Tắp hướng dẫn xây dựng bố cục một chiều linh hoạt bằng Flexbox.",
+    "title": "Kiểm soát co giãn (flex-grow, flex-shrink, flex-basis, order)",
+    "summary": "Điều chỉnh phần không gian mỗi thẻ nhận và thứ tự hiển thị của item.",
+    "duration": "18 phút",
+    "exp": 140,
     "plantId": "mai-vang",
-    "plantDescription": "Mai vàng Yên Tử bung sắc vàng rực rỡ vào mùa xuân trên vùng núi Đông Bắc."
-  },
-  {
-    "id": "chap3-variables",
-    "chapter": "Chương 3 - Tầng Vượt Tán (CSS Nâng cao)",
-    "title": "CSS Variables với Custom Properties",
-    "theoryHtml": "<p>Custom properties lưu giá trị CSS để tái sử dụng. Tên biến bắt đầu bằng hai dấu gạch ngang, thường được khai báo trong <code>:root</code>, rồi đọc bằng hàm <code>var()</code>.</p><pre><code>:root {\n  --forest-green: #2e7d32;\n}\n.plant-card {\n  color: var(--forest-green);\n}</code></pre>",
-    "starterHtml": "<article class=\"plant-card\"><h2>Mầm xanh</h2><p>Một màu dùng chung cho giao diện.</p></article>",
-    "starterCss": ":root {\n  --forest-green: #2e7d32;\n}\n",
-    "challengeText": "Khai báo biến --forest-accent với giá trị #2e7d32 trong :root và dùng biến đó làm màu chữ cho .plant-card.",
-    "hints": [
-      "Custom property cần được khai báo ở :root để dùng lại toàn trang.",
-      "Tên biến phải là --forest-accent; phần tử cần dùng biến là .plant-card.",
-      "Khai báo --forest-accent: #2e7d32 trong :root rồi dùng color: var(--forest-accent)."
-    ],
-    "solutionCss": ":root {\n  --forest-green: #2e7d32;\n  --forest-accent: #2e7d32;\n}\n.plant-card {\n  color: var(--forest-accent);\n}\n",
+    "plantDescription": "Mai vàng Yên Tử bung sắc vàng rực rỡ vào mùa xuân trên vùng núi Đông Bắc.",
+    "theoryHtml": "<p><code>flex-basis</code> đặt kích thước cơ sở, <code>flex-grow</code> chia phần không gian dư và <code>flex-shrink</code> quy định mức co khi thiếu chỗ. Thuộc tính <code>order</code> đổi thứ tự hiển thị mà không sửa HTML.</p><pre><code>.feature { flex: 2 1 120px; }\n.last { order: 2; }</code></pre>",
+    "starterHtml": "<div class=\"flex-catalog\"><article class=\"flex-card flex-feature\">Cây nổi bật</article><article class=\"flex-card\">Cây non</article><article class=\"flex-card flex-last\">Cây cuối</article></div>",
+    "starterCss": ".flex-catalog {\n  display: flex;\n  gap: 12px;\n}\n.flex-card {\n  padding: 16px;\n}\n",
+    "challengeText": "Đặt .flex-feature có grow 2, shrink 1 và basis 120px; giữ các thẻ thường grow 1; chuyển .flex-last xuống vị trí order 2.",
     "validationRules": [
-      { "selector": ":root", "property": "--forest-accent", "expected": "#2e7d32" },
-      { "selector": ".plant-card", "property": "color", "expected": "rgb(46, 125, 50)" }
+      { "selector": ".flex-feature", "property": "flex-grow", "expected": "2" },
+      { "selector": ".flex-feature", "property": "flex-shrink", "expected": "1" },
+      { "selector": ".flex-feature", "property": "flex-basis", "expected": "120px" },
+      { "selector": ".flex-card:not(.flex-feature)", "property": "flex-grow", "expected": "1" },
+      { "selector": ".flex-last", "property": "order", "expected": "2" }
     ],
-    "plantReward": "Cây Pơ Mu Hoàng Liên Sơn",
-    "plantId": "po-mu",
-    "plantDescription": "Pơ Mu là cây lá kim thơm của núi cao Việt Nam, thường mọc trong những khu rừng mát Hoàng Liên Sơn."
-  },
-  {
-    "id": "chap3-transitions-animations",
-    "chapter": "Chương 3 - Tầng Vượt Tán (CSS Nâng cao)",
-    "title": "Transitions và Keyframe Animations",
-    "theoryHtml": "<p>Transition làm thay đổi thuộc tính mượt mà trong một khoảng thời gian khi trạng thái đổi. Keyframe animation mô tả nhiều mốc chuyển động bằng <code>@keyframes</code> và được kích hoạt với thuộc tính <code>animation</code>.</p><pre><code>.firefly {\n  transition: transform 300ms ease;\n  animation: glow 2s infinite alternate;\n}\n@keyframes glow {\n  to { opacity: 0.4; }\n}</code></pre>",
-    "starterHtml": "<div class=\"firefly\" aria-label=\"Đom đóm\"></div>",
-    "starterCss": ".firefly {\n  width: 24px;\n  height: 24px;\n  border-radius: 50%;\n}\n",
-    "challengeText": "Thêm transition cho transform trong 300ms với kiểu ease. Tạo keyframes tên glow làm opacity giảm còn 0.4 ở cuối và cho .firefly chạy animation trong 2 giây, lặp vô hạn, alternate.",
     "hints": [
-      "Transition và animation là hai khai báo riêng trên .firefly.",
-      "Transition cần áp dụng cho transform; animation cần gọi keyframes tên glow.",
-      "Dùng transition: transform 300ms ease; animation: glow 2s infinite alternate; keyframes đặt opacity: 0.4 ở to."
+      "Các giá trị grow, shrink và basis áp dụng cho flex item, không phải container.",
+      "Có thể viết riêng từng thuộc tính hoặc dùng shorthand flex; order nằm trên item cần đổi vị trí.",
+      "Đặt flex: 2 1 120px trên .flex-feature, flex-grow: 1 trên thẻ thường và order: 2 trên .flex-last."
     ],
-    "solutionCss": ".firefly {\n  width: 24px;\n  height: 24px;\n  border-radius: 50%;\n  transition: transform 300ms ease;\n  animation: glow 2s infinite alternate;\n}\n@keyframes glow {\n  to {\n    opacity: 0.4;\n  }\n}\n",
-    "validationRules": [
-      { "selector": ".firefly", "property": "transition-duration", "expected": "0.3s" },
-      { "selector": ".firefly", "property": "animation-name", "expected": "glow" },
-      { "selector": ".firefly", "property": "animation-duration", "expected": "2s" },
-      { "selector": ".firefly", "property": "animation-iteration-count", "expected": "infinite" },
-      { "selector": ".firefly", "property": "animation-direction", "expected": "alternate" }
-    ],
-    "plantReward": "Cây Kim Giao Cát Bà",
-    "plantId": "kim-giao",
-    "plantDescription": "Kim giao là cây lá kim bản địa có tán xanh quanh năm, được ghi nhận trong các khu rừng Cát Bà."
+    "solutionCss": ".flex-catalog {\n  display: flex;\n  gap: 12px;\n}\n.flex-card {\n  padding: 16px;\n  flex-grow: 1;\n}\n.flex-feature {\n  flex: 2 1 120px;\n}\n.flex-last {\n  order: 2;\n}\n",
+    "plantReward": "Mai vàng Yên Tử"
   },
   {
-    "id": "chap3-bem",
-    "chapter": "Chương 3 - Tầng Vượt Tán (CSS Nâng cao)",
-    "title": "Kiến trúc BEM",
-    "theoryHtml": "<p>BEM là cách đặt tên lớp theo ba phần: Block là thành phần độc lập, Element là phần thuộc block và Modifier biểu thị biến thể. Quy ước thường dùng dạng <code>block__element--modifier</code>, giúp lớp rõ nghĩa và tránh phụ thuộc sâu vào cấu trúc HTML.</p><pre><code>.tree-card { }\n.tree-card__title { }\n.tree-card--highlighted { }</code></pre>",
-    "starterHtml": "<article class=\"tree-card tree-card--highlighted\"><h2 class=\"tree-card__title\">Cây nổi bật</h2><p class=\"tree-card__description\">Một block có các element rõ ràng.</p></article>",
-    "starterCss": ".tree-card {\n  padding: 20px;\n}\n",
-    "challengeText": "Viết theo BEM: đặt màu nền #e8f5e9 cho modifier .tree-card--highlighted và đặt cỡ chữ 1.5rem cho element .tree-card__title.",
-    "hints": [
-      "Chọn đúng hai lớp BEM có sẵn trong HTML, không cần thêm lớp mới.",
-      "Modifier là .tree-card--highlighted; element tiêu đề là .tree-card__title.",
-      "Đặt background-color: #e8f5e9 cho modifier và font-size: 1.5rem cho element."
-    ],
-    "solutionCss": ".tree-card {\n  padding: 20px;\n}\n.tree-card--highlighted {\n  background-color: #e8f5e9;\n}\n.tree-card__title {\n  font-size: 1.5rem;\n}\n",
-    "validationRules": [
-      { "selector": ".tree-card--highlighted", "property": "background-color", "expected": "rgb(232, 245, 233)" },
-      { "selector": ".tree-card__title", "property": "font-size", "expected": "24px" }
-    ],
-    "plantReward": "Cây Nghiến cổ thụ",
-    "plantId": "nghien-co",
-    "plantDescription": "Nghiến là cây gỗ lớn của rừng đá vôi miền Bắc, có thể vươn thành những thân cổ thụ vững chãi."
-  },
-  {
-    "id": "chap3-has-selector",
-    "chapter": "Chương 3 - Tầng Vượt Tán (CSS Nâng cao)",
-    "title": "Tính năng hiện đại: :has() và clamp()",
-    "theoryHtml": "<p><code>:has()</code> chọn một phần tử dựa trên phần tử con hoặc hậu duệ phù hợp. Hàm <code>clamp(min, preferred, max)</code> tạo giá trị linh hoạt nhưng luôn nằm trong giới hạn.</p><pre><code>.plant-card:has(img) {\n  border-color: #2e7d32;\n}\n.plant-title {\n  font-size: clamp(1.25rem, 3vw, 2rem);\n}</code></pre>",
-    "starterHtml": "<article class=\"plant-card\"><img src=\"data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=\" alt=\"Lá xanh\"><h2 class=\"plant-title\">Lá trong nắng</h2></article>",
-    "starterCss": ".plant-card {\n  border: 2px solid transparent;\n}\n.plant-title {\n  font-weight: 700;\n}\n",
-    "challengeText": "Dùng .plant-card:has(img) để đặt màu viền thành #2e7d32 khi thẻ có ảnh, đồng thời đặt cỡ chữ .plant-title bằng clamp(1.25rem, 3vw, 2rem).",
-    "hints": [
-      ":has(img) giúp chọn thẻ cây vì bên trong có ảnh.",
-      "Tạo một quy tắc cho .plant-card:has(img) và một quy tắc riêng cho .plant-title.",
-      "Đặt border-color: #2e7d32 trên :has(img) và font-size: clamp(1.25rem, 3vw, 2rem) trên tiêu đề."
-    ],
-    "solutionCss": ".plant-card {\n  border: 2px solid transparent;\n}\n.plant-card:has(img) {\n  border-color: #2e7d32;\n}\n.plant-title {\n  font-weight: 700;\n  font-size: clamp(1.25rem, 3vw, 2rem);\n}\n",
-    "validationRules": [
-      { "selector": ".plant-card:has(img)", "property": "border-color", "expected": "rgb(46, 125, 50)" },
-      { "selector": ".plant-title", "property": "font-size", "expected": "clamp(1.25rem, 3vw, 2rem)" }
-    ],
-    "plantReward": "Cây Sao Đen",
-    "plantId": "sao-den",
-    "plantDescription": "Sao Đen là cây thân thẳng, tán rộng thường được trồng tạo bóng mát trên nhiều tuyến phố Việt Nam."
-  },
-  {
-    "id": "chap3-debug-positioning",
-    "chapter": "Chương 3 - Tầng Vượt Tán (CSS Nâng cao)",
+    "id": "chap4-debug-flex-ratio",
+    "chapterId": 4,
+    "chapter": "Chương 4: Rừng Tre Thẳng Tắp - Flexbox Toàn Tập",
+    "chapterLevel": "Trung cấp",
+    "chapterSummary": "Rừng Tre Thẳng Tắp hướng dẫn xây dựng bố cục một chiều linh hoạt bằng Flexbox.",
+    "title": "[Debug] Cứu thanh điều hướng & thẻ bài bị méo tỉ lệ",
+    "summary": "Sửa flex factor của thanh điều hướng và cân bằng độ co của các thẻ.",
+    "duration": "20 phút",
+    "exp": 170,
+    "plantId": "tra-shan",
+    "plantDescription": "Những cây trà Shan Tuyết cổ thụ vùng núi phía Bắc có búp non phủ lớp lông trắng như tuyết.",
+    "theoryHtml": "<p>Khi <code>flex-grow</code>, <code>flex-shrink</code> hoặc <code>flex-basis</code> không phù hợp, một mục điều hướng có thể chiếm quá nhiều chỗ và các thẻ bị méo. Hãy kiểm tra từng flex item, đặt basis phù hợp và giữ cùng quy tắc co giãn cho các thẻ cùng loại.</p><pre><code>.brand { flex: 0 0 auto; }\n.link { flex: 1 1 0; }\n.card { flex: 1 1 0; }</code></pre>",
+    "starterHtml": "<nav class=\"rescue-nav\"><strong class=\"nav-brand\">Rừng Xanh</strong><a class=\"nav-link\" href=\"#one\">Lối 1</a><a class=\"nav-link\" href=\"#two\">Lối 2</a></nav><div class=\"rescue-gallery\"><article class=\"rescue-card\">Thẻ A</article><article class=\"rescue-card\">Thẻ B</article><article class=\"rescue-card\">Thẻ C</article></div>",
+    "starterCss": ".rescue-nav {\n  display: flex;\n  align-items: stretch;\n  gap: 12px;\n}\n.nav-brand {\n  flex: 3 1 240px;\n}\n.nav-link {\n  flex: 1 1 120px;\n  padding: 10px;\n}\n.rescue-gallery {\n  display: flex;\n  gap: 12px;\n}\n.rescue-card {\n  flex: 1 4 220px;\n  padding: 16px;\n}\n",
     "type": "debug",
-    "title": "Bác Sĩ Rừng Xanh: Nhãn Cảnh Báo Bay Lệch",
-    "theoryHtml": "<p>Một phần tử <code>position: absolute</code> được đặt theo tổ tiên đã định vị gần nhất. Nếu thẻ cha chưa có <code>position: relative</code>, nhãn có thể bay về một vùng chứa xa hơn.</p><pre><code>.tree-entry {\n  position: relative;\n}\n.alert-tag {\n  position: absolute;\n  top: 8px;\n  right: 8px;\n}</code></pre>",
-    "starterHtml": "<article class=\"tree-entry\"><span class=\"alert-tag\">Cần chăm sóc</span><h2>Cây con ven suối</h2><p>Đặt nhãn cảnh báo gọn trong tấm thẻ.</p></article>",
-    "starterCss": ".tree-entry {\n  padding: 28px;\n  border: 2px solid #6b9e3e;\n}\n.alert-tag {\n  position: absolute;\n  top: 8px;\n  right: 8px;\n  padding: 4px 8px;\n  background-color: #e8f5e9;\n}\n",
-    "challengeText": "Nhãn .alert-tag đang định vị theo vùng chứa không liên quan. Hãy neo nhãn vào góc trên bên phải của chính thẻ .tree-entry.",
+    "challengeText": "Khôi phục thanh điều hướng bằng cách giữ tên rừng không co giãn, chia đều hai liên kết và căn giữa theo chiều dọc. Sửa các thẻ để chúng co đồng đều với basis bằng 0.",
     "validationRules": [
-      { "selector": ".tree-entry", "property": "position", "expected": "relative" },
-      { "selector": ".alert-tag", "property": "position", "expected": "absolute" },
-      { "selector": ".alert-tag", "property": "top", "expected": "8px" },
-      { "selector": ".alert-tag", "property": "right", "expected": "8px" }
+      { "selector": ".rescue-nav", "property": "align-items", "expected": "center" },
+      { "selector": ".nav-brand", "property": "flex-grow", "expected": "0" },
+      { "selector": ".nav-brand", "property": "flex-shrink", "expected": "0" },
+      { "selector": ".nav-link", "property": "flex-basis", "expected": "0%" },
+      { "selector": ".rescue-card", "property": "flex-shrink", "expected": "1" },
+      { "selector": ".rescue-card", "property": "flex-basis", "expected": "0%" }
     ],
     "hints": [
-      "Nhãn con đã dùng định vị tuyệt đối; hãy xem xét phần tử nào nên làm mốc cho nó.",
-      "Thẻ .tree-entry cần tạo ngữ cảnh định vị mà không rời khỏi bố cục.",
-      "Thêm position: relative cho .tree-entry và giữ .alert-tag ở position: absolute."
+      "Xem riêng nhóm navigation và nhóm card; cả hai đang có flex factor lệch nhau.",
+      "Tên thương hiệu cần basis tự nhiên và không grow/shrink; link và card nên có cùng basis 0.",
+      "Dùng flex: 0 0 auto cho .nav-brand, flex: 1 1 0% cho .nav-link và .rescue-card; đặt align-items: center cho navigation."
     ],
-    "solutionCss": ".tree-entry {\n  position: relative;\n  padding: 28px;\n  border: 2px solid #6b9e3e;\n}\n.alert-tag {\n  position: absolute;\n  top: 8px;\n  right: 8px;\n  padding: 4px 8px;\n  background-color: #e8f5e9;\n}\n"
+    "solutionCss": ".rescue-nav {\n  display: flex;\n  align-items: center;\n  gap: 12px;\n}\n.nav-brand {\n  flex: 0 0 auto;\n}\n.nav-link {\n  flex: 1 1 0%;\n  padding: 10px;\n}\n.rescue-gallery {\n  display: flex;\n  gap: 12px;\n}\n.rescue-card {\n  flex: 1 1 0%;\n  padding: 16px;\n}\n",
+    "plantReward": "Trà Shan Tuyết"
   },
   {
-    "id": "chap3-container-queries",
-    "chapter": "Chương 3 - Tầng Vượt Tán (CSS Nâng cao)",
-    "title": "Container Queries",
-    "theoryHtml": "<p>Container query cho phép một thành phần phản hồi theo kích thước vùng chứa gần nhất thay vì chỉ theo cửa sổ trình duyệt. Đặt <code>container-type: inline-size</code> trên vùng chứa, sau đó dùng <code>@container</code> để đổi kiểu khi vùng đó đạt ngưỡng.</p><pre><code>.habitat {\n  container-type: inline-size;\n}\n@container (min-width: 400px) {\n  .habitat-card {\n    display: grid;\n  }\n}</code></pre>",
-    "starterHtml": "<section class=\"habitat\"><article class=\"habitat-card\"><h2>Vi khí hậu</h2><p>Môi trường nhỏ trong khu rừng.</p></article></section>",
-    "starterCss": ".habitat {\n  container-type: inline-size;\n}\n.habitat-card {\n  padding: 16px;\n}\n",
-    "challengeText": "Đặt tên vùng chứa .habitat là habitat với container-name. Khi vùng chứa rộng tối thiểu 400px, đổi .habitat-card thành bố cục grid.",
-    "hints": [
-      "Vùng chứa cần có cả loại container và tên để @container có thể nhắm tới.",
-      "Đặt container-name: habitat trên .habitat, rồi viết truy vấn theo tên đó.",
-      "Dùng @container habitat (min-width: 400px) và đặt display: grid cho .habitat-card."
-    ],
-    "solutionCss": ".habitat {\n  container-type: inline-size;\n  container-name: habitat;\n}\n.habitat-card {\n  padding: 16px;\n}\n@container habitat (min-width: 400px) {\n  .habitat-card {\n    display: grid;\n  }\n}\n",
-    "isCapstone": true,
+    "id": "chap5-grid-foundation",
+    "chapterId": 5,
+    "chapter": "Chương 5: Tán Rừng Đa Tầng - CSS Grid Cơ Bản",
+    "chapterLevel": "Trung cấp",
+    "chapterSummary": "Tán Rừng Đa Tầng giới thiệu lưới hai chiều để tổ chức giao diện rõ ràng.",
+    "title": "Khởi tạo lưới (grid-template-columns/rows, fr, repeat)",
+    "summary": "Tạo hàng và cột linh hoạt bằng đơn vị fr và hàm repeat.",
+    "duration": "16 phút",
+    "exp": 120,
+    "plantId": "co-dau",
+    "plantDescription": "Cỏ dầu mọc thành cụm ở những khoảng đất trống, góp thêm sắc xanh cho tầng thấp của rừng.",
+    "theoryHtml": "<p>Grid tạo bố cục hai chiều theo hàng và cột. <code>grid-template-columns</code> và <code>grid-template-rows</code> khai báo track; đơn vị <code>fr</code> chia phần không gian còn lại, còn <code>repeat()</code> viết gọn các track lặp lại.</p><pre><code>.grid { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: 80px 120px; }</code></pre>",
+    "starterHtml": "<div class=\"forest-grid\"><div>Rêu</div><div>Suối</div><div>Tre</div><div>Hoa</div><div>Rễ</div><div>Lá</div></div>",
+    "starterCss": ".forest-grid {\n  display: grid;\n  gap: 10px;\n}\n.forest-grid div {\n  padding: 10px;\n}\n",
+    "challengeText": "Tạo ba cột bằng nhau với repeat(3, 1fr) và hai hàng cao lần lượt 80px, 120px cho .forest-grid.",
     "validationRules": [
-      { "selector": ".habitat", "property": "container-type", "expected": "inline-size" },
-      { "selector": ".habitat", "property": "container-name", "expected": "habitat" },
-      { "selector": ".habitat-card", "property": "display", "expected": "grid", "container": "habitat", "condition": "(min-width: 400px)" }
+      { "selector": ".forest-grid", "property": "grid-template-columns", "expected": "repeat(3, 1fr)" },
+      { "selector": ".forest-grid", "property": "grid-template-rows", "expected": "80px 120px" }
     ],
-    "plantReward": "Đại thụ Chò Chỉ Cúc Phương",
-    "plantId": "cho-chi",
-    "plantDescription": "Chò Chỉ vươn cao trong rừng Cúc Phương, nơi nhiều cây lớn tạo thành tầng tán rừng đặc trưng."
+    "hints": [
+      "Khai báo track trên grid container .forest-grid.",
+      "repeat(3, 1fr) tạo ba cột cùng chia đều; hàng có thể khai báo bằng hai độ dài.",
+      "Đặt grid-template-columns: repeat(3, 1fr) và grid-template-rows: 80px 120px."
+    ],
+    "solutionCss": ".forest-grid {\n  display: grid;\n  gap: 10px;\n  grid-template-columns: repeat(3, 1fr);\n  grid-template-rows: 80px 120px;\n}\n.forest-grid div {\n  padding: 10px;\n}\n",
+    "plantReward": "Cỏ dầu"
+  },
+  {
+    "id": "chap5-grid-placement",
+    "chapterId": 5,
+    "chapter": "Chương 5: Tán Rừng Đa Tầng - CSS Grid Cơ Bản",
+    "chapterLevel": "Trung cấp",
+    "chapterSummary": "Tán Rừng Đa Tầng giới thiệu lưới hai chiều để tổ chức giao diện rõ ràng.",
+    "title": "Định vị & Gộp ô (grid-column, grid-row, span)",
+    "summary": "Cho một thẻ trải qua nhiều track bằng đường lưới và từ khóa span.",
+    "duration": "16 phút",
+    "exp": 120,
+    "plantId": "sim-tim",
+    "plantDescription": "Sim tím là cây bụi bản địa có hoa tím nổi bật và quả chín sẫm màu.",
+    "theoryHtml": "<p>Mỗi grid item được đặt giữa các đường lưới. <code>grid-column</code> và <code>grid-row</code> chỉ định điểm bắt đầu và kết thúc; từ khóa <code>span</code> yêu cầu item chiếm một số track mà không cần đánh số đường cuối.</p><pre><code>.feature { grid-column: 1 / span 2; grid-row: 1 / 3; }</code></pre>",
+    "starterHtml": "<div class=\"placement-grid\"><article class=\"feature-tile\">Tầng tán</article><article>Rêu</article><article>Suối</article><article>Tre</article><article>Hoa</article></div>",
+    "starterCss": ".placement-grid {\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n  grid-auto-rows: 64px;\n  gap: 8px;\n}\n",
+    "challengeText": "Đặt .feature-tile bắt đầu ở cột 1, kéo dài 2 cột bằng span 2 và chiếm hàng từ đường 1 đến đường 3.",
+    "validationRules": [
+      { "selector": ".feature-tile", "property": "grid-column-start", "expected": "1" },
+      { "selector": ".feature-tile", "property": "grid-column-end", "expected": "span 2" },
+      { "selector": ".feature-tile", "property": "grid-row-start", "expected": "1" },
+      { "selector": ".feature-tile", "property": "grid-row-end", "expected": "3" }
+    ],
+    "hints": [
+      "Quy tắc đặt vị trí thuộc grid item .feature-tile.",
+      "grid-column gồm đường bắt đầu và kết thúc; grid-row cũng dùng hai đường.",
+      "Dùng grid-column: 1 / span 2 và grid-row: 1 / 3."
+    ],
+    "solutionCss": ".placement-grid {\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n  grid-auto-rows: 64px;\n  gap: 8px;\n}\n.feature-tile {\n  grid-column: 1 / span 2;\n  grid-row: 1 / 3;\n}\n",
+    "plantReward": "Sim tím"
+  },
+  {
+    "id": "chap5-grid-areas",
+    "chapterId": 5,
+    "chapter": "Chương 5: Tán Rừng Đa Tầng - CSS Grid Cơ Bản",
+    "chapterLevel": "Trung cấp",
+    "chapterSummary": "Tán Rừng Đa Tầng giới thiệu lưới hai chiều để tổ chức giao diện rõ ràng.",
+    "title": "Vẽ bản đồ bố cục trực quan (grid-template-areas)",
+    "summary": "Mô tả bố cục bằng các vùng có tên để CSS dễ đọc như một sơ đồ.",
+    "duration": "17 phút",
+    "exp": 130,
+    "plantId": "mua-rung",
+    "plantDescription": "Mua rừng mang những bông hoa hồng tím nổi bật đến các khoảng đất ẩm dưới tán cây.",
+    "theoryHtml": "<p><code>grid-template-areas</code> đặt tên cho các vùng trên sơ đồ lưới. Mỗi chuỗi là một hàng, tên lặp lại làm một phần tử trải qua nhiều ô, còn dấu chấm biểu thị ô trống. Grid item nhận vùng tương ứng qua <code>grid-area</code>.</p><pre><code>.map { grid-template-areas: \"head head\" \"side main\"; }\n.header { grid-area: head; }</code></pre>",
+    "starterHtml": "<div class=\"area-map\"><header class=\"area-header\">Tiêu đề rừng</header><aside class=\"area-sidebar\">Lối đi</aside><main class=\"area-content\">Bản đồ</main></div>",
+    "starterCss": ".area-map {\n  display: grid;\n  gap: 8px;\n}\n.area-map > * {\n  padding: 12px;\n}\n",
+    "challengeText": "Vẽ lưới hai cột với vùng head trải hết hàng đầu, side ở dưới bên trái và main ở dưới bên phải. Gán ba phần tử vào đúng grid-area.",
+    "validationRules": [
+      { "selector": ".area-map", "property": "grid-template-areas", "expected": "\"head head\" \"side main\"" },
+      { "selector": ".area-header", "property": "grid-area", "expected": "head" },
+      { "selector": ".area-sidebar", "property": "grid-area", "expected": "side" },
+      { "selector": ".area-content", "property": "grid-area", "expected": "main" }
+    ],
+    "hints": [
+      "Mỗi hàng trong bản đồ areas là một chuỗi đặt trong dấu ngoặc kép.",
+      "Hàng đầu lặp head hai lần; hàng thứ hai lần lượt là side và main.",
+      "Đặt grid-template-areas: \"head head\" \"side main\" và gán tên vùng cho từng phần tử."
+    ],
+    "solutionCss": ".area-map {\n  display: grid;\n  gap: 8px;\n  grid-template-columns: 1fr 2fr;\n  grid-template-areas: \"head head\" \"side main\";\n}\n.area-map > * {\n  padding: 12px;\n}\n.area-header {\n  grid-area: head;\n}\n.area-sidebar {\n  grid-area: side;\n}\n.area-content {\n  grid-area: main;\n}\n",
+    "plantReward": "Mua rừng"
+  },
+  {
+    "id": "chap5-grid-alignment",
+    "chapterId": 5,
+    "chapter": "Chương 5: Tán Rừng Đa Tầng - CSS Grid Cơ Bản",
+    "chapterLevel": "Trung cấp",
+    "chapterSummary": "Tán Rừng Đa Tầng giới thiệu lưới hai chiều để tổ chức giao diện rõ ràng.",
+    "title": "Căn chỉnh khối trong Grid (place-items, place-content, justify-self)",
+    "summary": "Căn nội dung bên trong ô và điều khiển vị trí riêng của một grid item.",
+    "duration": "16 phút",
+    "exp": 130,
+    "plantId": "trau-rung",
+    "plantDescription": "Trầu rừng là dây leo ưa ẩm, có lá xanh rộng bám quanh thân cây trong rừng.",
+    "theoryHtml": "<p><code>place-items</code> là shorthand cho <code>align-items</code> và <code>justify-items</code>, căn item bên trong từng ô. <code>place-content</code> căn toàn bộ lưới trong vùng chứa; <code>justify-self</code> ghi đè căn ngang cho một item cụ thể.</p><pre><code>.grid { place-items: center; place-content: center; }\n.feature { justify-self: end; }</code></pre>",
+    "starterHtml": "<div class=\"alignment-grid\"><div class=\"alignment-tile\">Lá cân đối</div><div class=\"alignment-feature\">Nhánh riêng</div></div>",
+    "starterCss": ".alignment-grid {\n  display: grid;\n  width: 320px;\n  height: 180px;\n  grid-template-columns: 1fr 1fr;\n  gap: 8px;\n}\n.alignment-grid > div {\n  padding: 8px;\n}\n",
+    "challengeText": "Căn giữa các item bằng place-items, căn toàn bộ lưới bằng place-content, rồi đặt riêng .alignment-feature về cuối trục ngang bằng justify-self: end.",
+    "validationRules": [
+      { "selector": ".alignment-grid", "property": "align-items", "expected": "center" },
+      { "selector": ".alignment-grid", "property": "justify-items", "expected": "center" },
+      { "selector": ".alignment-grid", "property": "align-content", "expected": "center" },
+      { "selector": ".alignment-grid", "property": "justify-content", "expected": "center" },
+      { "selector": ".alignment-feature", "property": "justify-self", "expected": "end" }
+    ],
+    "hints": [
+      "Hai shorthand nằm trên container; justify-self nằm trên một item cụ thể.",
+      "place-items: center tương đương align-items và justify-items cùng center.",
+      "Đặt place-items: center, place-content: center trên .alignment-grid và justify-self: end trên .alignment-feature."
+    ],
+    "solutionCss": ".alignment-grid {\n  display: grid;\n  width: 320px;\n  height: 180px;\n  grid-template-columns: 1fr 1fr;\n  gap: 8px;\n  place-items: center;\n  place-content: center;\n}\n.alignment-grid > div {\n  padding: 8px;\n}\n.alignment-feature {\n  justify-self: end;\n}\n",
+    "plantReward": "Trầu rừng"
+  },
+  {
+    "id": "chap5-capstone-dashboard",
+    "chapterId": 5,
+    "chapter": "Chương 5: Tán Rừng Đa Tầng - CSS Grid Cơ Bản",
+    "chapterLevel": "Trung cấp",
+    "chapterSummary": "Tán Rừng Đa Tầng giới thiệu lưới hai chiều để tổ chức giao diện rõ ràng.",
+    "title": "[Capstone] Dàn trang Dashboard Khu bảo tồn",
+    "summary": "Kết hợp grid tracks, areas và khoảng cách để dựng bảng điều khiển khu bảo tồn.",
+    "duration": "28 phút",
+    "exp": 200,
+    "plantId": "so-do",
+    "plantDescription": "Sò đo là cây hoa rừng có những chùm hoa màu cam đỏ dễ nhận ra giữa tán lá.",
+    "theoryHtml": "<p>Dashboard thường có header, thanh điều hướng, vùng nội dung và thông tin phụ. Grid giúp định nghĩa các vùng lớn bằng <code>grid-template-areas</code>, chia cột bằng <code>fr</code> và giữ khoảng cách nhất quán bằng <code>gap</code>.</p><pre><code>.dashboard { display: grid; grid-template-columns: 220px 1fr; grid-template-areas: \"head head\" \"side main\"; }</code></pre>",
+    "starterHtml": "<div class=\"dashboard\"><header class=\"dashboard-header\">Khu bảo tồn</header><nav class=\"dashboard-nav\">Lối mòn<br>Loài cây<br>Trạm quan sát</nav><main class=\"dashboard-main\"><h2>Sức khỏe khu rừng</h2><p>Diện tích xanh đang được theo dõi.</p></main><aside class=\"dashboard-aside\">Cập nhật hôm nay</aside></div>",
+    "starterCss": ".dashboard {\n  min-height: 360px;\n  gap: 12px;\n}\n.dashboard > * {\n  padding: 16px;\n  background-color: #e8efe5;\n}\n",
+    "challengeText": "Dàn dashboard thành hai cột 220px và 1fr; dùng các vùng head, nav, main, aside với header trải hai cột. Đặt vai trò grid-area cho từng phần tử và gap 12px.",
+    "validationRules": [
+      { "selector": ".dashboard", "property": "display", "expected": "grid" },
+      { "selector": ".dashboard", "property": "grid-template-columns", "expected": "220px 1fr" },
+      { "selector": ".dashboard", "property": "grid-template-areas", "expected": "\"head head\" \"nav main\" \"nav aside\"" },
+      { "selector": ".dashboard-header", "property": "grid-area", "expected": "head" },
+      { "selector": ".dashboard-nav", "property": "grid-area", "expected": "nav" },
+      { "selector": ".dashboard-aside", "property": "grid-area", "expected": "aside" },
+      { "selector": ".dashboard", "property": "gap", "expected": "12px" }
+    ],
+    "hints": [
+      "Thiết kế vùng lớn trước, sau đó gán từng phần tử vào tên vùng tương ứng.",
+      "Header dùng head trên cả hai cột; nav kéo dài theo cột trái; main và aside xếp ở cột phải.",
+      "Dùng grid-template-columns: 220px 1fr, grid-template-areas theo sơ đồ đề bài và đặt grid-area cho bốn vùng."
+    ],
+    "solutionCss": ".dashboard {\n  display: grid;\n  min-height: 360px;\n  grid-template-columns: 220px 1fr;\n  grid-template-areas: \"head head\" \"nav main\" \"nav aside\";\n  gap: 12px;\n}\n.dashboard > * {\n  padding: 16px;\n  background-color: #e8efe5;\n}\n.dashboard-header {\n  grid-area: head;\n}\n.dashboard-nav {\n  grid-area: nav;\n}\n.dashboard-main {\n  grid-area: main;\n}\n.dashboard-aside {\n  grid-area: aside;\n}\n",
+    "plantReward": "Sò đo",
+    "isCapstone": true
   }
 ]

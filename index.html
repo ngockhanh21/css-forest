@@ -64,6 +64,7 @@
           <div>
             <p id="lesson-chapter" class="eyebrow">Khu rừng đang thức giấc</p>
             <p id="capstone-banner" class="capstone-banner" hidden>✦ Thử thách Tổng hợp Tầng Rừng</p>
+            <p id="debug-banner" class="debug-banner" hidden>Nhiệm vụ Cứu Rừng (Debug)</p>
             <h1 id="lesson-title" aria-live="polite">Chào mừng bạn đến với khu rừng CSS</h1>
           </div>
           <div class="workspace-header-tools">
@@ -195,6 +196,24 @@
         <pre class="solution-code"><code id="solution-css"></code></pre>
         <div class="solution-actions">
           <button id="apply-solution" class="complete-button" type="button">Áp dụng vào CSS của bạn</button>
+        </div>
+      </section>
+    </dialog>
+
+    <dialog id="success-dialog" class="success-dialog" aria-labelledby="success-title">
+      <section class="success-modal">
+        <header class="success-header">
+          <p class="eyebrow">Mầm xanh vừa lớn</p>
+          <button id="close-success" class="terrarium-close" type="button" aria-label="Đóng thông báo">×</button>
+        </header>
+        <div class="success-content">
+          <h2 id="success-title">Chúc mừng, bạn đã hoàn thành!</h2>
+          <p id="success-message"></p>
+          <strong id="success-grade" class="clean-code-grade"></strong>
+          <p id="success-advice" class="clean-code-advice"></p>
+          <form method="dialog">
+            <button class="complete-button" type="submit">Tiếp tục khám phá</button>
+          </form>
         </div>
       </section>
     </dialog>

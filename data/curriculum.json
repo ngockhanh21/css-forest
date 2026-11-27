@@ -91,6 +91,26 @@
     "plantDescription": "Lá trầu bà xẻ lớn tạo dáng nhiệt đới quen thuộc trong nhà và khu vườn ở Việt Nam."
   },
   {
+    "id": "chap1-debug-box-model",
+    "chapter": "Chương 1 - Tầng Thảm Mục (CSS Cơ bản)",
+    "type": "debug",
+    "title": "Bác Sĩ Rừng Xanh: Khung Lá Bị Tràn",
+    "theoryHtml": "<p>Chế độ hộp <code>content-box</code> cộng padding và border vào ngoài kích thước đã khai báo. Đặt <code>box-sizing: border-box</code> để chiều rộng bao gồm cả padding và border, giúp khung nằm gọn trong luống.</p><pre><code>.doctor-card {\n  box-sizing: border-box;\n}</code></pre>",
+    "starterHtml": "<section class=\"doctor-bed\"><article class=\"doctor-card\"><h2>Chồi non</h2><p>Chiếc hộp này đang tràn khỏi luống.</p></article></section>",
+    "starterCss": ".doctor-bed {\n  width: 240px;\n  padding: 12px;\n  border: 2px solid #6b9e3e;\n}\n.doctor-card {\n  width: 240px;\n  padding: 24px;\n  border: 4px solid #2c4c3b;\n}\n",
+    "challengeText": "Sửa lỗi chiếc hộp .doctor-card bị tràn do kích thước nội dung chưa tính padding và border. Giữ nguyên chiều rộng 240px và làm cho hộp nằm gọn trong luống.",
+    "validationRules": [
+      { "selector": ".doctor-card", "property": "box-sizing", "expected": "border-box" },
+      { "selector": ".doctor-card", "property": "width", "expected": "240px" }
+    ],
+    "hints": [
+      "Lỗi nằm ở cách trình duyệt cộng kích thước nội dung với khoảng đệm và đường viền.",
+      "Bạn không cần đổi chiều rộng đã khai báo; hãy đổi mô hình tính kích thước của .doctor-card.",
+      "Thêm box-sizing: border-box vào .doctor-card."
+    ],
+    "solutionCss": ".doctor-bed {\n  width: 240px;\n  padding: 12px;\n  border: 2px solid #6b9e3e;\n}\n.doctor-card {\n  box-sizing: border-box;\n  width: 240px;\n  padding: 24px;\n  border: 4px solid #2c4c3b;\n}\n"
+  },
+  {
     "id": "chap1-typography",
     "chapter": "Chương 1 - Tầng Thảm Mục (CSS Cơ bản)",
     "title": "Typography cơ bản",
@@ -208,6 +228,28 @@
     "plantDescription": "Hoa ban nở thành chùm trắng tím vào mùa xuân và gắn liền với cảnh sắc núi rừng Tây Bắc."
   },
   {
+    "id": "chap2-debug-flex-axis",
+    "chapter": "Chương 2 - Tầng Tán Lá (CSS Trung cấp)",
+    "type": "debug",
+    "title": "Bác Sĩ Rừng Xanh: Lối Đi Sai Trục",
+    "theoryHtml": "<p>Với <code>flex-direction: row</code>, trục chính chạy ngang và trục phụ chạy dọc. <code>justify-content</code> phân bố phần tử trên trục chính, còn <code>align-items</code> căn chỉnh trên trục phụ.</p><pre><code>.clinic-row {\n  flex-direction: row;\n  justify-content: space-between;\n  align-items: center;\n}</code></pre>",
+    "starterHtml": "<div class=\"clinic-row\"><span class=\"rescue-leaf\">Lá thứ nhất</span><span class=\"rescue-leaf\">Lá thứ hai</span><span class=\"rescue-leaf\">Lá thứ ba</span></div>",
+    "starterCss": ".clinic-row {\n  display: flex;\n  flex-direction: column;\n  justify-content: center;\n  align-items: flex-start;\n  gap: 12px;\n}\n.rescue-leaf {\n  padding: 10px 14px;\n  border: 1px solid #6b9e3e;\n}\n",
+    "challengeText": "Khôi phục lối đi thành một hàng ngang, giãn đều ba chiếc lá theo trục chính và căn giữa chúng theo trục phụ.",
+    "validationRules": [
+      { "selector": ".clinic-row", "property": "display", "expected": "flex" },
+      { "selector": ".clinic-row", "property": "flex-direction", "expected": "row" },
+      { "selector": ".clinic-row", "property": "justify-content", "expected": "space-between" },
+      { "selector": ".clinic-row", "property": "align-items", "expected": "center" }
+    ],
+    "hints": [
+      "Bắt đầu bằng việc xác định trục chính sau khi chọn hướng Flexbox.",
+      "Các lá cần nằm ngang nên dùng row; hãy dùng justify-content để phân bố ngang và align-items để căn dọc.",
+      "Đặt flex-direction: row, justify-content: space-between và align-items: center trên .clinic-row."
+    ],
+    "solutionCss": ".clinic-row {\n  display: flex;\n  flex-direction: row;\n  justify-content: space-between;\n  align-items: center;\n  gap: 12px;\n}\n.rescue-leaf {\n  padding: 10px 14px;\n  border: 1px solid #6b9e3e;\n}\n"
+  },
+  {
     "id": "chap2-responsive",
     "chapter": "Chương 2 - Tầng Tán Lá (CSS Trung cấp)",
     "title": "Responsive và Media Queries",
@@ -320,6 +362,28 @@
     "plantReward": "Cây Sao Đen",
     "plantId": "sao-den",
     "plantDescription": "Sao Đen là cây thân thẳng, tán rộng thường được trồng tạo bóng mát trên nhiều tuyến phố Việt Nam."
+  },
+  {
+    "id": "chap3-debug-positioning",
+    "chapter": "Chương 3 - Tầng Vượt Tán (CSS Nâng cao)",
+    "type": "debug",
+    "title": "Bác Sĩ Rừng Xanh: Nhãn Cảnh Báo Bay Lệch",
+    "theoryHtml": "<p>Một phần tử <code>position: absolute</code> được đặt theo tổ tiên đã định vị gần nhất. Nếu thẻ cha chưa có <code>position: relative</code>, nhãn có thể bay về một vùng chứa xa hơn.</p><pre><code>.tree-entry {\n  position: relative;\n}\n.alert-tag {\n  position: absolute;\n  top: 8px;\n  right: 8px;\n}</code></pre>",
+    "starterHtml": "<article class=\"tree-entry\"><span class=\"alert-tag\">Cần chăm sóc</span><h2>Cây con ven suối</h2><p>Đặt nhãn cảnh báo gọn trong tấm thẻ.</p></article>",
+    "starterCss": ".tree-entry {\n  padding: 28px;\n  border: 2px solid #6b9e3e;\n}\n.alert-tag {\n  position: absolute;\n  top: 8px;\n  right: 8px;\n  padding: 4px 8px;\n  background-color: #e8f5e9;\n}\n",
+    "challengeText": "Nhãn .alert-tag đang định vị theo vùng chứa không liên quan. Hãy neo nhãn vào góc trên bên phải của chính thẻ .tree-entry.",
+    "validationRules": [
+      { "selector": ".tree-entry", "property": "position", "expected": "relative" },
+      { "selector": ".alert-tag", "property": "position", "expected": "absolute" },
+      { "selector": ".alert-tag", "property": "top", "expected": "8px" },
+      { "selector": ".alert-tag", "property": "right", "expected": "8px" }
+    ],
+    "hints": [
+      "Nhãn con đã dùng định vị tuyệt đối; hãy xem xét phần tử nào nên làm mốc cho nó.",
+      "Thẻ .tree-entry cần tạo ngữ cảnh định vị mà không rời khỏi bố cục.",
+      "Thêm position: relative cho .tree-entry và giữ .alert-tag ở position: absolute."
+    ],
+    "solutionCss": ".tree-entry {\n  position: relative;\n  padding: 28px;\n  border: 2px solid #6b9e3e;\n}\n.alert-tag {\n  position: absolute;\n  top: 8px;\n  right: 8px;\n  padding: 4px 8px;\n  background-color: #e8f5e9;\n}\n"
   },
   {
     "id": "chap3-container-queries",

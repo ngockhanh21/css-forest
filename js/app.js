@@ -1,4 +1,4 @@
-import { initSandbox } from "./sandbox.js";
+import { analyzeCssQuality, initSandbox } from "./sandbox.js";
 import { PLANT_SVGS } from "./plants.js";
 import { createForestAmbience } from "./ambience.js";
 
@@ -9,6 +9,7 @@ const elements = {
   applySolution: document.querySelector("#apply-solution"),
   boxModelToggle: document.querySelector("#box-model-toggle"),
   capstoneBanner: document.querySelector("#capstone-banner"),
+  debugBanner: document.querySelector("#debug-banner"),
   chapter: document.querySelector("#lesson-chapter"),
   checkButton: document.querySelector("#check-result"),
   cheatCopyStatus: document.querySelector("#cheat-copy-status"),
@@ -18,6 +19,12 @@ const elements = {
   closeSolution: document.querySelector("#close-solution"),
   counter: document.querySelector("#lesson-counter"),
   downloadTerrarium: document.querySelector("#download-terrarium"),
+  successDialog: document.querySelector("#success-dialog"),
+  successTitle: document.querySelector("#success-title"),
+  successMessage: document.querySelector("#success-message"),
+  successGrade: document.querySelector("#success-grade"),
+  successAdvice: document.querySelector("#success-advice"),
+  closeSuccess: document.querySelector("#close-success"),
   htmlEditor: document.querySelector("#html-editor"),
   lessonNav: document.querySelector("#lesson-nav"),
   lessonTitle: document.querySelector("#lesson-title"),
@@ -79,6 +86,12 @@ const sandbox = initSandbox({
 elements.checkButton.addEventListener("click", checkCurrentLesson);
 elements.resetButton.addEventListener("click", resetLessonCode);
 elements.cssEditor.addEventListener("keydown", handleCssEditorTab);
+elements.closeSuccess.addEventListener("click", () => elements.successDialog.close());
+elements.successDialog.addEventListener("click", event => {
+  if (event.target === elements.successDialog) {
+    elements.successDialog.close();
+  }
+});
 elements.openTerrarium.addEventListener("click", () => {
   renderTerrarium();
   elements.terrariumDialog.showModal();
@@ -251,9 +264,10 @@ async function loadCurriculum() {
     if (!Array.isArray(curriculum) || curriculum.length === 0) {
       throw new Error("Dữ liệu lộ trình học không có bài học nào.");
     }
-    const invalidPlants = curriculum.filter(lesson =>
+    const plantLessons = curriculum.filter(lesson => lesson.type !== "debug");
+    const invalidPlants = plantLessons.filter(lesson =>
       !lesson.plantId || !lesson.plantDescription || !PLANT_SVGS[lesson.plantId]);
-    const plantIds = curriculum.map(lesson => lesson.plantId);
+    const plantIds = plantLessons.map(lesson => lesson.plantId);
     if (invalidPlants.length > 0) {
       throw new Error(`Thiếu minh họa hoặc mô tả thực vật cho: ${invalidPlants.map(lesson => lesson.id).join(", ")}.`);
     }
@@ -338,11 +352,18 @@ function renderNavigation() {
       if (lesson.isCapstone) {
         button.classList.add("lesson-link--capstone");
       }
+      if (lesson.type === "debug") {
+        button.classList.add("lesson-link--debug");
+      }
       button.type = "button";
       button.dataset.lessonId = lesson.id;
       button.setAttribute(
         "aria-label",
-        lesson.isCapstone ? `${lesson.title} — Thử thách Tổng hợp Tầng Rừng` : lesson.title
+        lesson.isCapstone
+          ? `${lesson.title} — Thử thách Tổng hợp Tầng Rừng`
+          : lesson.type === "debug"
+            ? `${lesson.title} — Nhiệm vụ Cứu Rừng (Debug)`
+            : lesson.title
       );
       button.addEventListener("click", () => selectLesson(lesson));
 
@@ -367,6 +388,13 @@ function renderNavigation() {
         badge.className = "capstone-badge";
         badge.setAttribute("aria-hidden", "true");
         badge.textContent = "✦";
+        title.append(badge);
+      }
+      if (lesson.type === "debug") {
+        const badge = document.createElement("span");
+        badge.className = "debug-badge";
+        badge.setAttribute("aria-label", "Nhiệm vụ Cứu Rừng (Debug)");
+        badge.textContent = "Debug";
         title.append(badge);
       }
 
@@ -398,14 +426,19 @@ function selectLesson(lesson, animate = true) {
 function renderLesson(lesson) {
   elements.chapter.textContent = lesson.chapter;
   elements.capstoneBanner.hidden = !lesson.isCapstone;
+  const isDebugLesson = lesson.type === "debug";
+  elements.debugBanner.hidden = !isDebugLesson;
+  elements.plantReward.parentElement.hidden = isDebugLesson;
   elements.workspaceHeader.classList.toggle("workspace-header--capstone", Boolean(lesson.isCapstone));
+  elements.workspaceHeader.classList.toggle("workspace-header--debug", isDebugLesson);
   elements.lessonTitle.textContent = lesson.title;
   elements.theory.innerHTML = lesson.theoryHtml;
   elements.challenge.textContent = lesson.challengeText;
-  elements.plantReward.textContent = lesson.plantReward;
+  elements.plantReward.textContent = lesson.plantReward || "";
   currentLesson = lesson;
   elements.htmlEditor.value = lesson.starterHtml;
   elements.cssEditor.value = lesson.starterCss;
+  sandbox.setDebugMode(isDebugLesson);
   elements.sandboxStatus.textContent = "Bản xem trước cập nhật khi bạn viết.";
   elements.sandboxStatus.className = "sandbox-status";
   elements.checkButton.disabled = completedLessons.has(lesson.id);
@@ -521,8 +554,13 @@ async function checkCurrentLesson() {
       return;
     }
 
+    const quality = analyzeCssQuality(elements.cssEditor.value);
     completeLesson(lesson);
-    setSandboxStatus(`Tuyệt vời! Bạn đã mở khóa ${lesson.plantReward}.`, "success");
+    showCompletionDialog(lesson, quality);
+    const rewardMessage = lesson.type === "debug"
+      ? "Bạn đã hoàn thành nhiệm vụ sửa lỗi CSS."
+      : `Bạn đã mở khóa ${lesson.plantReward}.`;
+    setSandboxStatus(`Tuyệt vời! ${rewardMessage} Độ tinh khiết mã nguồn: ${quality.score}/100.`, "success");
   } catch (error) {
     console.error("Không thể kiểm tra bài thực hành:", error);
     setSandboxStatus("Không thể kiểm tra bản xem trước. Hãy tải lại bài học rồi thử lại.", "error");
@@ -830,6 +868,18 @@ function completeLesson(lesson) {
   }
 }
 
+function showCompletionDialog(lesson, quality) {
+  elements.successTitle.textContent = "Chúc mừng, bạn đã hoàn thành!";
+  elements.successMessage.textContent = lesson.type === "debug"
+    ? "Bạn đã cứu khu rừng bằng cách tìm và sửa lỗi CSS."
+    : `Bạn đã mở khóa ${lesson.plantReward}.`;
+  elements.successGrade.textContent = `Giọt Sương Tinh Khiết: ${quality.score}/100 điểm`;
+  elements.successAdvice.textContent = quality.advice.length > 0
+    ? quality.advice.join(" ")
+    : "Mã nguồn gọn gàng, rõ ràng — khu rừng cảm ơn bạn!";
+  elements.successDialog.showModal();
+}
+
 function setSandboxStatus(message, state = "") {
   elements.sandboxStatus.textContent = message;
   elements.sandboxStatus.className = state
@@ -901,11 +951,12 @@ function showStorageStatus(message) {
 
 function renderTerrarium() {
   const fragment = document.createDocumentFragment();
-  elements.terrariumSummary.textContent =
-    `${completedLessons.size} / ${lessons.length} loài cây đã được mở khóa`;
+  const plantLessons = lessons.filter(lesson => lesson.type !== "debug");
+  const unlockedPlants = plantLessons.filter(lesson => completedLessons.has(lesson.id)).length;
+  elements.terrariumSummary.textContent = `${unlockedPlants} / ${plantLessons.length} loài cây đã được mở khóa`;
   elements.terrariumExportStatus.textContent = "";
 
-  lessons.forEach(lesson => {
+  plantLessons.forEach(lesson => {
     const unlocked = completedLessons.has(lesson.id);
     const card = document.createElement("article");
     card.className = `plant-card ${unlocked ? "plant-card--unlocked" : "plant-card--locked"}`;
@@ -949,7 +1000,8 @@ async function exportTerrariumCard() {
   elements.downloadTerrarium.disabled = true;
   elements.terrariumExportStatus.textContent = "Đang vẽ chứng nhận khu vườn...";
   try {
-    const unlockedLessons = lessons.filter(lesson => completedLessons.has(lesson.id));
+    const unlockedLessons = lessons.filter(lesson =>
+      lesson.type !== "debug" && completedLessons.has(lesson.id));
     const plantImages = await Promise.all(unlockedLessons.map(async lesson => ({
       lesson,
       image: await loadPlantImage(lesson)

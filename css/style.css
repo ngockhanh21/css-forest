@@ -417,6 +417,47 @@ button {
   color: #E9C66B;
 }
 
+.debug-badge {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  padding: 2px 5px;
+  border: 1px solid rgb(190 105 53 / 42%);
+  border-radius: 5px;
+  background: rgb(190 105 53 / 12%);
+  color: #9B4F28;
+  font-size: 0.55rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.debug-banner {
+  display: inline-flex;
+  align-items: center;
+  margin: 6px 0 0;
+  padding: 5px 9px;
+  border: 1px solid rgb(190 105 53 / 42%);
+  border-radius: 999px;
+  background: rgb(190 105 53 / 12%);
+  color: #9B4F28;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.debug-banner[hidden] {
+  display: none;
+}
+
+.dark-forest .debug-badge,
+.dark-forest .debug-banner {
+  border-color: rgb(225 151 105 / 48%);
+  background: rgb(225 151 105 / 14%);
+  color: #F0A77F;
+}
+
 .sidebar-note {
   display: flex;
   align-items: center;
@@ -580,6 +621,14 @@ button {
 
 .workspace-header--capstone h1 {
   color: var(--color-leaf-dark);
+}
+
+.workspace-header--debug h1 {
+  color: #9B4F28;
+}
+
+.dark-forest .workspace-header--debug h1 {
+  color: #F0A77F;
 }
 
 .lesson-counter {
@@ -1187,6 +1236,73 @@ button {
 .solution-header h2 {
   margin: 5px 0 0;
   font-size: 1.25rem;
+}
+
+.success-dialog {
+  width: min(460px, calc(100vw - 32px));
+  max-width: none;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  background: var(--color-card);
+  color: var(--color-forest);
+  box-shadow: 0 24px 80px rgb(22 35 25 / 25%);
+}
+
+.success-dialog::backdrop {
+  background: rgb(26 35 27 / 54%);
+  backdrop-filter: blur(3px);
+}
+
+.success-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-preview-heading);
+}
+
+.success-content {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  padding: 22px;
+}
+
+.success-content h2,
+.success-content p {
+  margin: 0;
+}
+
+.success-content h2 {
+  font-size: 1.3rem;
+  line-height: 1.3;
+}
+
+.success-content > p {
+  color: var(--color-text-secondary);
+  font-size: 0.85rem;
+  line-height: 1.55;
+}
+
+.clean-code-grade {
+  padding: 8px 11px;
+  border: 1px solid var(--color-control-border);
+  border-radius: 9px;
+  background: var(--color-reward-surface);
+  color: var(--color-leaf-dark);
+  font-size: 0.85rem;
+}
+
+.clean-code-advice {
+  min-height: 1.5em;
+}
+
+.success-content form,
+.success-content .complete-button {
+  width: 100%;
 }
 
 .solution-code {
